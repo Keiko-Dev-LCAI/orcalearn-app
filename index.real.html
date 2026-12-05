@@ -548,7 +548,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <button class="modal-close" onclick="closeModal('modal-payment')">&#x2715;</button>
     </div>
     <div class="modal-body" id="payment-modal-body">
-      <div class="info-box">&#x26A1; Personalized AI lessons &amp; quizzes via Lightchain AIVM. One tap in your wallet — no credit cards, no paste-hash.</div>
+      <div class="info-box">&#x26A1; Personalized AI lessons &amp; quizzes via Lightchain AIVM. One tap in your wallet. Connecting the same wallet brings Premium back on a new device.</div>
       <div class="card" style="text-align:center;padding:20px">
         <div style="font-size:32px;font-weight:900;color:var(--purple)">$4.99<span style="font-size:16px;font-weight:700;color:var(--text-muted)"> / month</span></div>
         <div style="font-size:15px;color:var(--text-muted);margin-top:8px" id="lcai-price-display">≈ … LCAI</div>
@@ -678,7 +678,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <!-- Privacy -->
       <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:16px 18px">
         <div style="font-size:15px;font-weight:800;color:#065f46;margin-bottom:6px">🔒 Your Privacy</div>
-        <div style="font-size:14px;color:#374151;line-height:1.7">All student names, grades, lesson plans, and quiz scores are stored <strong>only in your browser</strong> using localStorage. Nothing is ever uploaded to a server. Clearing your browser data will erase it, so use the <strong>Download</strong> button regularly to keep printed or PDF copies of important lesson plans.</div>
+        <div style="font-size:14px;color:#374151;line-height:1.7">Student names, lesson plans, quiz scores, and progress stay <strong>in this browser</strong>. A Premium lesson sends the subject, the grade, and anything typed in Goals to the AI. It does not add the student name. Clearing this browser erases the saved plans, so use <strong>Download</strong> to keep the ones you want.</div>
       </div>
 
     </div>
@@ -734,7 +734,9 @@ const AIVM_CHAIN_ID = 9200;
 const AIVM_CHAIN_HEX = '0x23F0';
 const LC_RPC = 'https://rpc.mainnet.lightchain.ai';
 const KEIKO_WALLET = '0x6518fD26a7aD2Fe1bA80De5f279Ee59F55C0A9bA';
+const LCAI_DEX_TOKEN = '0x9cA8530CA349c966Fe9ef903Df17a75B8A778927';
 const SUB_USD = 4.99;
+const OL_LESSON_WAIT_MS = 270000;
 const FREE_USES = 5;
 const LS_KEY = 'orcalearn_v2_data';
 
@@ -788,7 +790,7 @@ const S = {
   addr:null, provider:null, signer:null,
   students:[], activeStudentId:null,
   plans:[], quizHistory:[], progress:{},
-  freeUsesLeft:FREE_USES, paidUntil:null, paymentTxHash:null,
+  freeUsesLeft:FREE_USES, paidUntil:null, paymentTxHash:null, serverPaid:false,
   vocabHistory:{},
   quizTimer:null
 };
@@ -841,9 +843,7 @@ function saveData(){
   }catch(e){console.error('saveData',e);}
 }
 function isPaid(){
-  // Owner wallet always has full access
-  if(S.addr&&S.addr.toLowerCase()===KEIKO_WALLET.toLowerCase())return true;
-  return S.paidUntil&&Date.now()<S.paidUntil;
+  return !!(S.serverPaid&&S.paymentTxHash&&S.paidUntil&&Date.now()<S.paidUntil);
 }
 function canUseAI(){return isPaid()||S.freeUsesLeft>0;}
 function consumeFree(){if(!isPaid()&&S.freeUsesLeft>0){S.freeUsesLeft--;saveData();}}
@@ -908,30 +908,27 @@ async function aesDecrypt(key,blob){
 let _lcaiPrice=null,_lcaiPriceTs=0;
 async function getLCAIPrice(){
   if(_lcaiPrice&&Date.now()-_lcaiPriceTs<300000)return _lcaiPrice;
-  for(const id of['lightchain-ai','lightchain']){
-    try{
-      const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids='+id+'&vs_currencies=usd');
-      const d=await r.json();
-      const p=d[id]?.usd;
-      if(p&&p>0){_lcaiPrice=parseFloat(p);_lcaiPriceTs=Date.now();return _lcaiPrice;}
-    }catch{}
-  }
   try{
-    const r=await fetch('https://api.dexscreener.com/latest/dex/search?q=LCAI');
+    const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=lightchain-ai&vs_currencies=usd');
+    const d=await r.json();
+    const p=parseFloat(d['lightchain-ai']?.usd);
+    if(p>0){_lcaiPrice=p;_lcaiPriceTs=Date.now();return p;}
+  }catch{}
+  try{
+    const r=await fetch('https://api.dexscreener.com/latest/dex/tokens/'+LCAI_DEX_TOKEN);
     const d=await r.json();
     for(const pair of(d.pairs||[])){
-      if(pair.baseToken?.symbol?.toUpperCase()==='LCAI'){
-        const p=parseFloat(pair.priceUsd||0);
-        if(p>0){_lcaiPrice=p;_lcaiPriceTs=Date.now();return p;}
-      }
+      if(String(pair.baseToken?.symbol||'').toUpperCase()!=='LCAI') continue;
+      const p=parseFloat(pair.priceUsd||0);
+      if(p>0){_lcaiPrice=p;_lcaiPriceTs=Date.now();return p;}
     }
   }catch{}
-  return _lcaiPrice||0.004;
+  return null;
 }
 async function getRequiredLCAIWei(){
   const price=await getLCAIPrice();
-  const lcai=SUB_USD/price;
-  return BigInt(Math.round(lcai*1e18));
+  if(!price||price<=0) return 0n;
+  return BigInt(Math.round((SUB_USD/price)*1e18));
 }
 
 // ── PAYMENT VERIFICATION ──────────────────────────────────────────────────
@@ -956,13 +953,49 @@ async function verifyPaymentTx(txHash,requiredWei){
   return ts;
 }
 
-function unlockPremium(txHash, paidAtMs){
-  S.paidUntil=(paidAtMs||Date.now())+(31*24*3600*1000);
+function applyPremium(txHash, paidUntilSec){
+  const untilMs=Number(paidUntilSec)>0?Number(paidUntilSec)*1000:(Date.now()+(31*24*3600*1000));
+  S.paidUntil=untilMs;
   S.paymentTxHash=txHash||S.paymentTxHash;
+  S.serverPaid=true;
   saveData();
   closeModal('modal-payment');
   updateNavBadge();
-  toast('&#x1F389; Premium AI unlocked for 31 days!');
+}
+async function serverAcceptsPayment(txHash){
+  if(!S.addr) throw new Error('Connect your wallet first.');
+  const res=await fetch(AIVM_HTTP_RELAY+'/api/orcalearn/subscription',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({address:S.addr, payment_tx:txHash})
+  });
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok||!data.ok) throw new Error(data.error||'Premium payment was not accepted.');
+  return data;
+}
+async function restorePremium(){
+  if(!S.addr) return false;
+  if(S.serverPaid&&isPaid()) return true;
+  if(S.paymentTxHash){
+    try{
+      const data=await serverAcceptsPayment(S.paymentTxHash);
+      applyPremium(S.paymentTxHash, data.paid_until);
+      return true;
+    }catch(e){}
+  }
+  try{
+    const res=await fetch(AIVM_HTTP_RELAY+'/api/orcalearn/restore',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({address:S.addr})
+    });
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok||!data.ok||!data.payment_tx) return false;
+    applyPremium(data.payment_tx, data.paid_until);
+    return true;
+  }catch(e){
+    return false;
+  }
 }
 
 // ── PAYMENT MODAL ─────────────────────────────────────────────────────────
@@ -972,14 +1005,33 @@ async function openPaymentModal(){
   el('lcai-rate-display').textContent='';
   el('payment-status').textContent='';
   const payBtn=el('btn-pay-wallet');
-  if(payBtn){payBtn.disabled=false;payBtn.textContent='\uD83D\uDCB3 Pay with Wallet';}
+  if(payBtn){payBtn.disabled=true;payBtn.textContent='\uD83D\uDCB3 Pay with Wallet';}
+  if(S.addr){
+    el('payment-status').textContent='Checking this wallet for Premium...';
+    try{
+      const ok=await restorePremium();
+      if(ok){
+        closeModal('modal-payment');
+        toast('Premium is active on this device.');
+        return;
+      }
+    }catch(e){}
+    el('payment-status').textContent='';
+  }
   try{
     const price=await getLCAIPrice();
+    if(!price){
+      el('lcai-price-display').textContent='Price unavailable';
+      el('lcai-rate-display').textContent='Pay stays off until the live price loads. Nothing is charged.';
+      return;
+    }
     const lcai=(SUB_USD/price).toFixed(2);
     el('lcai-price-display').textContent='\u2248 '+lcai+' LCAI';
-    el('lcai-rate-display').textContent='1 LCAI \u2248 $'+price.toFixed(4)+' USD \u00b7 billed as native LCAI on Lightchain';
+    el('lcai-rate-display').textContent='1 LCAI \u2248 $'+price.toFixed(6)+' USD \u00b7 billed as native LCAI on Lightchain';
+    if(payBtn) payBtn.disabled=false;
   }catch{
-    el('lcai-price-display').textContent='\u2248 LCAI (price loading failed \u2014 wallet will show amount)';
+    el('lcai-price-display').textContent='Price unavailable';
+    el('lcai-rate-display').textContent='Pay stays off until the live price loads. Nothing is charged.';
   }
 }
 function copyKeiko(){
@@ -1023,8 +1075,10 @@ async function payWithWallet(){
     S.addr=await S.signer.getAddress();
 
     if(status)status.textContent='Getting price...';
-    const reqWei=await getRequiredLCAIWei();
-    if(reqWei<=0n)throw new Error('Could not calculate LCAI amount. Try again.');
+    const price=await getLCAIPrice();
+    if(!price) throw new Error('The live LCAI price did not load. Nothing was charged.');
+    const reqWei=BigInt(Math.round((SUB_USD/price)*1e18));
+    if(reqWei<=0n) throw new Error('The live LCAI price did not load. Nothing was charged.');
 
     const bal=await S.provider.getBalance(S.addr);
     if(bal<reqWei){
@@ -1042,7 +1096,17 @@ async function payWithWallet(){
     if(status)status.textContent='Waiting for confirmation...';
     const receipt=await tx.wait();
     if(!receipt||receipt.status!==1)throw new Error('Transaction failed on-chain.');
-    unlockPremium(tx.hash, Date.now());
+    if(status)status.textContent='Confirming the payment with OrcaLearn...';
+    let accepted;
+    try{
+      accepted=await serverAcceptsPayment(tx.hash);
+    }catch(err){
+      S.paymentTxHash=tx.hash;
+      saveData();
+      throw new Error((err&&err.message?err.message:'Payment was sent, and OrcaLearn has not confirmed it yet.')+' Reconnect to retry. You will not be charged again.');
+    }
+    applyPremium(tx.hash, accepted.paid_until);
+    toast('&#x1F389; Premium AI unlocked for 31 days!');
   }catch(e){
     console.error('payWithWallet',e);
     const msg=(e?.code===4001||/user rejected|denied/i.test(String(e?.message||e)))
@@ -1059,14 +1123,15 @@ window.payWithWallet=payWithWallet;
 async function submitPayment(){
   const txHash=el('payment-txhash')?.value?.trim()||'';
   if(!txHash||!txHash.startsWith('0x')){toast('Enter a valid transaction hash (0x...)',true);return;}
+  if(!S.addr){toast('Connect the wallet that sent the payment.',true);return;}
   const st=el('payment-status');
-  if(st)st.textContent='Verifying on Lightchain...';
+  if(st)st.textContent='Confirming the payment with OrcaLearn...';
   const vbtn=el('btn-verify-payment');
   if(vbtn)vbtn.disabled=true;
   try{
-    const reqWei=await getRequiredLCAIWei();
-    const ts=await verifyPaymentTx(txHash,reqWei);
-    unlockPremium(txHash, ts);
+    const data=await serverAcceptsPayment(txHash);
+    applyPremium(txHash, data.paid_until);
+    toast('&#x1F389; Premium AI unlocked for 31 days!');
   }catch(e){
     if(st)st.textContent='';
     toast(e.message||'Verification failed',true,6000);
@@ -1113,7 +1178,7 @@ async function getAivmJWT(){
 // Reuse name AIVM_RELAY for HTTP relay (const above is the WS URL — reassign via let-style overwrite)
 var AIVM_HTTP_RELAY='https://web-production-aaaba.up.railway.app';
 async function aivmInference(prompt,onProgress){
-  onProgress('Connecting to Lightchain AIVM... (1–2 minutes)');
+  onProgress('Connecting to Lightchain AIVM... (up to 4 minutes)');
   if(!S.addr||!S.signer) throw new Error('Connect your wallet to use premium AI.');
   if(!S.paymentTxHash) throw new Error('Premium payment was not found on this device.');
   const text=String(prompt||'').trim();
@@ -1145,7 +1210,7 @@ async function aivmInference(prompt,onProgress){
     if(start.reply)return start.reply;
     throw new Error('No job ID from AIVM relay');
   }
-  const deadline=Date.now()+150000;
+  const deadline=Date.now()+OL_LESSON_WAIT_MS;
   while(Date.now()<deadline){
     await new Promise(r=>setTimeout(r,5000));
     onProgress('Lightchain worker processing...');
@@ -1155,7 +1220,7 @@ async function aivmInference(prompt,onProgress){
     if(d.status==='done')return d.reply||'';
     if(d.status==='error')throw new Error(d.error||'AIVM failed');
   }
-  throw new Error('AI took too long (150s). Try again.');
+  throw new Error('AI took too long. Try again.');
 }
 </script>
 <script>
@@ -1674,7 +1739,7 @@ function goLanding(){
 function disconnectWallet(){
   if(_wcProv){try{_wcProv.disconnect();}catch{}_wcProv=null;}
   _activeProvider=null;
-  S.addr=null;S.provider=null;S.signer=null;_aivmJWT=null;_aivmJWTExp=0;
+  S.addr=null;S.provider=null;S.signer=null;S.serverPaid=false;_aivmJWT=null;_aivmJWTExp=0;
   setConnectButtonsLoading(false);
   var navBtn=el('nav-connect-btn');if(navBtn){navBtn.textContent='Connect Wallet';navBtn.disabled=false;}
   var connectBtn=el('btn-app-connect');if(connectBtn)connectBtn.style.display='';
@@ -1691,6 +1756,10 @@ function afterConnect(){
     enterApp();
     updateWalletUI();
     saveData();
+    restorePremium().then(function(ok){
+      if(ok) toast('Premium restored on this device.');
+      updateNavBadge();
+    });
   }catch(e){
     console.error('afterConnect',e);
     el('landing').style.display='none';
@@ -1846,16 +1915,17 @@ async function startGenerate(){
   const numDays=parseInt(el('gen-days').value);
   const goals=el('gen-goals').value.trim();
 
-  el('generate-modal-body').innerHTML=loadingHTML('Generating your lesson plan...','This may take 1-2 minutes with AIVM');
   el('generate-modal-footer').style.display='none';
 
   try{
     let content;
     if(isPaid()&&S.addr&&S.signer){
+      el('generate-modal-body').innerHTML=loadingHTML('Generating your lesson plan...','This may take a few minutes');
       content=await generateLessonAIVM(subject,grade,goals,numDays,msg=>{
         el('generate-modal-body').innerHTML=loadingHTML(msg,'Decentralized AI via Lightchain AIVM');
       });
     }else{
+      el('generate-modal-body').innerHTML=loadingHTML('Building a starter template...','This is a starter lesson template.');
       await sleep(1200);
       content=generateLessonTemplate(subject,grade,goals,numDays);
       consumeFree();
@@ -2010,20 +2080,23 @@ async function startQuiz(){
   }else{
     if(!canUseAI()){closeModal('modal-quiz-run');openPaymentModal();return;}
     // Show loading in quiz modal
-    el('quiz-run-body').innerHTML=loadingHTML('Generating quiz questions...','AI via Lightchain AIVM');
     openModal('modal-quiz-run');
     try{
       let qs;
+      let fromAI=false;
       if(isPaid()&&S.addr&&S.signer){
+        el('quiz-run-body').innerHTML=loadingHTML('Generating quiz questions...','This may take a few minutes');
         qs=await generateQuizAIVM(subject,grade,cnt,null,msg=>{
           el('quiz-run-body').innerHTML=loadingHTML(msg,'');
         });
+        fromAI=true;
       }else{
+        el('quiz-run-body').innerHTML=loadingHTML('Building a starter template...','This is a starter quiz template.');
         await sleep(800);
         qs=getFreeTierQuiz(subject,cnt);
         consumeFree();
       }
-      QZ={sid,st,subject,topicId:null,cnt:qs.length,tmr,qs,cur:0,ok:0,start:Date.now(),isAI:true};
+      QZ={sid,st,subject,topicId:null,cnt:qs.length,tmr,qs,cur:0,ok:0,start:Date.now(),isAI:fromAI};
       renderQQ();
     }catch(e){
       el('quiz-run-body').innerHTML='<div class="empty-state"><div class="empty-state-icon">&#x274C;</div><h3>Could not generate quiz</h3><p>'+esc(e.message||'Try again in a moment')+'</p><button class="btn btn-secondary" onclick="closeModal(\'modal-quiz-run\')">Close</button></div>';
@@ -2158,7 +2231,7 @@ function printBase(title,bodyHtml){
     '<div style="text-align:center;padding:12px 16px;font-size:13px;opacity:0.75;">'+
     '<a href="https://x.com/KeikoDevLCAI" target="_blank" rel="noopener" style="color:#9b7fe8;text-decoration:none;font-weight:600;">𝕏 @KeikoDevLCAI</a>'+
     ' &nbsp;·&nbsp; '+
-    '<a href="https://lightdex.app/" target="_blank" rel="noopener" style="color:#7ec8e3;text-decoration:none;font-weight:600;">Get LCAI · LCAI Swap ↗</a>'+
+    '<a href="https://bridge.lightchain.ai/" target="_blank" rel="noopener" style="color:#7ec8e3;text-decoration:none;font-weight:600;">Get LCAI · Bridge ↗</a>'+
     ' &nbsp;·&nbsp; '+
     '<a href="https://orcamail.ai" target="_blank" rel="noopener" style="color:#6c47ff;font-weight:600;text-decoration:none;">Contact via OrcaMail 🐬</a>'+
     ' &nbsp;·&nbsp; '+
@@ -2747,7 +2820,7 @@ function showLandingWalletHint(){
       <button class="modal-close" onclick="closeModal('modal-terms')">&#x2715;</button>
     </div>
     <div class="modal-body" style="gap:0;font-size:14px;color:#4b5563;line-height:1.75;overflow-y:auto">
-      <p style="font-size:12px;color:#9ca3af;margin-bottom:20px">Last updated: May 2025 &nbsp;·&nbsp; OrcaLearn — Built on Lightchain</p>
+      <p style="font-size:12px;color:#9ca3af;margin-bottom:20px">Last updated: December 2026 &nbsp;·&nbsp; OrcaLearn — Built on Lightchain</p>
 
       <div style="margin-bottom:16px">
         <div style="font-size:14px;font-weight:700;color:#1e1b4b;margin-bottom:6px">1. What OrcaLearn Is</div>
@@ -2763,7 +2836,7 @@ function showLandingWalletHint(){
 
       <div style="margin-bottom:16px">
         <div style="font-size:14px;font-weight:700;color:#1e1b4b;margin-bottom:6px">3. Your Data &amp; Privacy</div>
-        <p>All student profiles, lesson history, quiz results, and progress data are stored exclusively in your browser's local storage on your own device. The operator has no access to this data and it is never transmitted to any server. If you clear your browser data, this information will be permanently deleted. The operator is not responsible for any loss of data stored on your device.</p>
+        <p>Student profiles, lesson history, quiz results, and progress stay in this browser. OrcaLearn does not keep a copy of them. A Premium lesson sends the subject, the grade, and the goals you type. It does not add the student name. If a name is typed into goals, that text is sent with the lesson. Clearing browser data deletes the local copy. The operator is not responsible for any loss of data stored on your device.</p>
       </div>
       <div style="height:1px;background:#e5e7eb;margin-bottom:16px"></div>
 
