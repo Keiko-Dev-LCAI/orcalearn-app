@@ -578,7 +578,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <div id="modal-transcript" class="modal-overlay" style="display:none" onclick="overlayClose(event,'modal-transcript')">
   <div class="modal">
     <div class="modal-header">
-      <h3>&#x1F393; Generate Transcript</h3>
+      <h3>&#x1F393; Homeschool Progress Record</h3>
       <button class="modal-close" onclick="closeModal('modal-transcript')">&#x2715;</button>
     </div>
     <div class="modal-body">
@@ -591,7 +591,7 @@ document.addEventListener('DOMContentLoaded',function(){
     </div>
     <div class="modal-footer">
       <button class="btn btn-secondary" onclick="closeModal('modal-transcript')">Cancel</button>
-      <button class="btn btn-purple-solid" onclick="generateTranscript()">&#x1F393; Generate Transcript</button>
+      <button class="btn btn-purple-solid" onclick="generateTranscript()">&#x1F393; Create Progress Record</button>
     </div>
   </div>
 </div>
@@ -660,7 +660,7 @@ document.addEventListener('DOMContentLoaded',function(){
           The <strong>Home</strong> tab shows a summary of lessons completed and quizzes taken for the active student.<br><br>
           In the <strong>Students</strong> tab, tap a student and you'll see options to:<br>
           • <strong>Progress Report</strong> — a printable summary of all lessons and quiz scores<br>
-          • <strong>Transcript</strong> — a formal academic transcript with GPA (great for college prep or record-keeping)<br>
+          • <strong>Progress Record</strong> — a homeschool progress record for your own files<br>
           • <strong>Certificate</strong> — appears on a completed lesson; a printable certificate of completion
         </div>
       </div>
@@ -842,8 +842,37 @@ function saveData(){
     localStorage.setItem(LS_KEY,JSON.stringify(d));
   }catch(e){console.error('saveData',e);}
 }
+let _premiumAddr='';
+let _premiumGen=0;
+let _restorePromise=null;
 function isPaid(){
-  return !!(S.serverPaid&&S.paymentTxHash&&S.paidUntil&&Date.now()<S.paidUntil);
+  const addr=String(S.addr||'').toLowerCase();
+  return !!(S.serverPaid&&_premiumAddr&&addr===_premiumAddr&&S.paymentTxHash&&S.paidUntil&&Date.now()<S.paidUntil);
+}
+function invalidatePremium(){
+  _premiumGen++;
+  _restorePromise=null;
+  _premiumAddr='';
+  S.serverPaid=false;
+}
+function kickRestore(){
+  if(_restorePromise)return _restorePromise;
+  const gen=_premiumGen;
+  const addr=String(S.addr||'').toLowerCase();
+  const p=(async function(){
+    const ok=await restorePremium();
+    if(gen!==_premiumGen)return false;
+    if(String(S.addr||'').toLowerCase()!==addr)return false;
+    return !!ok;
+  })();
+  _restorePromise=p;
+  p.finally(function(){if(_restorePromise===p)_restorePromise=null;});
+  return p;
+}
+async function ensurePremiumChecked(){
+  if(!S.addr)return false;
+  if(isPaid())return true;
+  try{return await kickRestore();}catch(e){return false;}
 }
 function canUseAI(){return isPaid()||S.freeUsesLeft>0;}
 function consumeFree(){if(!isPaid()&&S.freeUsesLeft>0){S.freeUsesLeft--;saveData();}}
@@ -957,7 +986,8 @@ function applyPremium(txHash, paidUntilSec){
   const untilMs=Number(paidUntilSec)>0?Number(paidUntilSec)*1000:(Date.now()+(31*24*3600*1000));
   S.paidUntil=untilMs;
   S.paymentTxHash=txHash||S.paymentTxHash;
-  S.serverPaid=true;
+  _premiumAddr=String(S.addr||'').toLowerCase();
+  S.serverPaid=!!_premiumAddr;
   saveData();
   closeModal('modal-payment');
   updateNavBadge();
@@ -974,15 +1004,20 @@ async function serverAcceptsPayment(txHash){
   return data;
 }
 async function restorePremium(){
-  if(!S.addr) return false;
-  if(S.serverPaid&&isPaid()) return true;
+  const gen=_premiumGen;
+  const addr=String(S.addr||'').toLowerCase();
+  if(!addr) return false;
+  if(isPaid()&&_premiumAddr===addr) return true;
+  const still=function(){return gen===_premiumGen&&String(S.addr||'').toLowerCase()===addr;};
   if(S.paymentTxHash){
     try{
       const data=await serverAcceptsPayment(S.paymentTxHash);
+      if(!still())return false;
       applyPremium(S.paymentTxHash, data.paid_until);
       return true;
     }catch(e){}
   }
+  if(!still())return false;
   try{
     const res=await fetch(AIVM_HTTP_RELAY+'/api/orcalearn/restore',{
       method:'POST',
@@ -990,6 +1025,7 @@ async function restorePremium(){
       body:JSON.stringify({address:S.addr})
     });
     const data=await res.json().catch(()=>({}));
+    if(!still())return false;
     if(!res.ok||!data.ok||!data.payment_tx) return false;
     applyPremium(data.payment_tx, data.paid_until);
     return true;
@@ -1009,7 +1045,7 @@ async function openPaymentModal(){
   if(S.addr){
     el('payment-status').textContent='Checking this wallet for Premium...';
     try{
-      const ok=await restorePremium();
+      const ok=await kickRestore();
       if(ok){
         closeModal('modal-payment');
         toast('Premium is active on this device.');
@@ -1207,7 +1243,7 @@ async function aivmInference(prompt,onProgress){
   const start=await res.json();
   const jobId=start.job_id;
   if(!jobId){
-    if(start.reply)return start.reply;
+    if(start.reply)return olUsableAiReply(start.reply);
     throw new Error('No job ID from AIVM relay');
   }
   const deadline=Date.now()+OL_LESSON_WAIT_MS;
@@ -1217,10 +1253,17 @@ async function aivmInference(prompt,onProgress){
     const poll=await fetch(AIVM_HTTP_RELAY+'/api/chat/status?job_id='+encodeURIComponent(jobId));
     if(!poll.ok)throw new Error('Poll error '+poll.status);
     const d=await poll.json();
-    if(d.status==='done')return d.reply||'';
+    if(d.status==='done')return olUsableAiReply(d.reply);
     if(d.status==='error')throw new Error(d.error||'AIVM failed');
   }
   throw new Error('AI took too long. Try again.');
+}
+function olUsableAiReply(reply){
+  const text=String(reply||'').trim();
+  if(!text||/^The AI is temporarily unavailable\b/i.test(text)||/^I received your message but the response was empty\b/i.test(text)){
+    throw new Error('AI is busy right now. Nothing was saved. Try again.');
+  }
+  return text;
 }
 </script>
 <script>
@@ -1737,9 +1780,10 @@ function goLanding(){
   el('app').style.display='none';el('landing').style.display='';
 }
 function disconnectWallet(){
+  invalidatePremium();
   if(_wcProv){try{_wcProv.disconnect();}catch{}_wcProv=null;}
   _activeProvider=null;
-  S.addr=null;S.provider=null;S.signer=null;S.serverPaid=false;_aivmJWT=null;_aivmJWTExp=0;
+  S.addr=null;S.provider=null;S.signer=null;_aivmJWT=null;_aivmJWTExp=0;
   setConnectButtonsLoading(false);
   var navBtn=el('nav-connect-btn');if(navBtn){navBtn.textContent='Connect Wallet';navBtn.disabled=false;}
   var connectBtn=el('btn-app-connect');if(connectBtn)connectBtn.style.display='';
@@ -1756,7 +1800,7 @@ function afterConnect(){
     enterApp();
     updateWalletUI();
     saveData();
-    restorePremium().then(function(ok){
+    kickRestore().then(function(ok){
       if(ok) toast('Premium restored on this device.');
       updateNavBadge();
     });
@@ -1829,7 +1873,7 @@ function renderHome(){
       h+='<div class="stat-card"><div class="stat-card-num">'+myQ.length+'</div><div class="stat-card-label">Quizzes Taken</div></div>';
       h+='<div class="stat-card"><div class="stat-card-num">'+(lastQ?lastQ.pct+'%':'&#x2014;')+'</div><div class="stat-card-label">Last Score</div></div>';
       h+='</div>';
-      h+='<div class="report-btns"><button class="btn btn-green" onclick="printProgressReport()">&#x1F4CA; Progress Report</button><button class="btn btn-purple-solid" onclick="openTranscriptModal()">&#x1F393; Transcript</button><button class="btn btn-blue" onclick="exportPortfolio()">&#x1F4E6; Portfolio</button></div>';
+      h+='<div class="report-btns"><button class="btn btn-green" onclick="printProgressReport()">&#x1F4CA; Progress Report</button><button class="btn btn-purple-solid" onclick="openTranscriptModal()">&#x1F393; Progress Record</button><button class="btn btn-blue" onclick="exportPortfolio()">&#x1F4E6; Portfolio</button></div>';
       h+='<div class="section-header mt-4"><div class="section-title">Students</div></div>';
       h+='<div class="students-row">';
       for(const s of S.students){
@@ -1908,14 +1952,17 @@ function updateGenGrade(){
 }
 
 async function startGenerate(){
-  if(!canUseAI()){closeModal('modal-generate');openPaymentModal();return;}
   const studentId=el('gen-student')?.value||'';
   const subject=el('gen-subject').value;
   const grade=parseInt(el('gen-grade').value);
   const numDays=parseInt(el('gen-days').value);
   const goals=el('gen-goals').value.trim();
-
   el('generate-modal-footer').style.display='none';
+  if(S.addr&&!isPaid()){
+    el('generate-modal-body').innerHTML=loadingHTML('Checking Premium...','');
+    await ensurePremiumChecked();
+  }
+  if(!canUseAI()){closeModal('modal-generate');openPaymentModal();return;}
 
   try{
     let content;
@@ -1925,6 +1972,7 @@ async function startGenerate(){
         el('generate-modal-body').innerHTML=loadingHTML(msg,'Decentralized AI via Lightchain AIVM');
       });
     }else{
+      if(isPaid())throw new Error('Connect your wallet to use Premium.');
       el('generate-modal-body').innerHTML=loadingHTML('Building a starter template...','This is a starter lesson template.');
       await sleep(1200);
       content=generateLessonTemplate(subject,grade,goals,numDays);
@@ -2078,6 +2126,11 @@ async function startQuiz(){
     QZ={sid,st,subject,topicId,cnt,tmr,qs,cur:0,ok:0,start:Date.now(),isAI:false};
     openModal('modal-quiz-run');renderQQ();
   }else{
+    if(S.addr&&!isPaid()){
+      openModal('modal-quiz-run');
+      el('quiz-run-body').innerHTML=loadingHTML('Checking Premium...','');
+      await ensurePremiumChecked();
+    }
     if(!canUseAI()){closeModal('modal-quiz-run');openPaymentModal();return;}
     // Show loading in quiz modal
     openModal('modal-quiz-run');
@@ -2091,6 +2144,7 @@ async function startQuiz(){
         });
         fromAI=true;
       }else{
+        if(isPaid())throw new Error('Connect your wallet to use Premium.');
         el('quiz-run-body').innerHTML=loadingHTML('Building a starter template...','This is a starter quiz template.');
         await sleep(800);
         qs=getFreeTierQuiz(subject,cnt);
@@ -2142,10 +2196,27 @@ function ansQIdx(btn,idx,correctIdx){
   if(!ok){const btns=document.querySelectorAll('.choice-btn');if(btns[correctIdx])btns[correctIdx].className='choice-btn reveal';}
   if(ok)QZ.ok++;showFB(ok,QZ.qs[QZ.cur].choices[correctIdx]);setTimeout(nextQ,1500);
 }
+function fractionParts(raw){
+  const t=String(raw||'').trim().replace(/\s+/g,'').replace(/\u2044/g,'/');
+  if(!t)return null;
+  let m=t.match(/^(-?\d+)\/(-?\d+)$/);
+  if(m){
+    try{const n=BigInt(m[1]),d=BigInt(m[2]);if(d===0n)return null;return [n,d];}catch(e){return null;}
+  }
+  if(/^-?\d+$/.test(t)){
+    try{return [BigInt(t),1n];}catch(e){return null;}
+  }
+  return null;
+}
+function sameNumberAnswer(user,expected){
+  const a=fractionParts(user),b=fractionParts(expected);
+  if(!a||!b)return String(user).trim()===String(expected).trim();
+  return a[0]*b[1]===b[0]*a[1];
+}
 function ansTxt(){
   const inp=el('qtxt');if(!inp)return;
   const ua=inp.value.trim(),ca=String(QZ.qs[QZ.cur].ans);
-  const ok=ua===ca;if(ok)QZ.ok++;
+  const ok=sameNumberAnswer(ua,ca);if(ok)QZ.ok++;
   inp.disabled=true;inp.style.borderColor=ok?'#059669':'#dc2626';inp.style.background=ok?'#d1fae5':'#fee2e2';
   showFB(ok,ca);setTimeout(nextQ,1800);
 }
@@ -2219,8 +2290,8 @@ function generateTranscript(){
       return '<tr><td>'+esc(SUBJECTS[c.subject]?.name||c.subject)+'</td><td>Grade '+c.grade+'</td><td>'+c.doneDays+' / '+c.totalDays+'</td><td>'+credits.toFixed(1)+'</td><td><span class="badge-grade '+gc+'">'+lg+'</span></td></tr>';
     }).join('');
   const gpa=gpaC>0?(gpaN/gpaC).toFixed(2):'N/A';
-  const body='<div class="orca-header"><div class="orca-logo">&#x1F393;</div><div><div class="orca-title">'+esc(schoolName)+'</div><div class="orca-sub">Official Homeschool Transcript</div></div></div><h2>Student Information</h2><table><tr><th>Student Name</th><th>Grade Level</th>'+(dob?'<th>Date of Birth</th>':'')+'<th>Academic Year</th></tr><tr><td><strong>'+esc(fullName)+'</strong></td><td>Grade '+st.grade+'</td>'+(dob?'<td>'+esc(dob)+'</td>':'')+'<td>'+esc(year)+'</td></tr></table>'+(parentName?'<p style="font-size:13px;color:#6b7280;margin-top:8px">Administrator: <strong>'+esc(parentName)+'</strong></p>':'')+'<h2>Course Record</h2><table><tr><th>Subject</th><th>Grade</th><th>Days</th><th>Credits</th><th>Grade</th></tr>'+rows+'</table><h2>Summary</h2><table><tr><th>Credits</th><th>GPA</th><th>Subjects</th></tr><tr><td>'+totalCredits.toFixed(1)+'</td><td>'+gpa+'</td><td>'+courses.length+'</td></tr></table><div class="sig-line"><div class="sig-item"><div class="line"></div><div class="label">'+(parentName?'Parent: '+esc(parentName):'Parent / Administrator')+'</div></div><div class="sig-item"><div class="line"></div><div class="label">Date</div></div></div><div class="footer">OrcaLearn v2 &nbsp;&#183;&nbsp; '+new Date().toLocaleDateString()+'</div>';
-  printBase('Transcript — '+fullName,body);
+  const body='<div class="orca-header"><div class="orca-logo">&#x1F393;</div><div><div class="orca-title">'+esc(schoolName)+'</div><div class="orca-sub">Homeschool Progress Record</div></div></div><h2>Student Information</h2><table><tr><th>Student Name</th><th>Grade Level</th>'+(dob?'<th>Date of Birth</th>':'')+'<th>Academic Year</th></tr><tr><td><strong>'+esc(fullName)+'</strong></td><td>Grade '+st.grade+'</td>'+(dob?'<td>'+esc(dob)+'</td>':'')+'<td>'+esc(year)+'</td></tr></table>'+(parentName?'<p style="font-size:13px;color:#6b7280;margin-top:8px">Administrator: <strong>'+esc(parentName)+'</strong></p>':'')+'<h2>Course Record</h2><table><tr><th>Subject</th><th>Grade</th><th>Days</th><th>Credits</th><th>Grade</th></tr>'+rows+'</table><h2>Summary</h2><table><tr><th>Credits</th><th>GPA</th><th>Subjects</th></tr><tr><td>'+totalCredits.toFixed(1)+'</td><td>'+gpa+'</td><td>'+courses.length+'</td></tr></table><div class="sig-line"><div class="sig-item"><div class="line"></div><div class="label">'+(parentName?'Parent: '+esc(parentName):'Parent / Administrator')+'</div></div><div class="sig-item"><div class="line"></div><div class="label">Date</div></div></div><div class="footer">OrcaLearn v2 &nbsp;&#183;&nbsp; '+new Date().toLocaleDateString()+'</div>';
+  printBase('Homeschool Progress Record — '+esc(fullName),body);
 }
 
 // ── PRINT / EXPORT ────────────────────────────────────────────────────────
@@ -2546,10 +2617,19 @@ function vocabChangeStudent(){
 }
 
 async function vocabGo(){
-  if(!canUseAI()){openPaymentModal();return;}
   const band=_vocabBand||vocabBandForStudent(S.activeStudentId);
   const sid=S.activeStudentId;
   const specificWord=el('vocab-specific')?el('vocab-specific').value.trim():'';
+  if(S.addr&&!isPaid()){
+    const hold=el('vocab-content');
+    if(hold)hold.innerHTML=loadingHTML('Checking Premium...','');
+    await ensurePremiumChecked();
+  }
+  if(!canUseAI()){
+    if(el('vocab-content'))renderVocab();
+    openPaymentModal();
+    return;
+  }
   VB={band,studentId:sid,phase:'loading',batch:[],batchIdx:0,word:null,spellTries:0,sentIdx:0,sentTries:[0,0,0],sentences:[]};
   renderVocab();
   consumeFree();
@@ -2779,10 +2859,22 @@ function detectProvider(){
   return window.ethereum||null;
 }
 function bindWalletEvents(rawProvider){
-  if(!rawProvider?.on)return;
+  if(!rawProvider?.on||rawProvider._olAccountsBound)return;
+  rawProvider._olAccountsBound=true;
   rawProvider.on('accountsChanged',async accs=>{
-    if(accs.length===0)disconnectWallet();
-    else{S.addr=accs[0];if(S.provider){S.signer=await S.provider.getSigner(S.addr);}updateWalletUI();renderHome();renderLessons();renderQuiz();renderStudents();}
+    if(!accs||accs.length===0){disconnectWallet();return;}
+    const next=accs[0];
+    if(S.addr&&String(next).toLowerCase()===String(S.addr).toLowerCase())return;
+    S.addr=next;
+    if(S.provider){try{S.signer=await S.provider.getSigner(S.addr);}catch(e){S.signer=null;}}
+    invalidatePremium();
+    updateWalletUI();
+    renderHome();renderLessons();renderQuiz();renderStudents();
+    kickRestore().then(function(ok){
+      if(ok)toast('Premium restored on this device.');
+      updateNavBadge();
+      renderHome();
+    });
   });
 }
 function showLandingWalletHint(){
@@ -2804,7 +2896,7 @@ function showLandingWalletHint(){
       if(!stored.manualDisconnect){
         const p=new ethers.BrowserProvider(prov);
         const accs=await p.listAccounts();
-        if(accs.length>0){_activeProvider=prov;window.ethereum=prov;S.addr=accs[0].address||accs[0];S.provider=p;S.signer=await p.getSigner(S.addr);afterConnect();return;}
+        if(accs.length>0){_activeProvider=prov;window.ethereum=prov;S.addr=accs[0].address||accs[0];S.provider=p;S.signer=await p.getSigner(S.addr);bindWalletEvents(prov);afterConnect();return;}
       }
     }catch(e){console.warn('auto-reconnect',e);}
     bindWalletEvents(prov);
