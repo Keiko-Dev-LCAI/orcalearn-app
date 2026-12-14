@@ -428,7 +428,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
     flex-direction:column;align-items:center;justify-content:center;text-align:center;
     padding:16px 18px 12px;box-sizing:border-box;
   }
-  #landing,#app,#terms-gate,.bottom-nav,#ol-guest{display:none !important;}
+  #landing,#app,#terms-gate,.bottom-nav,#ol-guest,#ol-student,#ol-welcome,#ol-setup{display:none !important;}
   #pc-only img{width:96px;height:96px;border-radius:22px;object-fit:cover;}
   #pc-only h1{color:#14152C;font-size:24px;line-height:1.2;margin:10px 0 8px;max-width:22rem;}
   #pc-only .pc-line{color:#14152C;font-size:15px;line-height:1.45;max-width:26rem;margin:0 0 14px;}
@@ -474,7 +474,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
         <span class="pill">📊 Progress Tracking</span>
         <span class="pill">👨‍👩‍👧 Multiple Students</span>
         <span class="pill">🎯 Any Subject</span>
-        <span class="pill">📱 Your Data, Your Device</span>
+        <span class="pill">Saved on this computer. Class mailboxes are locked before they leave it.</span>
         <span class="pill">⚡ Premium AI on AIVM</span>
       </div>
       <div class="landing-actions">
@@ -527,7 +527,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
 <div id="pc-only">
   <img src="orcalearn-logo.png" alt="OrcaLearn" width="96" height="96">
   <h1>OrcaLearn works best on a computer</h1>
-  <p class="pc-line" id="pc-only-line">Open orcalearn.ai on a laptop or desktop to plan lessons, run quizzes and practice vocab. Your data stays in that browser.</p>
+  <p class="pc-line" id="pc-only-line">Open orcalearn.ai on a laptop or desktop to plan lessons, run quizzes and practice vocab. Saved on this computer. Class mailboxes are locked before they leave it.</p>
   <button type="button" class="btn" id="pc-copy-btn" onclick="copyPcLink()">Copy link</button>
   <p id="pc-copy-note"></p>
   <div class="site-footer">
@@ -545,7 +545,8 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
 <input id="ol-open-file" type="file" accept=".orcalearn,.orcalearn-result,.json,application/json" style="display:none" onchange="onTeacherFile(this)">
 
 <script>
-window.OL_BUILD='20261214i';
+window.OL_BUILD='20261214j';
+window.OL_MBOX_URL='https://orcalearn-mailbox-production.up.railway.app';
 window._olFullHref=location.href;
 window._olShareHash=location.hash||'';
 window.OL_TERMS_KEY='orcalearn_terms_ok';
@@ -629,6 +630,8 @@ window.syncPcOnlyLine=function(){
   var h=window._olShareHash||'';
   if(/^#ol\d+=/.test(h)||/^#olr\d+=/.test(h)){
     line.textContent='Your teacher sent you something. Open this link on a computer to see it.';
+  }else if(/^#olk1=/.test(h)){
+    line.textContent='Open this setup link on a computer. Your student picks a PIN there.';
   }
 };
 window.syncPcOnlyLine();
@@ -644,7 +647,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <div id="terms-gate" style="display:none;position:fixed;inset:0;z-index:90;background:rgba(20,21,44,0.55);align-items:center;justify-content:center;padding:20px;">
   <div style="background:#fff;border-radius:18px;max-width:480px;width:100%;padding:22px;box-shadow:0 16px 50px rgba(20,21,44,0.25);">
     <div style="font-size:18px;font-weight:800;color:#14152C;margin-bottom:8px">Terms &amp; Disclaimer</div>
-    <p style="font-size:14px;color:#374151;line-height:1.6;margin-bottom:14px">By continuing, you agree to the Terms &amp; Disclaimer. Lesson plans and scores stay in this browser. Premium AI features run on the Lightchain AIVM network through the OrcaLearn relay.</p>
+    <p style="font-size:14px;color:#374151;line-height:1.6;margin-bottom:14px">By continuing, you agree to the Terms &amp; Disclaimer. Saved on this computer. Class mailboxes are locked before they leave it. Premium AI features run on the Lightchain AIVM network through the OrcaLearn relay.</p>
     <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-bottom:14px;cursor:pointer;color:#14152C;">
       <input type="checkbox" id="terms-agree-check" onchange="termsGateToggle()" style="margin-top:3px">
       <span>I agree to the Terms &amp; Disclaimer</span>
@@ -695,6 +698,12 @@ document.addEventListener('DOMContentLoaded',function(){
         <button class="btn btn-primary btn-sm" onclick="openStudentModal()">+ Add Student</button>
         <button type="button" class="btn btn-outline btn-sm" onclick="openResultFile()">Open a result</button>
       </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px">
+        <button type="button" class="btn btn-outline btn-sm" onclick="olCheckMailboxes(true)">Check for results</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="olDownloadBackup()">Download teacher backup</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="olRestoreBackup()">Restore backup</button>
+      </div>
+      <p class="text-muted" style="margin:0 0 12px">If you clear this browser without a backup, your students' mailboxes can't be opened again.</p>
       <div id="students-list"></div>
     </div>
     <div id="tab-vocab" class="tab-section" style="display:none"><div id="vocab-content"></div></div>
@@ -740,7 +749,7 @@ document.addEventListener('DOMContentLoaded',function(){
             <li>AI lesson plans built for your student's grade and goals</li>
             <li>AI quizzes for non-math subjects</li>
             <li>Made by Lightchain AIVM</li>
-            <li>Everything still saved only on this computer</li>
+            <li>Saved on this computer. Class mailboxes are locked before they leave it.</li>
           </ul>
           <button type="button" class="btn btn-primary" id="btn-plan-premium" onclick="getPremiumPlan()">Get Premium</button>
         </section>
@@ -961,7 +970,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <!-- Welcome -->
       <div style="background:#f5f3ff;border:1px solid #CCCEEF;border-radius:12px;padding:18px 20px;margin-bottom:20px">
         <div style="font-size:17px;font-weight:800;color:#14152C;margin-bottom:8px">🐋 Welcome to OrcaLearn</div>
-        <div style="font-size:15px;color:#374151;line-height:1.7">OrcaLearn is a homeschool helper. It builds lesson plans and quizzes for any subject and grade level. <strong>Student names, plans, and scores stay in your browser.</strong> Premium AI requests pass through the OrcaLearn relay to the Lightchain AIVM network. The relay does not save them. Student names are never sent.</div>
+        <div style="font-size:15px;color:#374151;line-height:1.7">OrcaLearn is a homeschool helper. It builds lesson plans and quizzes for any subject and grade level. <strong>Saved on this computer. Class mailboxes are locked before they leave it.</strong> Premium AI requests pass through the OrcaLearn relay to the Lightchain AIVM network. The relay does not save them. Student names are never sent with a Premium lesson.</div>
       </div>
 
       <!-- Getting Started -->
@@ -1031,7 +1040,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <div style="margin-bottom:20px">
         <div style="font-size:16px;font-weight:800;color:#5B4BFF;margin-bottom:12px">🔗 Share with a student</div>
         <div style="font-size:15px;color:#374151;line-height:1.75">
-          Share sends a lesson or quiz as a link. Everything is packed inside the link itself, after the # sign. Browsers never send that part to a website, so orcalearn.ai never sees your lessons, quizzes, or answers.<br><br>
+          Share sends a lesson or quiz as a link. Everything is packed inside the link itself, after the # sign. Browsers never send that part to a website, so a link is not stored. A class mailbox is different: the locked copy is stored, and the server cannot read it.<br><br>
           Your student opens the link on their own computer. No account, no wallet.<br><br>
           When they finish a quiz, OrcaLearn gives them a link (or a small file) to send back. Open it on your computer and the score goes into your grade book. Your computer does the grading, using the answer key that never left it.<br><br>
           Good to know: anyone you send a link to can open it. Very long lessons are shared as a file instead of a link. This is a simple homeschool tool, not a locked exam system: someone else could take the quiz for your student.<br><br>
@@ -1041,9 +1050,25 @@ document.addEventListener('DOMContentLoaded',function(){
       <div style="height:1px;background:#e5e7eb;margin-bottom:20px"></div>
 
       <!-- Privacy -->
+      <div style="margin-bottom:20px">
+        <div style="font-size:16px;font-weight:800;color:#5B4BFF;margin-bottom:12px">📬 How class mailboxes work</div>
+        <div style="font-size:15px;color:#374151;line-height:1.75">
+          1. You set up each student's computer once with a link or QR code. Your student picks a PIN.<br>
+          2. When you send work, your browser locks it with that student's own key before it leaves your computer.<br>
+          3. The locked work waits in the student's mailbox on our server until they open it. The server can't read it and never sees names.<br>
+          4. Your student's answers come back locked the same way, and your browser grades them.<br>
+          5. Mailboxes empty themselves: items after 30 days, unused mailboxes after 90 days.<br>
+          6. Keep a teacher backup. If you lose it and clear your browser, nobody can unlock the mailboxes, us included.<br><br>
+          Treat the setup link and QR code like a house key. Show them only on screen or in person. If one leaks, use Reset.<br><br>
+          A copied browser profile can try every 4-digit PIN offline. The PIN stops a sibling at the keyboard, not a skilled attacker with the files.<br><br>
+          The teacher PIN keeps kids out of the grade book on a shared computer. It is not a password for your data.
+        </div>
+      </div>
+      <div style="height:1px;background:#e5e7eb;margin-bottom:20px"></div>
+
       <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:16px 18px">
         <div style="font-size:15px;font-weight:800;color:#065f46;margin-bottom:6px">🔒 Your Privacy</div>
-        <div style="font-size:14px;color:#374151;line-height:1.7">Student names, lesson plans, quiz scores, and progress stay <strong>in this browser</strong>. A Premium lesson sends the subject, the grade, and anything typed in Goals to the AI. It does not add the student name. Clearing this browser erases the saved plans, so use <strong>Download</strong> to keep the ones you want.</div>
+        <div style="font-size:14px;color:#374151;line-height:1.7">Saved on this computer. Class mailboxes are locked before they leave it. A Premium lesson sends the subject, the grade, and anything typed in Goals to the AI. It does not add the student name. If you clear this browser without a teacher backup, your students' mailboxes can't be opened again.</div>
         <button type="button" class="btn btn-danger" id="btn-erase-all" onclick="eraseAllData()" style="margin-top:12px;padding:10px 14px;font-size:14px;align-self:flex-start">Erase all OrcaLearn data on this computer</button>
       </div>
 
@@ -1164,17 +1189,27 @@ function loadData(){
     S.progress=d.progress||{};
     S.activeStudentId=d.activeStudentId||null;
     S.vocabHistory=d.vocabHistory||{};
+    S.teacherPin=(d.teacherPin&&d.teacherPin.salt&&d.teacherPin.hash)?d.teacherPin:null;
     if(S.students.length>0&&!S.activeStudentId) S.activeStudentId=S.students[0].id;
   }catch(e){console.error('loadData',e);}
 }
 function saveData(){
   try{
-    const d={
-      freeUsesLeft:S.freeUsesLeft,paidUntil:S.paidUntil,paymentTxHash:S.paymentTxHash,
-      wallet:S.addr,students:S.students,lessonHistory:S.plans,
-      quizHistory:S.quizHistory,assignments:S.assignments||[],progress:S.progress,activeStudentId:S.activeStudentId,
-      vocabHistory:S.vocabHistory
-    };
+    var d={};
+    try{d=JSON.parse(localStorage.getItem(LS_KEY)||'{}')||{};}catch(e){d={};}
+    if(!d||typeof d!=='object'||Array.isArray(d)) d={};
+    d.freeUsesLeft=S.freeUsesLeft;
+    d.paidUntil=S.paidUntil;
+    d.paymentTxHash=S.paymentTxHash;
+    d.wallet=S.addr;
+    d.students=S.students;
+    d.lessonHistory=S.plans;
+    d.quizHistory=S.quizHistory;
+    d.assignments=S.assignments||[];
+    d.progress=S.progress;
+    d.activeStudentId=S.activeStudentId;
+    d.vocabHistory=S.vocabHistory;
+    d.teacherPin=S.teacherPin||null;
     localStorage.setItem(LS_KEY,JSON.stringify(d));
   }catch(e){console.error('saveData',e);}
 }
@@ -2173,6 +2208,7 @@ function afterConnect(){
   }
 }
 function enterApp(){
+  if(window.olBlockEnter&&window.olBlockEnter())return;
   if(window.olTermsOk&&!window.olTermsOk()){window.requireTerms(enterApp);return;}
   if(window.openAppShell)window.openAppShell();
   else{el('landing').style.display='none';el('app').style.display='';el('app').classList.add('app-open');}
@@ -2181,6 +2217,7 @@ function enterApp(){
   showTab('home');
   renderLessons();renderQuiz();renderStudents();
   window._olPlanPromise=offerPlanChoice();
+  if(window.olCheckMailboxes) window.olCheckMailboxes(false);
 }
 function planAddr(){return String(S.addr||'').toLowerCase();}
 function planChoiceSeen(addr){
@@ -2321,6 +2358,7 @@ function renderHome(){
     '<div class="action-card" onclick="showTab(\'vocab\')"><div class="action-icon">&#x1F4D6;</div><div class="action-title">Vocabulary</div><div class="action-sub">Spelling &amp; sentences</div></div>'+
     '<div class="action-card" onclick="showTab(\'lessons\')"><div class="action-icon">&#x1F4DA;</div><div class="action-title">My Lessons</div><div class="action-sub">'+myPlans.length+' saved</div></div>'+
     '<div class="action-card" onclick="showTab(\'students\')"><div class="action-icon">&#x1F464;</div><div class="action-title">Students</div><div class="action-sub">'+S.students.length+' profile'+(S.students.length!==1?'s':'')+'</div></div>'+
+    '<div class="action-card" onclick="olCheckMailboxes(true)"><div class="action-icon">&#x1F4EC;</div><div class="action-title">Check for results</div><div class="action-sub">Class mailboxes</div></div>'+
     '</div>'+(isPaid()?'':'<button type="button" class="btn btn-primary home-unlock" id="btn-unlock-premium" onclick="openPaymentModal()">Unlock Premium AI</button>');
   const stats=
     '<div class="stats-grid mt-4">'+
@@ -2546,7 +2584,10 @@ function renderStudents(){
   }
   c.innerHTML=S.students.map(function(s){
     var sid=/^[A-Za-z0-9_-]+$/.test(String(s.id||''))?String(s.id):'';
-    var cards='<div class="student-card"><div class="student-card-avatar">'+s.avatar+'</div><div class="student-card-info"><div class="student-card-name">'+esc(s.name)+'</div><div class="student-card-grade">Grade '+s.grade+'</div></div><div class="student-card-actions"><button class="btn btn-secondary btn-sm" onclick="openStudentModal(\''+sid+'\')">Edit</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteStudent(\''+sid+'\')">Delete student</button></div></div>';
+    var mailBtns='';
+    if(sid&&s.mbox&&s.k) mailBtns='<button type="button" class="btn btn-secondary btn-sm" onclick="olShowSetup(\''+sid+'\')">Show setup link</button><button type="button" class="btn btn-outline btn-sm" onclick="olResetStudent(\''+sid+'\')">Reset this student\'s computer</button>';
+    else if(sid) mailBtns='<button type="button" class="btn btn-secondary btn-sm" onclick="olSetupStudent(\''+sid+'\')">Set up their computer</button>';
+    var cards='<div class="student-card"><div class="student-card-avatar">'+s.avatar+'</div><div class="student-card-info"><div class="student-card-name">'+esc(s.name)+'</div><div class="student-card-grade">Grade '+s.grade+'</div></div><div class="student-card-actions">'+mailBtns+'<button class="btn btn-secondary btn-sm" onclick="openStudentModal(\''+sid+'\')">Edit</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteStudent(\''+sid+'\')">Delete student</button></div></div>';
     var sent=(S.assignments||[]).filter(function(a){return a.studentId===s.id;});
     if(!sent.length) return cards;
     cards+='<div class="card" style="margin:-6px 0 14px;padding:12px 14px">';
@@ -2561,13 +2602,17 @@ function renderStudents(){
   }).join('');
 }
 function selectStudent(id){S.activeStudentId=id;saveData();renderHome();renderLessons();renderQuiz();}
-function deleteStudent(id){
+async function deleteStudent(id){
   id=String(id||'');
   if(!/^[A-Za-z0-9_-]+$/.test(id))return;
   var s=S.students.find(function(x){return x.id===id;});
   if(!s)return;
   var name=String(s.name||'this student');
-  if(!confirm('Delete '+name+'? This removes their lessons, quizzes, assignments, progress, and vocab from this computer. This cannot be undone.'))return;
+  if(!confirm('Delete '+name+'? This removes their lessons, quizzes, assignments, progress, and vocab from this computer. Their class mailbox is deleted too. This cannot be undone.'))return;
+  if(s.mbox&&s.k&&window.olDestroyMailbox){
+    var gone=await olDestroyMailbox(s);
+    if(!gone){toast('Could not delete the mailbox. Nothing was erased.',true);return;}
+  }
   S.students=S.students.filter(function(x){return x.id!==id;});
   S.plans=S.plans.filter(function(p){return p.studentId!==id;});
   S.quizHistory=S.quizHistory.filter(function(q){return q.studentId!==id;});
@@ -2584,8 +2629,18 @@ function deleteStudent(id){
   renderStudents();renderHome();renderLessons();renderQuiz();
   toast('Student removed.');
 }
-function eraseAllData(){
-  if(!confirm('Erase all OrcaLearn data on this computer? This removes students, lessons, quizzes, and progress stored on this computer. This does not touch Premium on the server. Premium comes back when the same wallet reconnects.'))return;
+async function eraseAllData(){
+  if(!confirm('Erase all OrcaLearn data on this computer? This removes students, lessons, quizzes, and progress stored on this computer. Class mailboxes on the server are deleted too. This does not touch Premium on the server. Premium comes back when the same wallet reconnects.'))return;
+  var students=(S.students||[]).slice();
+  for(var i=0;i<students.length;i++){
+    if(students[i]&&students[i].mbox&&students[i].k&&window.olDestroyMailbox){
+      var gone=await olDestroyMailbox(students[i]);
+      if(!gone){toast('Could not delete a mailbox. Nothing was erased.',true);return;}
+    }
+  }
+  try{localStorage.removeItem('orcalearn_student_keys');}catch(e){}
+  try{localStorage.removeItem('orcalearn_student_done');}catch(e){}
+  try{localStorage.removeItem('orcalearn_pin_fail');}catch(e){}
   try{localStorage.removeItem(LS_KEY);}catch(e){}
   try{localStorage.removeItem(window.OL_TERMS_KEY);}catch(e){}
   try{sessionStorage.removeItem(OL_PLAN_KEY);}catch(e){}
@@ -2609,7 +2664,7 @@ function saveStudent(){
   const editId=el('student-edit-id').value;
   if(editId){
     const idx=S.students.findIndex(s=>s.id===editId);
-    if(idx!==-1)S.students[idx]={id:editId,name,grade,avatar};
+    if(idx!==-1)S.students[idx]=Object.assign({},S.students[idx],{id:editId,name,grade,avatar});
   }else{
     const newS={id:uid(),name,grade,avatar};
     S.students.push(newS);
@@ -3602,6 +3657,7 @@ function closeGuest(){
   window._olHeld=null;
   var g=el('ol-guest');
   if(g){g.style.display='none';g.innerHTML='';g.removeAttribute('data-ready');}
+  if(window._olStudentMode&&window.olShowStudent){window.olShowStudent();return;}
   if(S.addr){if(window.openAppShell)window.openAppShell();showTab('home');}
   else{
     if(el('app')){el('app').classList.remove('app-open');el('app').style.display='none';}
@@ -3728,6 +3784,14 @@ function openShareModal(html,footerHtml){
   if(foot) foot.innerHTML=footerHtml||'';
   openModal('modal-share');
 }
+function olMailboxChoice(studentId, kind){
+  var s=(S.students||[]).find(function(x){return x&&x.id===studentId&&x.mbox&&x.k;});
+  if(!s) return '';
+  var id=/^[A-Za-z0-9_-]+$/.test(String(s.id||''))?String(s.id):'';
+  if(!id) return '';
+  var kindOk=kind==='lesson'?'lesson':'quiz';
+  return '<button type="button" class="btn btn-primary" style="margin-bottom:12px" onclick="olChooseMailboxSend(\''+id+'\',\''+kindOk+'\')">Send to '+esc(s.name)+'&#39;s mailbox</button>';
+}
 function openLessonShare(id){
   var p=S.plans.find(function(x){return x.id===id;});
   if(!p){toast('Open a lesson first.',true);return;}
@@ -3735,7 +3799,7 @@ function openLessonShare(id){
   var hasNotes=!!(p.goals&&String(p.goals).trim())||/Teacher Notes:/i.test(p.content||'');
   var notes=hasNotes?'<label class="toggle-row"><span class="toggle-label">Include my notes</span><input type="checkbox" id="share-notes"></label>':'';
   openShareModal(
-    '<p class="plan-p">Send this lesson as a link. The student opens it on their own computer.</p>'+
+    olMailboxChoice(p.studentId,'lesson')+'<p class="plan-p">Send this lesson as a link. The student opens it on their own computer.</p>'+
     '<div class="form-group"><label class="form-label">Name on the link (optional)</label><input id="share-from" class="form-input" maxlength="40" placeholder=""></div>'+
     shareNoteBox()+notes,
     '<button type="button" class="btn btn-secondary" onclick="closeModal(\'modal-share\')">Cancel</button><button type="button" class="btn btn-primary" onclick="confirmLessonShare()">Create link</button>'
@@ -3756,6 +3820,13 @@ async function confirmLessonShare(){
   if(note) payload.note=note;
   rememberAssignment({aid:aid,nonce:olRandHex(),studentId:p.studentId||'',type:'lesson',title:title,sentAt:Date.now(),questions:[],key:[],status:'waiting'});
   var foot=el('share-modal-footer');if(foot) foot.innerHTML='';
+  if(window._olSendMode==='mailbox'){
+    var sid=window._olSendStudent||'';
+    window._olSendMode='';
+    window._olSendStudent='';
+    if(window.olDeliverToMailbox) await olDeliverToMailbox(payload, sid);
+    return;
+  }
   await showPacked(payload,'ol1','lesson','orcalearn');
 }
 function quizMetaFromForm(qs){
@@ -3774,7 +3845,7 @@ function openQuizShare(meta){
   if(meta.qs.length>50){toast('This link is damaged.',true);return;}
   SHARE={kind:'quiz',meta:meta};
   openShareModal(
-    '<p class="plan-p">Send this quiz as a link. Your computer keeps the answer key.</p>'+
+    olMailboxChoice(meta.studentId,'quiz')+'<p class="plan-p">Send this quiz as a link. Your computer keeps the answer key.</p>'+
     '<div class="form-group"><label class="form-label">Name on the link (optional)</label><input id="share-from" class="form-input" maxlength="40"></div>'+
     shareNoteBox()+
     '<label class="toggle-row"><span class="toggle-label">Show answers to the student after each question</span><input type="checkbox" id="share-show-key"></label>'+
@@ -3787,6 +3858,7 @@ async function confirmQuizShare(){
   var from=String((el('share-from')&&el('share-from').value)||'').trim().slice(0,40);
   var note=shareNoteText(el('share-student-note')?el('share-student-note').value:'');
   var showKey=!!(el('share-show-key')&&el('share-show-key').checked);
+  if(window._olSendMode==='mailbox') showKey=false;
   var aid=olRandHex(),nonce=olRandHex();
   var questions=meta.qs.map(publicQuestion);
   var key=meta.qs.map(keyForQuestion);
@@ -3796,6 +3868,14 @@ async function confirmQuizShare(){
   if(note) payload.note=note;
   rememberAssignment({aid:aid,nonce:nonce,studentId:meta.studentId||'',type:'quiz',title:meta.title,sentAt:Date.now(),questions:questions,key:key,status:'waiting',subject:meta.subject,topicId:meta.topicId||'',grade:Number(meta.grade)||0});
   var foot=el('share-modal-footer');if(foot) foot.innerHTML='';
+  if(window._olSendMode==='mailbox'){
+    var sid=window._olSendStudent||meta.studentId||'';
+    window._olSendMode='';
+    window._olSendStudent='';
+    if(payload.key) delete payload.key;
+    if(window.olDeliverToMailbox) await olDeliverToMailbox(payload, sid);
+    return;
+  }
   await showPacked(payload,'ol1','quiz','orcalearn');
 }
 function shareQuizSetup(){
@@ -3846,8 +3926,14 @@ function renderGuestLesson(obj){
     cl+='<div class="day-check" id="gday-'+d+'"><input type="checkbox" id="gcb-'+d+'" onchange="toggleGuestDay('+d+',this.checked)"><label for="gcb-'+d+'">'+esc(dayLabel(obj.content,d))+'</label></div>';
   }
   cl+='</div>';
-  var main='<h2 class="plan-h" style="margin-top:0">'+esc(obj.title||'Lesson')+'</h2>'+cl+
-    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button type="button" class="btn btn-primary" onclick="saveSharedLesson()">Save to my OrcaLearn</button><button type="button" class="btn btn-secondary" onclick="closeGuest()">Close</button></div>'+
+  var primary=window._olStudentMode
+    ? '<button type="button" class="btn btn-primary" onclick="olSendLessonToTeacher()">Send done to your teacher</button>'
+    : '<button type="button" class="btn btn-primary" onclick="saveSharedLesson()">Save to my OrcaLearn</button>';
+  var lessonNote=window._olStudentMode
+    ? '<div class="form-group" style="margin-top:12px"><label class="form-label">Note to your teacher</label><textarea id="ol-lesson-note" class="form-textarea" maxlength="500" style="min-height:72px"></textarea><p id="ol-lesson-sent" class="plan-p"></p></div>'
+    : '';
+  var main='<h2 class="plan-h" style="margin-top:0">'+esc(obj.title||'Lesson')+'</h2>'+cl+lessonNote+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">'+primary+'<button type="button" class="btn btn-secondary" onclick="closeGuest()">Close</button></div>'+
     termsAgreeLine();
   var side=renderNoteCard('Note from your teacher', obj.note)+renderPlanHtml(String(obj.content||''));
   showGuest(guestShell(main,side,obj,'lesson'));
@@ -3931,12 +4017,17 @@ function renderGuestDone(){
     '<div class="form-group"><label class="form-label">Your name (optional)</label><input id="guest-name" class="form-input" maxlength="40" oninput="fillGuestResult()"></div>'+
     '<div class="form-group" style="margin-top:12px"><label class="form-label">Note to your teacher</label><textarea id="guest-note" class="form-textarea" maxlength="500" style="min-height:72px" oninput="countShareNote(\'guest-note\');fillGuestResult()"></textarea><p class="text-muted"><span id="guest-note-count">0</span> / 500</p>'+notePrivacyLine()+'</div>'+
     '<button type="button" class="btn btn-secondary" style="margin-top:12px" onclick="closeGuest()">Close</button>'+termsAgreeLine()+'</div>';
-  var side='<textarea id="guest-link-box" class="form-textarea" readonly style="min-height:120px"></textarea>'+
-    '<p id="guest-link-size" class="text-muted" style="margin-top:8px"></p>'+
-    '<div class="ol-link-actions"><button type="button" class="btn btn-primary" id="guest-copy-btn" onclick="copyGuestResult()">Copy link</button><button type="button" class="btn btn-secondary" onclick="downloadGuestResult()">Download result file</button></div>'+
-    '<p id="guest-copy-note" class="text-muted"></p>'+sharePrivacyNote();
+  var side;
+  if(window._olStudentMode){
+    side='<p class="plan-p">Add a note if you want, then send it to your teacher.</p><button type="button" class="btn btn-primary" onclick="olSendQuizToTeacher()">Send to your teacher</button><p id="ol-sent-note" class="plan-p" style="margin-top:12px"></p>';
+  }else{
+    side='<textarea id="guest-link-box" class="form-textarea" readonly style="min-height:120px"></textarea>'+
+      '<p id="guest-link-size" class="text-muted" style="margin-top:8px"></p>'+
+      '<div class="ol-link-actions"><button type="button" class="btn btn-primary" id="guest-copy-btn" onclick="copyGuestResult()">Copy link</button><button type="button" class="btn btn-secondary" onclick="downloadGuestResult()">Download result file</button></div>'+
+      '<p id="guest-copy-note" class="text-muted"></p>'+sharePrivacyNote();
+  }
   showGuest(guestShell(main,side,GUEST.payload,'result'));
-  fillGuestResult();
+  if(!window._olStudentMode) fillGuestResult();
 }
 function countGuestCorrect(){
   var ok=0,obj=GUEST.payload;
@@ -4160,6 +4251,12 @@ window.addEventListener('resize',function(){
 // ── INIT ──────────────────────────────────────────────────────────────────
 (async function init(){
   loadData();
+  if(!window.olMailboxReady){
+    await new Promise(function(r){window._olReady=r;setTimeout(r,4000);});
+  }
+  if(window.olBeforeBoot){
+    try{var stop=await window.olBeforeBoot();if(stop)return;}catch(e){console.error(e);}
+  }
   var incoming=window._olShareHash||'';
   if(/^#(olr?)(\d+)=/.test(incoming)){
     try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
@@ -4205,7 +4302,7 @@ window.addEventListener('resize',function(){
 
       <div style="margin-bottom:16px">
         <div style="font-size:14px;font-weight:700;color:#14152C;margin-bottom:6px">3. Your Data &amp; Privacy</div>
-        <p>Student profiles, lesson history, quiz results, and progress stay in this browser. OrcaLearn does not keep a copy of them. Premium requests pass through the OrcaLearn relay server, which does not store them. A Premium lesson sends the subject, the grade, and the goals you type. It does not add the student name. If a name is typed into goals, that text is sent with the lesson. Clearing browser data deletes the local copy. The operator is not responsible for any loss of data stored on your device. Shared lessons, quizzes and results are carried inside the link or file you send. OrcaLearn has no copy.</p>
+        <p>Student profiles, lesson plans, quiz scores, and progress stay in this browser. Student work sent through a class mailbox is stored encrypted on OrcaLearn's server for up to 30 days. The server can't read it, and it is deleted on schedule or when you delete it. Premium requests pass through the OrcaLearn relay server, which does not store them. A Premium lesson sends the subject, the grade, and the goals you type. It does not add the student name. If a name is typed into goals, that text is sent with the lesson. Clearing browser data deletes the local copy. If you clear this browser without a teacher backup, class mailboxes can't be opened again. The operator is not responsible for any loss of data stored on your device. Shared lessons, quizzes, and results can also travel inside a link or file you send.</p>
       </div>
       <div style="height:1px;background:#e5e7eb;margin-bottom:16px"></div>
 
@@ -4239,5 +4336,7 @@ window.addEventListener('resize',function(){
 </div>
 
 
+<script src="qrcode.js?v=20261214j"></script>
+<script src="mailbox.js?v=20261214j"></script>
 </body>
 </html>
