@@ -545,7 +545,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
 <input id="ol-open-file" type="file" accept=".orcalearn,.orcalearn-result,.json,application/json" style="display:none" onchange="onTeacherFile(this)">
 
 <script>
-window.OL_BUILD='20261214l';
+window.OL_BUILD='20261214m';
 (function(){
   try{
     localStorage.removeItem('orcalearn_student_keys');
@@ -1068,7 +1068,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <!-- Privacy -->
       <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:16px 18px">
         <div style="font-size:15px;font-weight:800;color:#065f46;margin-bottom:6px">🔒 Your Privacy</div>
-        <div style="font-size:14px;color:#374151;line-height:1.7">OrcaLearn never stores children's data. Names, lessons and scores stay on this computer. A Premium lesson or quiz sends only the subject and grade to the Lightchain AIVM network. Share links carry the lesson inside the link itself, so we never see or keep them. Clearing this browser erases everything, so use Download to keep what you need.</div>
+        <div style="font-size:14px;color:#374151;line-height:1.7">OrcaLearn never stores children's data. Names, lessons and scores stay on this computer. AI requests contain no student name, notes, or student answers. Share links carry the lesson inside the link itself, so we never see or keep them. Clearing this browser erases everything, so use Download to keep what you need.</div>
         <button type="button" class="btn btn-danger" id="btn-erase-all" onclick="eraseAllData()" style="margin-top:12px;padding:10px 14px;font-size:14px;align-self:flex-start">Erase all OrcaLearn data on this computer</button>
       </div>
 
@@ -2849,11 +2849,10 @@ async function explainWrong(){
   const box=el('quiz-explain');
   if(box)box.innerHTML=loadingHTML('Explaining the misses...','');
   const lines=QZ.misses.map(function(m,i){
-    const choices=m.choices?('\nChoices: '+m.choices.join(' | ')):'';
-    return (i+1)+'. Question: '+m.q+choices+'\nChosen: '+m.chosen+'\nCorrect: '+m.correct;
+    return (i+1)+'. Question: '+m.q+'\nCorrect: '+m.correct;
   }).join('\n');
   try{
-    const text=await aivmInference('You are OrcaLearn. Explain each missed homeschool question in 2 to 4 short sentences a parent can read aloud. Use only the questions and answers below. Do not use a student name.\n\n'+lines,function(msg){
+    const text=await aivmInference('You are OrcaLearn. Explain each missed homeschool question in 2 to 4 short sentences a parent can read aloud. Use only the question and the correct answer. Do not mention which answer was chosen. Do not use a student name.\n\n'+lines,function(msg){
       const live=el('quiz-explain');
       if(live)live.innerHTML='<p class="text-muted">'+esc(msg)+'</p>';
     });
@@ -3162,21 +3161,47 @@ function vocabParseAIBatch(text){
   }catch(e){return null;}
 }
 
+function vocabDropRepeats(batch,sid){
+  const seen=new Set(vocabHistoryFor(sid).map(function(e){return String(e.word||'').toLowerCase();}));
+  const used=new Set();
+  const out=[];
+  (batch||[]).forEach(function(w){
+    if(!w||typeof w.word!=='string')return;
+    const key=w.word.trim().toLowerCase();
+    if(!key||used.has(key)||seen.has(key))return;
+    used.add(key);
+    out.push(w);
+  });
+  return out;
+}
+function vocabLocalWord(word){
+  const want=String(word||'').trim();
+  const key=want.toLowerCase();
+  const found=Object.values(VOCAB_LISTS).flat().find(function(w){return w.word.toLowerCase()===key;});
+  if(found)return found;
+  return {word:want,phonetic:want.toUpperCase(),
+    definition:'Look this word up in a dictionary and write the definition in your notebook!',
+    example:'Write your own example sentence for "'+want+'" in your notebook.'};
+}
 async function vocabFetchAIBatch(band,sid,specificWord,onProgress){
-  const seen=vocabHistoryFor(sid).slice(0,50).map(e=>e.word).join(', ');
   const bandInfo=VOCAB_GRADE_BANDS.find(b=>b.id===band);
   const gradeDesc=bandInfo?bandInfo.subtitle:band;
-  const specific=specificWord?('Include the word "'+specificWord+'" as the first entry. '):'';
-  const avoid=seen?('Do NOT use these recently used words: '+seen+'. '):'';
-  const prompt='Generate a vocabulary list for '+gradeDesc+' students. '+specific+avoid+
-    'Return ONLY a JSON array of exactly 10 words. Each item must have: '+
+  const prompt='Generate a vocabulary list for '+gradeDesc+' students. Return ONLY a JSON array of exactly 10 words. Each item must have: '+
     '"word" (the vocabulary word), "phonetic" (simple syllable guide, e.g. "re-MARK-uh-bul"), '+
     '"definition" (clear age-appropriate definition, 1-2 sentences), '+
     '"example" (a natural example sentence). '+
     'Example: [{"word":"example","phonetic":"ig-ZAM-pul","definition":"Something used to illustrate a point.","example":"This sentence is an example."}] '+
     'Return ONLY the JSON array with no extra text.';
   const result=await aivmInference(prompt,onProgress);
-  return vocabParseAIBatch(result);
+  const parsed=vocabParseAIBatch(result)||[];
+  let batch=vocabDropRepeats(parsed,sid);
+  const want=String(specificWord||'').trim();
+  if(want){
+    const key=want.toLowerCase();
+    const fromAi=parsed.find(function(w){return String(w.word||'').trim().toLowerCase()===key;});
+    batch=[fromAi||vocabLocalWord(want)].concat(batch.filter(function(w){return String(w.word).toLowerCase()!==key;})).slice(0,10);
+  }
+  return batch;
 }
 
 function renderVocab(){
@@ -4230,7 +4255,7 @@ window.addEventListener('resize',function(){
 
       <div style="margin-bottom:16px">
         <div style="font-size:14px;font-weight:700;color:#14152C;margin-bottom:6px">3. Your Data &amp; Privacy</div>
-        <p>OrcaLearn never stores children's data. Names, lessons and scores stay on this computer. OrcaLearn and its relay never store children's data. A Premium request contains only the subject and grade, with no student name or notes. The relay keeps the paying wallet address and payment record, which is adult billing data, to confirm Premium. Shared lessons, quizzes, and results travel inside the link or file you send, and OrcaLearn has no copy. Clearing browser data deletes the local copy. The operator is not responsible for any loss of data stored on your device.</p>
+        <p>OrcaLearn never stores children's data. Names, lessons and scores stay on this computer. AI requests contain no student name, notes, or student answers. The relay keeps the paying wallet address and payment record, which is adult billing data, to confirm Premium. Shared lessons, quizzes, and results travel inside the link or file you send, and OrcaLearn has no copy. Clearing browser data deletes the local copy. The operator is not responsible for any loss of data stored on your device.</p>
       </div>
       <div style="height:1px;background:#e5e7eb;margin-bottom:16px"></div>
 
