@@ -344,6 +344,31 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
   .quiz-layout{display:grid;grid-template-columns:minmax(280px,0.8fr) minmax(360px,1.2fr);gap:18px;align-items:start;}
   .quiz-stage{display:block;background:white;border:1px solid var(--border);border-radius:16px;padding:16px;min-height:360px;}
 }
+#pc-only{display:none;}
+#ol-guest{display:none;position:fixed;inset:0;z-index:80;background:#f5f3ff;overflow:auto;}
+#ol-guest .ol-guest-inner{max-width:800px;margin:0 auto;padding:28px 18px 48px;}
+@media(max-width:1023px){
+  html,body{overflow:hidden;height:100%;}
+  #pc-only{
+    display:flex;position:fixed;inset:0;z-index:200000;overflow:hidden;
+    background:linear-gradient(180deg,#CCCEEF 0%,#ffffff 72%);
+    flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    padding:16px 18px 12px;box-sizing:border-box;
+  }
+  #landing,#app,#terms-gate,.bottom-nav,#ol-guest{display:none !important;}
+  #pc-only img{width:96px;height:96px;border-radius:22px;object-fit:cover;}
+  #pc-only h1{color:#14152C;font-size:24px;line-height:1.2;margin:10px 0 8px;max-width:22rem;}
+  #pc-only .pc-line{color:#14152C;font-size:15px;line-height:1.45;max-width:26rem;margin:0 0 14px;}
+  #pc-copy-btn{background:linear-gradient(135deg,#5B4BFF,#DD00AC);color:#fff;padding:12px 22px;border-radius:12px;font-size:16px;font-weight:700;}
+  #pc-only a{color:#5B4BFF;font-weight:700;text-decoration:none;}
+  #pc-only .site-footer{gap:4px;padding:10px 0 0;}
+  #pc-copy-note{min-height:1.2em;margin-top:8px;font-size:14px;font-weight:700;color:#14152C;}
+}
+@media(max-width:1023px) and (max-height:700px){
+  #pc-only img{width:72px;height:72px;border-radius:16px;}
+  #pc-only h1{font-size:22px;margin:6px 0;}
+  #pc-only .pc-line{font-size:14px;margin-bottom:10px;}
+}
 </style>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#5B4BFF">
@@ -384,6 +409,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
       <p class="landing-note">✨ Free: 5 starter lesson plans + unlimited math quizzes (templates, no wallet needed)<br>⚡ Premium (~$4.99/mo in native LCAI): personalized AI lessons &amp; quizzes via Lightchain AIVM</p>
       <p id="landing-wallet-hint" class="landing-note" style="display:none;color:#059669;font-weight:600;"></p>
       <button type="button" class="btn btn-secondary btn-sm mt-2" id="btn-continue-free" onclick="window.startFree&&window.startFree()">📚 Continue Without Wallet</button>
+      <button type="button" class="btn btn-secondary btn-sm mt-2" id="btn-open-share-file" onclick="openTeacherFile()">Open a file from my teacher</button>
       <div class="aivm-badge mt-2">Built on Lightchain</div>
       <a href="#" onclick="openModal('modal-terms');return false;" style="font-size:12px;color:#9ca3af;text-decoration:none;margin-top:6px;">📋 Terms &amp; Disclaimer</a>
       <div class="site-footer" style="align-items:flex-start;padding:8px 0 0;">
@@ -413,8 +439,30 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
   </main>
 </div>
 
+<div id="pc-only">
+  <img src="orcalearn-logo.png" alt="OrcaLearn" width="96" height="96">
+  <h1>OrcaLearn works best on a computer</h1>
+  <p class="pc-line" id="pc-only-line">Open orcalearn.ai on a laptop or desktop to plan lessons, run quizzes and practice vocab. Your data stays in that browser.</p>
+  <button type="button" class="btn" id="pc-copy-btn" onclick="copyPcLink()">Copy link</button>
+  <p id="pc-copy-note"></p>
+  <div class="site-footer">
+    <div class="aivm-badge">Built on Lightchain</div>
+    <a href="https://bridge.lightchain.ai/" target="_blank" rel="noopener">Get LCAI ↗</a>
+    <a href="https://keiko-dev-lcai.github.io/orcapod/" target="_blank" rel="noopener">🐬 Other Orca dApps →</a>
+    <div style="font-size:13px;">
+      <a href="https://x.com/KeikoDevLCAI" target="_blank" rel="noopener">𝕏 @KeikoDevLCAI</a>
+      <span style="color:#CCCEEF;margin:0 8px;">·</span>
+      <a href="https://orcamail.ai" target="_blank" rel="noopener">Contact via OrcaMail 🐬</a>
+    </div>
+  </div>
+</div>
+<div id="ol-guest"></div>
+<input id="ol-open-file" type="file" accept=".orcalearn,.orcalearn-result,.json,application/json" style="display:none" onchange="onTeacherFile(this)">
+
 <script>
-window.OL_BUILD='20261214b';
+window.OL_BUILD='20261214c';
+window._olFullHref=location.href;
+window._olShareHash=location.hash||'';
 window.OL_TERMS_KEY='orcalearn_terms_ok';
 window.olTermsOk=function(){try{return localStorage.getItem(window.OL_TERMS_KEY)==='1';}catch(e){return false;}};
 window._olAfterTerms=null;
@@ -468,12 +516,44 @@ window.connectWallet=function(){
     if(typeof openWalletPicker==='function'){try{openWalletPicker();}catch(e){console.error('openWalletPicker',e);}}
   });
 };
+window.copyPcLink=function(){
+  var url=window._olFullHref||location.href;
+  var note=document.getElementById('pc-copy-note');
+  var ok=false;
+  try{
+    var ta=document.createElement('textarea');
+    ta.value=url;ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.left='0';ta.style.top='0';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.focus();ta.select();
+    ok=!!document.execCommand('copy');
+    ta.remove();
+  }catch(e){}
+  var clip=null;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    clip=navigator.clipboard.writeText(url).then(function(){return true;},function(){return false;});
+  }
+  var finish=function(good){if(note)note.textContent=good?'Link copied':'Copy failed';};
+  if(ok){finish(true);return Promise.resolve(url);}
+  if(clip) return clip.then(function(good){finish(!!good);return url;});
+  finish(false);
+  return Promise.resolve(url);
+};
+window.syncPcOnlyLine=function(){
+  var line=document.getElementById('pc-only-line');
+  if(!line)return;
+  var h=window._olShareHash||'';
+  if(/^#ol\d+=/.test(h)||/^#olr\d+=/.test(h)){
+    line.textContent='Your teacher sent you something. Open this link on a computer to see it.';
+  }
+};
+window.syncPcOnlyLine();
 document.addEventListener('DOMContentLoaded',function(){
   ['hero-connect-btn','nav-connect-btn'].forEach(function(id){
     var b=document.getElementById(id);if(b)b.addEventListener('click',function(e){e.preventDefault();window.connectWallet();});
   });
   var freeBtn=document.getElementById('btn-continue-free');
   if(freeBtn)freeBtn.addEventListener('click',function(e){e.preventDefault();window.startFree&&window.startFree();});
+  window.syncPcOnlyLine();
 });
 </script>
 <div id="terms-gate" style="display:none;position:fixed;inset:0;z-index:90;background:rgba(20,21,44,0.55);align-items:center;justify-content:center;padding:20px;">
@@ -528,6 +608,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <div class="section-header">
         <h2 class="section-title">&#x1F464; Students</h2>
         <button class="btn btn-primary btn-sm" onclick="openStudentModal()">+ Add Student</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="openResultFile()">Open a result</button>
       </div>
       <div id="students-list"></div>
     </div>
@@ -655,6 +736,7 @@ document.addEventListener('DOMContentLoaded',function(){
     <div class="modal-body" id="modal-plan-body"></div>
     <div class="modal-footer" style="gap:8px;flex-wrap:wrap">
       <button class="btn btn-blue btn-sm" onclick="printPlan(_viewPlanId)">&#x1F34E; Download</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="openLessonShare(_viewPlanId)">Share</button>
       <button class="btn btn-green btn-sm" id="btn-certificate" onclick="printCertificate(_viewPlanId)" style="display:none">&#x1F3C6; Certificate</button>
       <button class="btn btn-danger btn-sm" onclick="confirmDeletePlan()">&#x1F5D1; Delete</button>
       <button class="btn btn-secondary" onclick="closeModal('modal-plan')">Close</button>
@@ -726,6 +808,18 @@ document.addEventListener('DOMContentLoaded',function(){
       <button class="btn btn-secondary" onclick="closeModal('modal-transcript')">Cancel</button>
       <button class="btn btn-purple-solid" onclick="generateTranscript()">&#x1F393; Create Progress Record</button>
     </div>
+  </div>
+</div>
+
+<!-- MODAL: SHARE -->
+<div id="modal-share" class="modal-overlay" style="display:none" onclick="overlayClose(event,'modal-share')">
+  <div class="modal" style="max-width:560px;max-height:92vh">
+    <div class="modal-header">
+      <h3>Share</h3>
+      <button class="modal-close" onclick="closeModal('modal-share')">&#x2715;</button>
+    </div>
+    <div class="modal-body" id="share-modal-body"></div>
+    <div class="modal-footer" id="share-modal-footer"></div>
   </div>
 </div>
 
@@ -804,6 +898,18 @@ document.addEventListener('DOMContentLoaded',function(){
         <div style="font-size:16px;font-weight:800;color:#5B4BFF;margin-bottom:12px">💳 Subscribing ($4.99/month)</div>
         <div style="font-size:15px;color:#374151;line-height:1.75">
           After your 5 free starter plans, open <strong>Upgrade</strong>. Connect MetaMask or Trust Wallet, then tap <strong>Pay with Wallet</strong>. The app switches to Lightchain, quotes ~$4.99 in native LCAI, and opens one confirm in your wallet. Premium lasts 31 days — no paste-hash needed.
+        </div>
+      </div>
+      <div style="height:1px;background:#e5e7eb;margin-bottom:20px"></div>
+
+      <div style="margin-bottom:20px">
+        <div style="font-size:16px;font-weight:800;color:#5B4BFF;margin-bottom:12px">🔗 Share with a student</div>
+        <div style="font-size:15px;color:#374151;line-height:1.75">
+          Share sends a lesson or quiz as a link. Everything is packed inside the link itself, after the # sign. Browsers never send that part to a website, so orcalearn.ai never sees your lessons, quizzes, or answers.<br><br>
+          Your student opens the link on their own computer. No account, no wallet.<br><br>
+          When they finish a quiz, OrcaLearn gives them a link (or a small file) to send back. Open it on your computer and the score goes into your grade book. Your computer does the grading, using the answer key that never left it.<br><br>
+          Good to know: anyone you send a link to can open it. Very long lessons are shared as a file instead of a link. This is a simple homeschool tool, not a locked exam system: someone else could take the quiz for your student.<br><br>
+          You can add a short note to a shared lesson or quiz, and your student can send a note back with their answers. Notes travel inside the link too.
         </div>
       </div>
       <div style="height:1px;background:#e5e7eb;margin-bottom:20px"></div>
@@ -897,7 +1003,7 @@ const MATH_TOPICS = [
 const S = {
   addr:null, provider:null, signer:null,
   students:[], activeStudentId:null,
-  plans:[], quizHistory:[], progress:{},
+  plans:[], quizHistory:[], progress:{}, assignments:[],
   freeUsesLeft:FREE_USES, paidUntil:null, paymentTxHash:null, serverPaid:false,
   vocabHistory:{},
   quizTimer:null
@@ -933,6 +1039,7 @@ function loadData(){
     S.students=d.students||[];
     S.plans=d.lessonHistory||[];
     S.quizHistory=d.quizHistory||[];
+    S.assignments=d.assignments||[];
     S.progress=d.progress||{};
     S.activeStudentId=d.activeStudentId||null;
     S.vocabHistory=d.vocabHistory||{};
@@ -944,7 +1051,7 @@ function saveData(){
     const d={
       freeUsesLeft:S.freeUsesLeft,paidUntil:S.paidUntil,paymentTxHash:S.paymentTxHash,
       wallet:S.addr,students:S.students,lessonHistory:S.plans,
-      quizHistory:S.quizHistory,progress:S.progress,activeStudentId:S.activeStudentId,
+      quizHistory:S.quizHistory,assignments:S.assignments||[],progress:S.progress,activeStudentId:S.activeStudentId,
       vocabHistory:S.vocabHistory
     };
     localStorage.setItem(LS_KEY,JSON.stringify(d));
@@ -2054,7 +2161,7 @@ function renderLessons(){
     h+='<div class="plan-card-header"><div class="plan-subject-icon">'+subj.icon+'</div><div class="plan-card-info">';
     h+='<div class="plan-card-title">'+esc(subj.name)+' &#x2014; Grade '+p.grade+'</div>';
     h+='<div class="plan-card-meta">'+(st?esc(st.name):'No student')+' &nbsp;&#183;&nbsp; '+total+' days &nbsp;&#183;&nbsp; '+date+'</div>';
-    h+='</div></div>';
+    h+='</div><button type="button" class="btn btn-outline btn-sm" onclick="event.stopPropagation();openLessonShare(\''+p.id+'\')">Share</button></div>';
     h+='<div class="plan-progress-bar"><div class="plan-progress-fill" style="width:'+pct+'%"></div></div>';
     h+='<div class="plan-progress-label">'+done+' of '+total+' days completed</div></div>';
   }
@@ -2197,7 +2304,7 @@ function openPlan(id){
   cl+='</div>';
   const note=(/Free Template|Upgrade to Premium/i.test(p.content||''))?'<div class="info-box" style="margin-top:12px">Upgrade to Premium for AI-personalized plans.</div>':'';
   const wide=wideApp()&&el('plan-pane');
-  const actions=wide?'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn btn-blue btn-sm" onclick="printPlan(\''+id+'\')">&#x1F34E; Download</button><button class="btn btn-green btn-sm" id="btn-certificate-desk" onclick="printCertificate(\''+id+'\')" style="display:'+(done.length>=total?'':'none')+'">&#x1F3C6; Certificate</button><button class="btn btn-danger btn-sm" onclick="confirmDeletePlan()">&#x1F5D1; Delete</button></div>':'';
+  const actions=wide?'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn btn-blue btn-sm" onclick="printPlan(\''+id+'\')">&#x1F34E; Download</button><button type="button" class="btn btn-outline btn-sm" onclick="openLessonShare(\''+id+'\')">Share</button><button class="btn btn-green btn-sm" id="btn-certificate-desk" onclick="printCertificate(\''+id+'\')" style="display:'+(done.length>=total?'':'none')+'">&#x1F3C6; Certificate</button><button class="btn btn-danger btn-sm" onclick="confirmDeletePlan()">&#x1F5D1; Delete</button></div>':'';
   const body='<div class="text-muted mb-4">'+(st?esc(st.name)+' &nbsp;&#183;&nbsp; ':'')+total+' days &nbsp;&#183;&nbsp; '+new Date(p.date).toLocaleDateString()+'</div>'+cl+'<div class="divider"></div>'+renderPlanHtml(p.content||'')+note+actions;
   if(wide){
     closeModal('modal-plan');
@@ -2242,7 +2349,20 @@ function renderStudents(){
     c.innerHTML='<div class="empty-state"><div class="empty-state-icon">&#x1F46A;</div><h3>No students yet</h3><p>Add your first student to get started.</p><button class="btn btn-primary btn-sm" onclick="openStudentModal()">+ Add Student</button></div>';
     return;
   }
-  c.innerHTML=S.students.map(s=>'<div class="student-card"><div class="student-card-avatar">'+s.avatar+'</div><div class="student-card-info"><div class="student-card-name">'+esc(s.name)+'</div><div class="student-card-grade">Grade '+s.grade+'</div></div><div class="student-card-actions"><button class="btn btn-secondary btn-sm" onclick="openStudentModal(\''+s.id+'\')">Edit</button></div></div>').join('');
+  c.innerHTML=S.students.map(function(s){
+    var cards='<div class="student-card"><div class="student-card-avatar">'+s.avatar+'</div><div class="student-card-info"><div class="student-card-name">'+esc(s.name)+'</div><div class="student-card-grade">Grade '+s.grade+'</div></div><div class="student-card-actions"><button class="btn btn-secondary btn-sm" onclick="openStudentModal(\''+s.id+'\')">Edit</button></div></div>';
+    var sent=(S.assignments||[]).filter(function(a){return a.studentId===s.id;});
+    if(!sent.length) return cards;
+    cards+='<div class="card" style="margin:-6px 0 14px;padding:12px 14px">';
+    sent.forEach(function(a){
+      var when=new Date(a.sentAt||Date.now()).toLocaleDateString();
+      var status=a.status==='returned'&&a.type==='quiz'?'Returned '+(a.score||0)+'/'+(a.total||0):'Waiting';
+      cards+='<div class="text-muted" style="margin:4px 0">'+esc(a.title||'Assignment')+' &nbsp;&#183;&nbsp; '+esc(when)+' &nbsp;&#183;&nbsp; '+esc(status)+'</div>';
+      if(a.note) cards+=renderNoteCard('Note from your student', a.note);
+    });
+    cards+='</div>';
+    return cards;
+  }).join('');
 }
 function selectStudent(id){S.activeStudentId=id;saveData();renderHome();renderLessons();renderQuiz();}
 function openStudentModal(id){
@@ -2285,7 +2405,7 @@ function renderQuiz(){
   h+='<div id="math-topic-row" class="form-group"><label class="form-label">Math Topic</label><select class="form-select" id="quiz-topic">'+topicOpts+'</select></div>';
   h+='<div class="form-group"><label class="form-label">Questions</label><select class="form-select" id="quiz-cnt"><option value="5">5 questions</option><option value="10" selected>10 questions</option></select></div>';
   h+='<div class="toggle-row"><span class="toggle-label">&#x23F1; Timer (60 sec per question)</span><label class="toggle"><input type="checkbox" id="quiz-tmr"><span class="toggle-slider"></span></label></div>';
-  h+='<button class="btn btn-primary" style="width:100%;padding:14px;font-size:16px" onclick="startQuiz()">&#x1F680; Start Quiz</button>';
+  h+='<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" style="flex:1;padding:14px;font-size:16px" onclick="startQuiz()">&#x1F680; Start Quiz</button><button type="button" class="btn btn-outline" style="padding:14px;font-size:16px" onclick="shareQuizSetup()">Share this quiz</button></div>';
   if(!isPaid()&&S.freeUsesLeft===0)h+='<p class="text-muted text-center">AI quizzes for non-math subjects require Premium. <span style="color:var(--purple);cursor:pointer;font-weight:600" onclick="openPaymentModal()">Upgrade &#x1F511;</span></p>';
   h+='</div>';
   const myQ=S.quizHistory.filter(q=>!S.activeStudentId||q.studentId===S.activeStudentId);
@@ -2399,7 +2519,7 @@ function renderQQ(){
     choicesH='<div style="display:flex;gap:10px;margin-top:4px"><input type="text" id="qtxt" class="form-input" placeholder="Your answer..." style="font-size:18px;text-align:center"><button class="btn btn-primary" style="padding:10px 20px;white-space:nowrap" onclick="ansTxt()">Check</button></div>';
   }
   const head=wideApp()?'<h3 class="plan-h" style="margin-top:0">'+esc(el('quiz-run-title')?.textContent||'Quiz')+'</h3>':'';
-  quizSet(head+'<div class="quiz-meta"><div class="quiz-progress">Q '+(QZ.cur+1)+' of '+QZ.cnt+' &nbsp;&#183;&nbsp; &#x2705; '+QZ.ok+'</div>'+timerH+'</div><div class="quiz-question">'+esc(q.q)+'</div>'+choicesH+'<div id="qfb"></div>');
+  quizSet(head+'<div class="quiz-meta"><div class="quiz-progress">Q '+(QZ.cur+1)+' of '+QZ.cnt+' &nbsp;&#183;&nbsp; &#x2705; '+QZ.ok+'</div>'+timerH+'</div><div class="quiz-question">'+esc(q.q)+'</div>'+choicesH+'<div id="qfb"></div><button type="button" class="btn btn-outline btn-sm" style="margin-top:12px" onclick="shareCurrentQuiz()">Share this quiz</button>');
   if(QZ.tmr)startQTimer();
 }
 function startQTimer(){
@@ -2465,7 +2585,7 @@ function finishQuiz(){
   const grade=pct>=90?'A':pct>=80?'B':pct>=70?'C':pct>=60?'D':'F';
   const explain=(QZ.isAI&&isPaid()&&QZ.misses&&QZ.misses.length)?'<button class="btn btn-outline" style="width:100%;margin-top:12px;padding:13px" onclick="explainWrong()">Explain my wrong answers</button><div id="quiz-explain"></div>':'';
   const head=wideApp()?'<h3 class="plan-h" style="margin-top:0">'+esc(el('quiz-run-title')?.textContent||'Quiz')+'</h3>':'';
-  quizSet(head+'<div class="quiz-score-card"><div class="score-big">'+pct+'%</div><div class="score-grade">'+grade+'</div><div class="score-label">'+QZ.ok+' of '+QZ.cnt+' correct</div><div class="text-muted mt-2">'+(QZ.st?esc(QZ.st.name)+' &nbsp;&#183;&nbsp; ':'')+esc(SUBJECTS[QZ.subject]?.name||QZ.subject)+'</div></div><div style="display:flex;gap:10px;margin-top:20px"><button class="btn btn-secondary" style="flex:1;padding:13px" onclick="quizClose();renderQuiz()">Done</button><button class="btn btn-primary" style="flex:1;padding:13px" onclick="reQuiz()">Try Again</button></div>'+explain);
+  quizSet(head+'<div class="quiz-score-card"><div class="score-big">'+pct+'%</div><div class="score-grade">'+grade+'</div><div class="score-label">'+QZ.ok+' of '+QZ.cnt+' correct</div><div class="text-muted mt-2">'+(QZ.st?esc(QZ.st.name)+' &nbsp;&#183;&nbsp; ':'')+esc(SUBJECTS[QZ.subject]?.name||QZ.subject)+'</div></div><div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="btn btn-secondary" style="flex:1;padding:13px" onclick="quizClose();renderQuiz()">Done</button><button class="btn btn-primary" style="flex:1;padding:13px" onclick="reQuiz()">Try Again</button><button type="button" class="btn btn-outline" style="flex:1;padding:13px" onclick="shareCurrentQuiz()">Share this quiz</button></div>'+explain);
   const result={date:Date.now(),subject:QZ.subject,topicId:QZ.topicId,grade:QZ.st?.grade||0,score:QZ.ok,total:QZ.cnt,pct,letterGrade:grade,elapsed,studentId:QZ.sid};
   S.quizHistory.unshift(result);saveData();renderQuiz();renderHome();
 }
@@ -2599,7 +2719,7 @@ function printProgressReport(){
   const plansRows=myPlans.length===0?'<tr><td colspan="4" style="text-align:center;color:#9ca3af">No plans yet</td></tr>':
     myPlans.map(p=>{const prog=(S.progress[st.id]||{})[p.id]||{};const done=prog.completedDays?.length||0;const tot=p.numDays||5;const pct=Math.round((done/tot)*100);return '<tr><td>'+esc(SUBJECTS[p.subject]?.name||p.subject)+'</td><td>Grade '+p.grade+'</td><td>'+done+'/'+tot+' days</td><td><div class="progress-bar" style="width:80px;display:inline-block"><div class="progress-fill" style="width:'+pct+'%"></div></div> '+pct+'%</td></tr>';}).join('');
   const qRows=myQ.length===0?'<tr><td colspan="4" style="text-align:center;color:#9ca3af">No quizzes yet</td></tr>':
-    myQ.slice(0,10).map(r=>{const gc=r.letterGrade?'grade-'+r.letterGrade:'';return '<tr><td>'+esc(SUBJECTS[r.subject]?.name||r.subject)+'</td><td>Grade '+r.grade+'</td><td>'+r.score+'/'+r.total+'</td><td><span class="badge-grade '+gc+'">'+(r.letterGrade||r.pct+'%')+'</span></td></tr>';}).join('');
+    myQ.slice(0,10).map(r=>{const gc=r.letterGrade?'grade-'+r.letterGrade:'';const note=r.note?('<div>'+esc(shareNoteText(r.note)).replace(/\n/g,'<br>')+'</div>'):'';return '<tr><td>'+esc(SUBJECTS[r.subject]?.name||r.subject)+note+'</td><td>Grade '+r.grade+'</td><td>'+r.score+'/'+r.total+'</td><td><span class="badge-grade '+gc+'">'+(r.letterGrade||r.pct+'%')+'</span></td></tr>';}).join('');
   const body='<div class="orca-header"><div class="orca-logo">&#x1F433;</div><div><div class="orca-title">OrcaLearn</div><div class="orca-sub">Progress Report</div></div></div><h1>'+st.avatar+' '+esc(st.name)+'</h1><p class="meta">Grade '+st.grade+' &nbsp;&#183;&nbsp; '+new Date().toLocaleDateString()+'</p><h2>Summary</h2><table><tr><th>Lesson Plans</th><th>Days Completed</th><th>Quizzes</th><th>Avg Score</th></tr><tr><td>'+myPlans.length+'</td><td>'+totalDone+'</td><td>'+myQ.length+'</td><td>'+(avg!==null?avg+'%':'&#x2014;')+'</td></tr></table><h2>Lesson Plans</h2><table><tr><th>Subject</th><th>Grade</th><th>Progress</th><th>Completion</th></tr>'+plansRows+'</table><h2>Recent Quizzes</h2><table><tr><th>Subject</th><th>Grade</th><th>Score</th><th>Grade</th></tr>'+qRows+'</table><div class="footer">OrcaLearn v2 &nbsp;&#183;&nbsp; '+new Date().toLocaleDateString()+'</div>';
   printBase('Progress Report &#x2014; '+esc(st.name),body);
 }
@@ -2627,7 +2747,9 @@ async function exportPortfolio(){
   const totalDone=Object.values(S.progress[st.id]||{}).reduce((a,p)=>a+(p.completedDays?.length||0),0);
   const avg=myQ.length>0?Math.round(myQ.reduce((a,r)=>a+r.pct,0)/myQ.length):null;
   const planRows=myPlans.map(p=>{const pr=(S.progress[st.id]||{})[p.id]||{};const d=pr.completedDays?.length||0;const t=p.numDays||5;return '<tr><td>'+esc(SUBJECTS[p.subject]?.name||p.subject)+'</td><td>Grade '+p.grade+'</td><td>'+d+'/'+t+'</td><td>'+Math.round((d/t)*100)+'%</td></tr>';}).join('');
-  folder.file('progress_report.html',makeHtml('Progress — '+st.name,'<h1>'+st.avatar+' '+esc(st.name)+'</h1><p style="color:#6b7280;margin-bottom:20px">Grade '+st.grade+' &nbsp;&#183;&nbsp; '+new Date().toLocaleDateString()+'</p><h2>Summary</h2><table><tr><th>Plans</th><th>Days</th><th>Quizzes</th><th>Avg Score</th></tr><tr><td>'+myPlans.length+'</td><td>'+totalDone+'</td><td>'+myQ.length+'</td><td>'+(avg!==null?avg+'%':'—')+'</td></tr></table><h2>Lesson Plans</h2><table><tr><th>Subject</th><th>Grade</th><th>Progress</th><th>%</th></tr>'+planRows+'</table><div class="footer">OrcaLearn v2 &nbsp;&#183;&nbsp; '+new Date().toLocaleDateString()+'</div>'));
+  const quizRows=myQ.map(r=>{const note=r.note?('<div>'+esc(shareNoteText(r.note)).replace(/\n/g,'<br>')+'</div>'):'';return '<tr><td>'+esc(SUBJECTS[r.subject]?.name||r.subject)+note+'</td><td>'+r.score+'/'+r.total+'</td><td>'+r.pct+'%</td></tr>';}).join('');
+  const quizTable=myQ.length?'<h2>Quizzes</h2><table><tr><th>Subject</th><th>Score</th><th>%</th></tr>'+quizRows+'</table>':'';
+  folder.file('progress_report.html',makeHtml('Progress — '+st.name,'<h1>'+st.avatar+' '+esc(st.name)+'</h1><p style="color:#6b7280;margin-bottom:20px">Grade '+st.grade+' &nbsp;&#183;&nbsp; '+new Date().toLocaleDateString()+'</p><h2>Summary</h2><table><tr><th>Plans</th><th>Days</th><th>Quizzes</th><th>Avg Score</th></tr><tr><td>'+myPlans.length+'</td><td>'+totalDone+'</td><td>'+myQ.length+'</td><td>'+(avg!==null?avg+'%':'—')+'</td></tr></table><h2>Lesson Plans</h2><table><tr><th>Subject</th><th>Grade</th><th>Progress</th><th>%</th></tr>'+planRows+'</table>'+quizTable+'<div class="footer">OrcaLearn v2 &nbsp;&#183;&nbsp; '+new Date().toLocaleDateString()+'</div>'));
   const plansFolder=folder.folder('lesson_plans');
   for(const p of myPlans){
     const pr=(S.progress[st.id]||{})[p.id]||{completedDays:[]};
@@ -3156,9 +3278,639 @@ function showLandingWalletHint(){
     hint.style.display='none';
   }catch{}
 }
+// ── SHARE LINKS (fragment only — never sent to the server) ───────────────
+var GUEST=null;
+var SHARE=null;
+function olRandHex(){
+  var a=new Uint8Array(16);
+  if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);
+  else for(var i=0;i<a.length;i++)a[i]=Math.floor(Math.random()*256);
+  return Array.from(a).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+}
+function olDesktop(){return !!(window.matchMedia&&window.matchMedia('(min-width:1024px)').matches);}
+function bytesToB64url(bytes){
+  var bin='',chunk=0x8000;
+  for(var i=0;i<bytes.length;i+=chunk) bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+chunk));
+  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function b64urlToBytes(s){
+  var b=String(s||'').replace(/-/g,'+').replace(/_/g,'/');
+  while(b.length%4)b+='=';
+  var bin=atob(b),out=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);
+  return out;
+}
+async function deflateRaw(text){
+  if(typeof CompressionStream!=='function') throw new Error('no compression');
+  var stream=new Blob([new TextEncoder().encode(text)]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function inflateRaw(bytes){
+  if(!bytes||bytes.length>300000) throw new Error('too big');
+  if(typeof DecompressionStream!=='function') throw new Error('no compression');
+  var stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  var reader=stream.getReader(),chunks=[],total=0;
+  while(true){
+    var step=await reader.read();
+    if(step.done) break;
+    total+=step.value.length;
+    if(total>300000){try{reader.cancel();}catch(e){} throw new Error('too big');}
+    chunks.push(step.value);
+  }
+  var out=new Uint8Array(total),o=0;
+  chunks.forEach(function(c){out.set(c,o);o+=c.length;});
+  return new TextDecoder().decode(out);
+}
+function shareRoot(){
+  if(location.protocol==='http:'||location.protocol==='https:') return location.origin+'/';
+  return location.href.split('#')[0].replace(/ /g,'%20');
+}
+async function packPayload(obj,kind){
+  var json=JSON.stringify(obj);
+  var bytes=await deflateRaw(json);
+  return {url:shareRoot()+'#'+kind+'='+bytesToB64url(bytes),json:json,obj:obj};
+}
+function kitFooter(){
+  return '<div class="site-footer"><div class="aivm-badge">Built on Lightchain</div>'+
+    '<a href="https://bridge.lightchain.ai/" target="_blank" rel="noopener" style="color:#5B4BFF;font-size:14px;">Get LCAI ↗</a>'+
+    '<a href="https://keiko-dev-lcai.github.io/orcapod/" target="_blank" rel="noopener" style="color:#5B4BFF;font-size:14px;">🐬 Other Orca dApps →</a>'+
+    '<div style="font-size:13px;"><a href="https://x.com/KeikoDevLCAI" target="_blank" rel="noopener" style="color:#5B4BFF;font-weight:600;text-decoration:none;">𝕏 @KeikoDevLCAI</a>'+
+    '<span style="color:#CCCEEF;margin:0 8px;">·</span>'+
+    '<a href="https://orcamail.ai" target="_blank" rel="noopener" style="color:#5B4BFF;font-weight:600;text-decoration:none;">Contact via OrcaMail 🐬</a></div></div>';
+}
+function termsAgreeLine(){
+  return '<p class="text-muted" style="margin-top:16px">By using this you agree to the <a href="#" onclick="openModal(\'modal-terms\');return false;" style="color:#5B4BFF;font-weight:700">Terms &amp; Disclaimer</a></p>';
+}
+function greetLine(obj){
+  var name=obj&&obj.from?String(obj.from).trim():'';
+  return '<p class="plan-p" style="font-weight:700">'+(name?('For: '+esc(name)):'From your teacher')+'</p>';
+}
+function showGuest(html){
+  var g=el('ol-guest');if(!g)return;
+  g.innerHTML=html;
+  g.style.display='block';
+  g.setAttribute('data-ready','1');
+  if(el('landing'))el('landing').style.display='none';
+  if(el('app'))el('app').style.display='none';
+}
+function renderWhenWide(fn){
+  window._olHeld=fn;
+  if(olDesktop()) fn();
+}
+function closeGuest(){
+  GUEST=null;
+  window._olHeld=null;
+  var g=el('ol-guest');
+  if(g){g.style.display='none';g.innerHTML='';g.removeAttribute('data-ready');}
+  if(S.addr){if(window.openAppShell)window.openAppShell();showTab('home');}
+  else{
+    if(el('app')){el('app').classList.remove('app-open');el('app').style.display='none';}
+    if(el('landing'))el('landing').style.display='';
+  }
+}
+function showGuestMessage(text,withKit){
+  var html='<div class="ol-guest-inner" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">'+
+    '<p class="plan-p" style="font-size:18px;font-weight:700;color:#14152C">'+esc(text)+'</p>';
+  if(withKit) html+='<button type="button" class="btn btn-secondary btn-sm" style="margin-top:12px" onclick="closeGuest()">Close</button>'+kitFooter();
+  html+='</div>';
+  showGuest(html);
+}
+function stripTeacherNotes(text){
+  return String(text||'').replace(/\n?Teacher Notes:\s*[^\n]*/gi,'\n');
+}
+function publicQuestion(q){
+  if(!q||!q.choices||q.input) return {q:String(q&&q.q||''),input:true};
+  return {q:String(q.q||''),choices:q.choices.map(function(c){return String(c);})};
+}
+function keyForQuestion(q){
+  if(!q||!q.choices||q.input) return String(q&&q.ans!=null?q.ans:'');
+  if(q.isIndex) return Number(q.ans);
+  var idx=q.choices.findIndex(function(c){return String(c)===String(q.ans)||Number(c)===Number(q.ans);});
+  return idx<0?0:idx;
+}
+function rememberAssignment(row){
+  S.assignments=S.assignments||[];
+  S.assignments.unshift(row);
+  saveData();
+  renderStudents();
+}
+function sharePrivacyNote(){
+  return '<p class="text-muted">Everything is inside the link. orcalearn.ai never receives it. Anyone you send the link to can open it.</p>';
+}
+function cleanShareNote(text){
+  if(typeof text!=='string') return '';
+  return text.replace(/\r\n/g,'\n').replace(/\r/g,'\n').replace(/[\u0000-\u0009\u000B\u000C\u000E-\u001F\u007F]/g,'').slice(0,500);
+}
+function shareNoteText(text){
+  return cleanShareNote(text).trim();
+}
+function renderNoteCard(title,text){
+  var clean=shareNoteText(text);
+  if(!clean) return '';
+  return '<div class="ol-note-card card" style="margin:0 0 14px"><div style="font-weight:800;color:#5B4BFF;margin-bottom:6px">'+esc(title)+'</div><div class="plan-p ol-note-body">'+esc(clean).replace(/\n/g,'<br>')+'</div></div>';
+}
+function shareNoteBox(){
+  return '<div class="form-group"><label class="form-label">Note to your student</label><textarea id="share-student-note" class="form-textarea" maxlength="500" style="min-height:72px" oninput="countShareNote(\'share-student-note\')"></textarea><p class="text-muted"><span id="share-student-note-count">0</span> / 500</p><p class="text-muted">Your note travels inside the link. Don\'t put full names or private details in it.</p></div>';
+}
+function countShareNote(id){
+  var box=el(id),c=el(id+'-count');
+  if(!box) return;
+  var v=cleanShareNote(box.value);
+  if(box.value!==v){
+    var pos=box.selectionStart||v.length;
+    box.value=v;
+    try{box.setSelectionRange(Math.min(pos,v.length),Math.min(pos,v.length));}catch(e){}
+  }
+  if(c) c.textContent=String(box.value.length);
+}
+function notePrivacyLine(){
+  return '<p class="text-muted">Your note travels inside the link. Don\'t put full names or private details in it.</p>';
+}
+async function showPacked(payload,kind,fileName,fileExt){
+  var body=el('share-modal-body');if(!body)return;
+  var packed=null,err='';
+  try{packed=await packPayload(payload,kind);}catch(e){err='This browser cannot build a share link. Download the share file instead.';}
+  var tooLong=!!(packed&&packed.url.length>8000);
+  var html='';
+  if(err) html+='<p class="plan-p">'+esc(err)+'</p>';
+  else if(tooLong){
+    var longMsg=(payload&&payload.note)?'Too long for a link with this note. Shorten the note or use the share file.':'This is too long for a link in email or chat. Download the share file instead.';
+    html+='<p class="plan-p">'+esc(longMsg)+'</p><p class="text-muted">Link is '+packed.url.length.toLocaleString('en-US')+' characters</p>';
+  }
+  else html+='<textarea id="share-link-box" class="form-textarea" readonly style="min-height:88px">'+esc(packed.url)+'</textarea><p class="text-muted" style="margin-top:8px">Link is '+packed.url.length.toLocaleString('en-US')+' characters</p>';
+  html+=sharePrivacyNote();
+  html+='<p id="share-copy-note" class="text-muted"></p>';
+  body.innerHTML=html;
+  window._olPacked=packed;
+  window._olPackFile={name:fileName,ext:fileExt,json:JSON.stringify(payload)};
+  var foot=el('share-modal-footer');
+  var copyBtn=(!err&&packed&&!tooLong)?'<button type="button" class="btn btn-primary" onclick="copyPackedLink()">Copy link</button>':'';
+  if(foot) foot.innerHTML=copyBtn+'<button type="button" class="btn btn-secondary" onclick="downloadPackedFile()">Download share file</button>';
+}
+function copyPackedLink(){
+  var url=window._olPacked&&window._olPacked.url;
+  if(!url)return;
+  var note=el('share-copy-note');
+  var ok=fallbackCopy(url);
+  var clip=null;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    clip=navigator.clipboard.writeText(url).then(function(){return true;},function(){return false;});
+  }
+  var finish=function(good){if(note)note.textContent=good?'Link copied':'Copy failed';};
+  if(ok){finish(true);return;}
+  if(clip) clip.then(function(good){finish(!!good);});
+  else finish(false);
+}
+function fallbackCopy(url){
+  var ta=document.createElement('textarea');
+  var ok=false;
+  ta.value=url;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.left='0';ta.style.top='0';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.focus();ta.select();
+  try{ok=document.execCommand('copy');}catch(e){}
+  ta.remove();
+  return !!ok;
+}
+function downloadPackedFile(){
+  var f=window._olPackFile;if(!f)return;
+  var blob=new Blob([f.json],{type:'application/json'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=(f.name||'share')+'.'+(f.ext||'orcalearn');
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+}
+function openShareModal(html,footerHtml){
+  var body=el('share-modal-body'),foot=el('share-modal-footer');
+  if(body) body.innerHTML=html;
+  if(foot) foot.innerHTML=footerHtml||'';
+  openModal('modal-share');
+}
+function openLessonShare(id){
+  var p=S.plans.find(function(x){return x.id===id;});
+  if(!p){toast('Open a lesson first.',true);return;}
+  SHARE={kind:'lesson',plan:p};
+  var hasNotes=!!(p.goals&&String(p.goals).trim())||/Teacher Notes:/i.test(p.content||'');
+  var notes=hasNotes?'<label class="toggle-row"><span class="toggle-label">Include my notes</span><input type="checkbox" id="share-notes"></label>':'';
+  openShareModal(
+    '<p class="plan-p">Send this lesson as a link. The student opens it on their own computer.</p>'+
+    '<div class="form-group"><label class="form-label">Name on the link (optional)</label><input id="share-from" class="form-input" maxlength="40" placeholder=""></div>'+
+    shareNoteBox()+notes,
+    '<button type="button" class="btn btn-secondary" onclick="closeModal(\'modal-share\')">Cancel</button><button type="button" class="btn btn-primary" onclick="confirmLessonShare()">Create link</button>'
+  );
+}
+async function confirmLessonShare(){
+  var p=SHARE&&SHARE.plan;if(!p)return;
+  var from=String((el('share-from')&&el('share-from').value)||'').trim().slice(0,40);
+  var note=shareNoteText(el('share-student-note')?el('share-student-note').value:'');
+  var include=!!(el('share-notes')&&el('share-notes').checked);
+  var content=String(p.content||'');
+  if(!include) content=stripTeacherNotes(content);
+  var aid=olRandHex();
+  var subj=SUBJECTS[p.subject]||{name:p.subject||'Lesson',icon:'📄'};
+  var title=subj.name+' — Grade '+p.grade;
+  var payload={t:'lesson',v:1,subject:String(p.subject||''),grade:Number(p.grade)||0,numDays:Number(p.numDays)||5,title:title,content:content,sid:aid};
+  if(from) payload.from=from;
+  if(note) payload.note=note;
+  rememberAssignment({aid:aid,nonce:olRandHex(),studentId:p.studentId||'',type:'lesson',title:title,sentAt:Date.now(),questions:[],key:[],status:'waiting'});
+  var foot=el('share-modal-footer');if(foot) foot.innerHTML='';
+  await showPacked(payload,'ol1','lesson','orcalearn');
+}
+function quizMetaFromForm(qs){
+  var sid=S.students.length>0?(el('quiz-st')?.value||S.activeStudentId||''):'';
+  var st=S.students.find(function(s){return s.id===sid;})||null;
+  var subject=(el('quiz-subject')&&el('quiz-subject').value)||'math';
+  var grade=st?st.grade:6;
+  var topicId=(el('quiz-topic')&&el('quiz-topic').value)||'mixed';
+  var topicInfo=MATH_TOPICS.find(function(t){return t.id===topicId;});
+  var topic=subject==='math'?(topicInfo?topicInfo.label:topicId):(SUBJECTS[subject]?SUBJECTS[subject].name:subject);
+  var title=(SUBJECTS[subject]?SUBJECTS[subject].name:subject)+' — '+topic;
+  return {qs:qs,subject:subject,grade:grade,topic:topic,topicId:subject==='math'?topicId:'',studentId:sid,title:title};
+}
+function openQuizShare(meta){
+  if(!meta||!meta.qs||!meta.qs.length){toast('No quiz to share yet.',true);return;}
+  if(meta.qs.length>50){toast('This link is damaged.',true);return;}
+  SHARE={kind:'quiz',meta:meta};
+  openShareModal(
+    '<p class="plan-p">Send this quiz as a link. Your computer keeps the answer key.</p>'+
+    '<div class="form-group"><label class="form-label">Name on the link (optional)</label><input id="share-from" class="form-input" maxlength="40"></div>'+
+    shareNoteBox()+
+    '<label class="toggle-row"><span class="toggle-label">Show answers to the student after each question</span><input type="checkbox" id="share-show-key"></label>'+
+    '<p class="text-muted">The answers will be inside the link, so a student who knows how could find them.</p>',
+    '<button type="button" class="btn btn-secondary" onclick="closeModal(\'modal-share\')">Cancel</button><button type="button" class="btn btn-primary" onclick="confirmQuizShare()">Create link</button>'
+  );
+}
+async function confirmQuizShare(){
+  var meta=SHARE&&SHARE.meta;if(!meta)return;
+  var from=String((el('share-from')&&el('share-from').value)||'').trim().slice(0,40);
+  var note=shareNoteText(el('share-student-note')?el('share-student-note').value:'');
+  var showKey=!!(el('share-show-key')&&el('share-show-key').checked);
+  var aid=olRandHex(),nonce=olRandHex();
+  var questions=meta.qs.map(publicQuestion);
+  var key=meta.qs.map(keyForQuestion);
+  var payload={t:'quiz',v:1,subject:meta.subject,grade:Number(meta.grade)||0,topic:meta.topic,questions:questions,aid:aid,n:nonce};
+  if(showKey) payload.key=key;
+  if(from) payload.from=from;
+  if(note) payload.note=note;
+  rememberAssignment({aid:aid,nonce:nonce,studentId:meta.studentId||'',type:'quiz',title:meta.title,sentAt:Date.now(),questions:questions,key:key,status:'waiting',subject:meta.subject,topicId:meta.topicId||'',grade:Number(meta.grade)||0});
+  var foot=el('share-modal-footer');if(foot) foot.innerHTML='';
+  await showPacked(payload,'ol1','quiz','orcalearn');
+}
+function shareQuizSetup(){
+  var subject=el('quiz-subject')?el('quiz-subject').value:'math';
+  if(subject!=='math'&&isPaid()&&S.addr&&S.signer){
+    toast('Start the quiz first. Share appears after the questions are ready.');
+    return;
+  }
+  var sid=S.students.length>0?(el('quiz-st')?.value||null):null;
+  var st=S.students.find(function(s){return s.id===sid;})||null;
+  var grade=st?st.grade:6;
+  var cnt=parseInt((el('quiz-cnt')&&el('quiz-cnt').value)||'10',10)||10;
+  if(cnt>50) cnt=50;
+  var topicId=(el('quiz-topic')&&el('quiz-topic').value)||'mixed';
+  var qs=[];
+  if(subject==='math'){
+    for(var i=0;i<cnt;i++){
+      var q=genMathQ(topicId,grade);
+      q.choices=makeMathChoices(q.ans,q.txt,grade);
+      if(!q.choices) q.input=true;
+      qs.push(q);
+    }
+  }else qs=getFreeTierQuiz(subject,cnt);
+  openQuizShare(quizMetaFromForm(qs));
+}
+function shareCurrentQuiz(){
+  if(!QZ||!QZ.qs||!QZ.qs.length){toast('Start the quiz first. Share appears after the questions are ready.');return;}
+  var subject=QZ.subject||'math';
+  var topicInfo=MATH_TOPICS.find(function(t){return t.id===QZ.topicId;});
+  var topic=subject==='math'?(topicInfo?topicInfo.label:(QZ.topicId||'Mixed Practice')):(SUBJECTS[subject]?SUBJECTS[subject].name:subject);
+  openQuizShare({qs:QZ.qs,subject:subject,grade:QZ.st?QZ.st.grade:6,topic:topic,topicId:QZ.topicId||'',studentId:QZ.sid||'',title:(SUBJECTS[subject]?SUBJECTS[subject].name:subject)+' — '+topic});
+}
+function validShareQuestions(qs){
+  if(!Array.isArray(qs)||qs.length<1||qs.length>50) return false;
+  return qs.every(function(q){
+    if(!q||typeof q.q!=='string'||!q.q.trim()||q.q.length>4000) return false;
+    if(q.input===true) return true;
+    if(!Array.isArray(q.choices)||q.choices.length<2||q.choices.length>6) return false;
+    return q.choices.every(function(c){return typeof c==='string'&&c.trim()&&c.length<=500;});
+  });
+}
+function renderGuestLesson(obj){
+  GUEST={kind:'lesson',payload:obj,days:{}};
+  var days=parseInt(obj.numDays,10)||5;
+  if(days<1||days>31) days=5;
+  var cl='<div class="plan-days-checklist">';
+  for(var d=1;d<=days;d++){
+    cl+='<div class="day-check" id="gday-'+d+'"><input type="checkbox" id="gcb-'+d+'" onchange="toggleGuestDay('+d+',this.checked)"><label for="gcb-'+d+'">'+esc(dayLabel(obj.content,d))+'</label></div>';
+  }
+  cl+='</div>';
+  showGuest('<div class="ol-guest-inner">'+greetLine(obj)+renderNoteCard('Note from your teacher', obj.note)+'<h2 class="plan-h" style="margin-top:0">'+esc(obj.title||'Lesson')+'</h2>'+cl+'<div class="divider"></div>'+renderPlanHtml(String(obj.content||''))+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button type="button" class="btn btn-primary btn-sm" onclick="saveSharedLesson()">Save to my OrcaLearn</button><button type="button" class="btn btn-secondary btn-sm" onclick="closeGuest()">Close</button></div>'+
+    termsAgreeLine()+kitFooter()+'</div>');
+}
+function toggleGuestDay(d,on){
+  if(!GUEST) return;
+  GUEST.days[d]=!!on;
+  var row=el('gday-'+d);if(row) row.className='day-check'+(on?' completed':'');
+}
+function saveSharedLesson(){
+  if(!GUEST||!GUEST.payload||GUEST.payload.t!=='lesson') return;
+  var p=GUEST.payload;
+  S.plans.unshift({id:uid(),date:Date.now(),subject:String(p.subject||'math').slice(0,40),grade:parseInt(p.grade,10)||0,numDays:parseInt(p.numDays,10)||5,goals:'',content:String(p.content||''),studentId:S.activeStudentId||'',completedDays:[]});
+  saveData();
+  toast('Saved to your lessons.');
+}
+function renderGuestQuestion(){
+  var obj=GUEST.payload;
+  var q=obj.questions[GUEST.cur];
+  var head=greetLine(obj)+(GUEST.cur===0?renderNoteCard('Note from your teacher', obj.note):'')+'<div class="quiz-meta"><div class="quiz-progress">Q '+(GUEST.cur+1)+' of '+obj.questions.length+'</div></div><div class="quiz-question">'+esc(q.q)+'</div>';
+  var choices='';
+  if(q.input){
+    choices='<div style="display:flex;gap:10px;margin-top:8px"><input id="guest-typed" class="form-input" style="font-size:18px;text-align:center" placeholder="Your answer..."><button type="button" class="btn btn-primary btn-sm" onclick="guestAnswerText()">Next</button></div>';
+  }else{
+    choices='<div class="quiz-choices">'+q.choices.map(function(c,i){
+      return '<button type="button" class="choice-btn" onclick="guestAnswerIndex('+i+')">'+esc(c)+'</button>';
+    }).join('')+'</div>';
+  }
+  showGuest('<div class="ol-guest-inner">'+head+choices+'<div id="guest-fb"></div>'+termsAgreeLine()+kitFooter()+'</div>');
+}
+function guestAnswerIndex(i){
+  if(!GUEST||GUEST.locked) return;
+  GUEST.locked=true;
+  var q=GUEST.payload.questions[GUEST.cur];
+  GUEST.answers[GUEST.cur]=i;
+  var buttons=document.querySelectorAll('#ol-guest .choice-btn');
+  buttons.forEach(function(b){b.disabled=true;});
+  var key=GUEST.showKey?GUEST.payload.key:null;
+  if(key){
+    var correct=Number(key[GUEST.cur]);
+    var ok=i===correct;
+    if(buttons[i]) buttons[i].className='choice-btn '+(ok?'correct':'wrong');
+    if(!ok&&buttons[correct]) buttons[correct].className='choice-btn reveal';
+    var shown=q.choices&&q.choices[correct]!=null?q.choices[correct]:correct;
+    var fb=el('guest-fb');
+    if(fb) fb.innerHTML='<div class="quiz-feedback '+(ok?'correct':'wrong')+'">'+(ok?'&#x2705; Correct!':'&#x274C; Answer: '+esc(String(shown)))+'</div>';
+    setTimeout(guestAdvance,900);
+  }else setTimeout(guestAdvance,180);
+}
+function guestAnswerText(){
+  if(!GUEST||GUEST.locked) return;
+  var inp=el('guest-typed');if(!inp) return;
+  GUEST.locked=true;
+  var text=inp.value.trim();
+  GUEST.answers[GUEST.cur]=text;
+  var key=GUEST.showKey?GUEST.payload.key:null;
+  if(key){
+    var ok=sameNumberAnswer(text,String(key[GUEST.cur]));
+    inp.disabled=true;
+    var fb=el('guest-fb');
+    if(fb) fb.innerHTML='<div class="quiz-feedback '+(ok?'correct':'wrong')+'">'+(ok?'&#x2705; Correct!':'&#x274C; Answer: '+esc(String(key[GUEST.cur])))+'</div>';
+    setTimeout(guestAdvance,900);
+  }else setTimeout(guestAdvance,180);
+}
+function guestAdvance(){
+  if(!GUEST) return;
+  GUEST.locked=false;
+  GUEST.cur++;
+  if(GUEST.cur>=GUEST.payload.questions.length) renderGuestDone();
+  else renderGuestQuestion();
+}
+function renderGuestDone(){
+  GUEST.finishedAt=Date.now();
+  var html='<div class="ol-guest-inner">'+greetLine(GUEST.payload);
+  if(GUEST.showKey){
+    var ok=countGuestCorrect();
+    html+='<div class="quiz-score-card"><div class="score-big">'+ok+'/'+GUEST.payload.questions.length+'</div><div class="score-label">correct</div></div>';
+  }else html+='<h2 class="plan-h">Done! Send your answers back to your teacher.</h2>';
+  html+='<div class="card" style="margin-top:16px"><h3 class="plan-h" style="margin-top:0">Send your answers to your teacher</h3>'+
+    '<div class="form-group"><label class="form-label">Your name (optional)</label><input id="guest-name" class="form-input" maxlength="40" oninput="fillGuestResult()"></div>'+
+    '<div class="form-group"><label class="form-label">Note to your teacher</label><textarea id="guest-note" class="form-textarea" maxlength="500" style="min-height:72px" oninput="countShareNote(\'guest-note\');fillGuestResult()"></textarea><p class="text-muted"><span id="guest-note-count">0</span> / 500</p>'+notePrivacyLine()+'</div>'+
+    '<p id="guest-link-size" class="text-muted"></p><textarea id="guest-link-box" class="form-textarea" readonly style="min-height:80px"></textarea>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn btn-primary btn-sm" id="guest-copy-btn" onclick="copyGuestResult()">Copy link</button><button type="button" class="btn btn-secondary btn-sm" onclick="downloadGuestResult()">Download result file</button></div>'+
+    '<p id="guest-copy-note" class="text-muted"></p>'+sharePrivacyNote()+'</div>'+
+    '<button type="button" class="btn btn-secondary btn-sm" style="margin-top:12px" onclick="closeGuest()">Close</button>'+termsAgreeLine()+kitFooter()+'</div>';
+  showGuest(html);
+  fillGuestResult();
+}
+function countGuestCorrect(){
+  var ok=0,obj=GUEST.payload;
+  GUEST.answers.forEach(function(a,i){
+    var q=obj.questions[i];
+    if(q&&q.input){if(sameNumberAnswer(a,obj.key[i])) ok++;}
+    else if(Number(a)===Number(obj.key[i])) ok++;
+  });
+  return ok;
+}
+function currentResultObject(){
+  var name=String((el('guest-name')&&el('guest-name').value)||'').trim().slice(0,40);
+  var note=shareNoteText(el('guest-note')?el('guest-note').value:'');
+  var obj={t:'result',v:1,aid:GUEST.payload.aid,n:GUEST.payload.n,answers:GUEST.answers.slice(),startedAt:GUEST.startedAt,finishedAt:GUEST.finishedAt};
+  if(name) obj.name=name;
+  if(note) obj.note=note;
+  return obj;
+}
+var _olFillGen=0;
+async function fillGuestResult(){
+  if(!GUEST||GUEST.kind!=='quiz') return;
+  var gen=++_olFillGen;
+  var obj=currentResultObject();
+  GUEST.resultObj=obj;
+  try{
+    var packed=await packPayload(obj,'olr1');
+    if(gen!==_olFillGen) return;
+    GUEST.resultUrl=packed.url;
+    var size=el('guest-link-size'),box=el('guest-link-box'),copy=el('guest-copy-btn');
+    if(packed.url.length>8000){
+      if(box) box.style.display='none';
+      if(copy) copy.style.display='none';
+      if(size) size.textContent=obj.note?'Too long for a link with this note. Shorten the note or use the result file.':'This result is too long for a link. Download the result file instead.';
+    }else{
+      if(box){box.style.display='';box.value=packed.url;}
+      if(copy) copy.style.display='';
+      if(size) size.textContent='Link is '+packed.url.length.toLocaleString('en-US')+' characters';
+    }
+  }catch(e){
+    var size2=el('guest-link-size');
+    if(size2) size2.textContent='This browser cannot build a share link. Download the result file instead.';
+  }
+}
+function copyGuestResult(){
+  var url=GUEST&&GUEST.resultUrl;
+  if(!url||url.length>8000) return;
+  var note=el('guest-copy-note');
+  var ok=fallbackCopy(url);
+  var clip=null;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    clip=navigator.clipboard.writeText(url).then(function(){return true;},function(){return false;});
+  }
+  var finish=function(good){if(note) note.textContent=good?'Link copied':'Copy failed';};
+  if(ok){finish(true);return;}
+  if(clip) clip.then(function(good){finish(!!good);});
+  else finish(false);
+}
+function downloadGuestResult(){
+  if(!GUEST) return;
+  var obj=currentResultObject();
+  var blob=new Blob([JSON.stringify(obj)],{type:'application/json'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='result.orcalearn-result';
+  document.body.appendChild(a);a.click();a.remove();
+}
+function startGuestQuiz(obj){
+  var showKey=Array.isArray(obj.key)&&obj.key.length===obj.questions.length;
+  GUEST={kind:'quiz',payload:obj,answers:obj.questions.map(function(){return null;}),cur:0,locked:false,showKey:showKey,startedAt:Date.now(),finishedAt:0};
+  renderGuestQuestion();
+}
+function answerShown(q,key){
+  if(q&&q.input) return String(key);
+  if(q&&q.choices&&q.choices[Number(key)]!=null) return String(q.choices[Number(key)]);
+  return String(key);
+}
+function chosenShown(q,ans){
+  if(q&&q.input) return String(ans==null?'':ans);
+  if(q&&q.choices&&q.choices[Number(ans)]!=null) return String(q.choices[Number(ans)]);
+  return String(ans==null?'':ans);
+}
+function letterFor(pct){return pct>=90?'A':pct>=80?'B':pct>=70?'C':pct>=60?'D':'F';}
+function acceptResult(obj){
+  if(!obj||obj.t!=='result'||obj.v!==1||typeof obj.aid!=='string'||!Array.isArray(obj.answers)){
+    renderWhenWide(function(){showGuestMessage('This link is damaged.',true);});
+    return;
+  }
+  var row=(S.assignments||[]).find(function(a){return a&&a.aid===obj.aid;});
+  if(!row||String(row.nonce)!==String(obj.n)||row.type!=='quiz'||!Array.isArray(row.questions)||!Array.isArray(row.key)){
+    renderWhenWide(function(){showGuestMessage("This result belongs to an assignment that isn't on this computer.",true);});
+    return;
+  }
+  if(row.status==='returned'){
+    renderWhenWide(function(){showGuestMessage('Already in the grade book',true);});
+    return;
+  }
+  if(obj.answers.length!==row.questions.length||row.key.length!==row.questions.length){
+    renderWhenWide(function(){showGuestMessage('This link is damaged.',true);});
+    return;
+  }
+  var childNote=shareNoteText(typeof obj.note==='string'?obj.note:'');
+  var ok=0,misses=[];
+  for(var i=0;i<row.questions.length;i++){
+    var q=row.questions[i],ans=obj.answers[i],good;
+    if(q&&q.input) good=sameNumberAnswer(ans,row.key[i]);
+    else good=Number(ans)===Number(row.key[i]);
+    if(good) ok++;
+    else misses.push({q:String(q&&q.q||''),chosen:chosenShown(q,ans),correct:answerShown(q,row.key[i])});
+  }
+  var total=row.questions.length;
+  var pct=total?Math.round((ok/total)*100):0;
+  row.status='returned';
+  row.score=ok;
+  row.total=total;
+  row.returnedAt=Date.now();
+  if(childNote) row.note=childNote;
+  var elapsed=0;
+  if(obj.finishedAt&&obj.startedAt) elapsed=Math.max(0,Math.round((Number(obj.finishedAt)-Number(obj.startedAt))/1000));
+  if(row.studentId){
+    var entry={date:Number(obj.finishedAt)||Date.now(),subject:row.subject||'math',topicId:row.topicId||'',grade:row.grade||0,score:ok,total:total,pct:pct,letterGrade:letterFor(pct),elapsed:elapsed,studentId:row.studentId};
+    if(childNote) entry.note=childNote;
+    S.quizHistory.unshift(entry);
+  }
+  saveData();
+  renderQuiz();renderHome();renderStudents();
+  var missHtml=misses.length?'<div class="card" style="margin-top:12px;text-align:left">'+misses.map(function(m){
+    return '<p class="plan-p"><strong>'+esc(m.q)+'</strong><br>Chosen: '+esc(m.chosen)+'<br>Correct: '+esc(m.correct)+'</p>';
+  }).join('')+'</div>':'<p class="plan-p">No misses.</p>';
+  renderWhenWide(function(){
+    showGuest('<div class="ol-guest-inner"><h2 class="plan-h">'+esc(row.title||'Quiz')+'</h2><div class="quiz-score-card"><div class="score-big">'+pct+'%</div><div class="score-grade">'+letterFor(pct)+'</div><div class="score-label">'+ok+' of '+total+' correct</div></div>'+renderNoteCard('Note from your student', childNote)+missHtml+'<button type="button" class="btn btn-secondary btn-sm" style="margin-top:12px" onclick="closeGuest()">Close</button>'+kitFooter()+'</div>');
+  });
+}
+async function decodeFragment(hash){
+  var m=String(hash||'').match(/^#(olr?)(\d+)=(.*)$/);
+  if(!m) return {ignore:true};
+  if(m[2]!=='1') return {newer:true};
+  var text;
+  try{text=await inflateRaw(b64urlToBytes(m[3]));}
+  catch(e){return {damaged:true};}
+  if(text.length>300000) return {damaged:true};
+  var obj;
+  try{obj=JSON.parse(text);}catch(e){return {damaged:true};}
+  if(!obj||typeof obj!=='object'||Array.isArray(obj)) return {damaged:true};
+  if(obj.v!==1) return obj.v?{newer:true}:{damaged:true};
+  if(m[1]==='ol'&&(obj.t==='lesson'||obj.t==='quiz')) return {obj:obj};
+  if(m[1]==='olr'&&obj.t==='result') return {obj:obj};
+  return {damaged:true};
+}
+function lessonObjectOk(obj){
+  if(typeof obj.content!=='string'||obj.content.length>300000) return false;
+  if(typeof obj.title!=='string') return false;
+  return true;
+}
+function openShareObject(obj){
+  if(!obj||obj.v!==1){renderWhenWide(function(){showGuestMessage('This link was made by a newer OrcaLearn. Reload the page.',false);});return;}
+  if(obj.t==='lesson'){
+    if(!lessonObjectOk(obj)){renderWhenWide(function(){showGuestMessage('This link is damaged.',true);});return;}
+    renderWhenWide(function(){renderGuestLesson(obj);});
+    return;
+  }
+  if(obj.t==='quiz'){
+    if(!validShareQuestions(obj.questions)){renderWhenWide(function(){showGuestMessage('This link is damaged.',true);});return;}
+    if(obj.key!=null&&(!Array.isArray(obj.key)||obj.key.length!==obj.questions.length)){renderWhenWide(function(){showGuestMessage('This link is damaged.',true);});return;}
+    renderWhenWide(function(){startGuestQuiz(obj);});
+    return;
+  }
+  if(obj.t==='result'){acceptResult(obj);return;}
+  renderWhenWide(function(){showGuestMessage('This link is damaged.',true);});
+}
+async function routeIncoming(hash){
+  var found=await decodeFragment(hash);
+  if(found.ignore) return;
+  if(found.newer){renderWhenWide(function(){showGuestMessage('This link was made by a newer OrcaLearn. Reload the page.',false);});return;}
+  if(found.damaged||!found.obj){renderWhenWide(function(){showGuestMessage('This link is damaged.',true);});return;}
+  openShareObject(found.obj);
+}
+function openTeacherFile(){
+  var input=el('ol-open-file');if(!input)return;
+  input.dataset.mode='any';
+  input.value='';
+  input.click();
+}
+function openResultFile(){
+  var input=el('ol-open-file');if(!input)return;
+  input.dataset.mode='result';
+  input.value='';
+  input.click();
+}
+function onTeacherFile(input){
+  var file=input.files&&input.files[0];
+  var mode=input.dataset.mode||'any';
+  input.value='';
+  if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var text=String(reader.result||'');
+    if(text.length>300000){renderWhenWide(function(){showGuestMessage('This link is damaged.',true);});return;}
+    var obj;
+    try{obj=JSON.parse(text);}catch(e){renderWhenWide(function(){showGuestMessage('This link is damaged.',true);});return;}
+    if(!obj||typeof obj!=='object'||obj.v!==1){
+      renderWhenWide(function(){showGuestMessage(obj&&obj.v&&obj.v!==1?'This link was made by a newer OrcaLearn. Reload the page.':'This link is damaged.',obj&&obj.v&&obj.v!==1?false:true);});
+      return;
+    }
+    if(mode==='result'&&obj.t!=='result'){toast('This file is not a quiz result.',true);return;}
+    openShareObject(obj);
+  };
+  reader.readAsText(file);
+}
+window.addEventListener('resize',function(){
+  var g=el('ol-guest');
+  if(olDesktop()&&typeof window._olHeld==='function'&&(!g||g.getAttribute('data-ready')!=='1')) window._olHeld();
+});
+
 // ── INIT ──────────────────────────────────────────────────────────────────
 (async function init(){
   loadData();
+  var incoming=window._olShareHash||'';
+  if(/^#(olr?)(\d+)=/.test(incoming)){
+    try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+    try{await routeIncoming(incoming);}catch(err){renderWhenWide(function(){showGuestMessage('This link is damaged.',true);});}
+  }
   window.dispatchEvent(new Event('eip6963:requestProvider'));
   const prov=detectProvider();
   if(prov){
@@ -3199,7 +3951,7 @@ function showLandingWalletHint(){
 
       <div style="margin-bottom:16px">
         <div style="font-size:14px;font-weight:700;color:#14152C;margin-bottom:6px">3. Your Data &amp; Privacy</div>
-        <p>Student profiles, lesson history, quiz results, and progress stay in this browser. OrcaLearn does not keep a copy of them. Premium requests pass through the OrcaLearn relay server, which does not store them. A Premium lesson sends the subject, the grade, and the goals you type. It does not add the student name. If a name is typed into goals, that text is sent with the lesson. Clearing browser data deletes the local copy. The operator is not responsible for any loss of data stored on your device.</p>
+        <p>Student profiles, lesson history, quiz results, and progress stay in this browser. OrcaLearn does not keep a copy of them. Premium requests pass through the OrcaLearn relay server, which does not store them. A Premium lesson sends the subject, the grade, and the goals you type. It does not add the student name. If a name is typed into goals, that text is sent with the lesson. Clearing browser data deletes the local copy. The operator is not responsible for any loss of data stored on your device. Shared lessons, quizzes and results are carried inside the link or file you send. OrcaLearn has no copy.</p>
       </div>
       <div style="height:1px;background:#e5e7eb;margin-bottom:16px"></div>
 
