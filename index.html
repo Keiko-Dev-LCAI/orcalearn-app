@@ -7,37 +7,59 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>OrcaLearn — AI Homeschool dApp</title>
+<title>OrcaLearn — Homeschool lesson plans</title>
+<link rel="icon" href="icon-192.png">
+<meta name="description" content="Homeschool lesson plans, quizzes and vocab. Your data stays on your device.">
+<meta property="og:title" content="OrcaLearn — Homeschool lesson plans">
+<meta property="og:description" content="Homeschool lesson plans, quizzes and vocab. Your data stays on your device.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://orcalearn.ai/">
+<meta property="og:image" content="https://orcalearn.ai/orcalearn-logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OrcaLearn — Homeschool lesson plans">
+<meta name="twitter:description" content="Homeschool lesson plans, quizzes and vocab. Your data stays on your device.">
+<meta name="twitter:image" content="https://orcalearn.ai/orcalearn-logo.png">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{
   --on-accent: #0a0f1e;
-  --purple:#7c3aed;--purple-dark:#6d28d9;--purple-light:#ede9fe;
-  --blue:#2563eb;--blue-light:#dbeafe;
-  --text:#1e1b4b;--text-muted:#6b7280;--border:#e5e7eb;--bg:#f5f3ff;
+  --purple:#5B4BFF;--purple-dark:#3d2fe0;--purple-light:#CCCEEF;
+  --magenta:#DD00AC;--blue:#DD00AC;--blue-light:#fde7f6;
+  --navy:#14152C;--lavender:#CCCEEF;
+  --text:#14152C;--text-muted:#5c5e78;--border:#e5e7eb;--bg:#f5f3ff;
 }
 html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:17px;}
 
 /* LANDING */
-#landing{min-height:100vh;background:linear-gradient(160deg,#fce4ec 0%,#f3e5f5 40%,#ede9fe 65%,#dbeafe 100%);display:flex;flex-direction:column;}
+#landing{min-height:100vh;background:linear-gradient(160deg,#f5f3ff 0%,#CCCEEF 42%,#fde7f6 100%);display:flex;flex-direction:column;}
 .landing-nav{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(255,255,255,0.85);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,0.5);position:sticky;top:0;z-index:10;}
 .nav-brand{display:flex;align-items:center;gap:8px;}
 .nav-logo{width:32px;height:32px;border-radius:8px;object-fit:cover;}
 .nav-logo-emoji{font-size:28px;line-height:1;}
 .nav-brand-name{font-weight:700;font-size:16px;color:var(--text);}
-.landing-hero{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 24px 80px;gap:22px;}
-.hero-inner{width:100%;max-width:640px;display:flex;flex-direction:column;align-items:center;gap:22px;}
-.hero-logo{width:120px;height:120px;border-radius:24px;box-shadow:0 8px 32px rgba(124,58,237,0.2);object-fit:cover;}
-.hero-logo-emoji{font-size:80px;line-height:1;filter:drop-shadow(0 8px 20px rgba(124,58,237,0.3));}
+.landing-hero{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 24px 36px;gap:18px;}
+.hero-inner{width:100%;max-width:720px;display:flex;flex-direction:column;align-items:center;gap:16px;}
+.hero-copy{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;}
+.hero-preview{width:100%;max-width:440px;}
+.preview-card{background:white;border:1px solid var(--border);border-radius:18px;padding:18px;text-align:left;box-shadow:0 12px 40px rgba(91,75,255,0.12);}
+.preview-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:var(--text-muted);margin-bottom:10px;}
+.preview-card h2{font-size:18px;color:var(--text);margin-bottom:8px;}
+.preview-card ul{margin:0 0 12px 18px;color:#374151;font-size:14px;line-height:1.55;}
+.preview-q{font-weight:800;margin-bottom:8px;}
+.preview-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.preview-choices span{border:1.5px solid var(--border);border-radius:10px;padding:8px;text-align:center;font-weight:700;font-size:14px;}
+.preview-choices span.on{border-color:var(--purple);background:var(--purple-light);color:var(--purple);}
+.hero-logo{width:120px;height:120px;border-radius:24px;box-shadow:0 8px 32px rgba(91,75,255,0.2);object-fit:cover;}
+.hero-logo-emoji{font-size:80px;line-height:1;filter:drop-shadow(0 8px 20px rgba(91,75,255,0.3));}
 .landing-title{font-size:40px;font-weight:800;line-height:1.15;color:var(--text);}
-.title-gradient{color:var(--text);}
+.title-gradient{background:linear-gradient(135deg,#5B4BFF,#EE11FB);-webkit-background-clip:text;background-clip:text;color:transparent;}
 .landing-subtitle{font-size:17px;color:#374151;max-width:100%;line-height:1.65;}
 .landing-pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%;}
 .pill{background:rgba(255,255,255,0.85);border:1px solid rgba(255,255,255,0.7);border-radius:999px;padding:9px 18px;font-size:14px;font-weight:500;color:#374151;}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:12px;font-weight:600;cursor:pointer;transition:all 0.15s;text-decoration:none;font-family:inherit;}
 .btn:active{transform:scale(0.97);}
-.btn-primary{background:linear-gradient(135deg,#7c3aed,#6d28d9);color:white;box-shadow:0 4px 14px rgba(124,58,237,0.35);}
-.btn-primary:hover{background:linear-gradient(135deg,#6d28d9,#5b21b6);}
+.btn-primary{background:linear-gradient(135deg,#5B4BFF,#EE11FB);color:white;box-shadow:0 4px 14px rgba(91,75,255,0.35);}
+.btn-primary:hover{background:linear-gradient(135deg,#4334e0,#DD00AC);}
 .btn-secondary{background:#f3f4f6;color:#374151;}
 .btn-secondary:hover{background:#e5e7eb;}
 .btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--text-muted);font-size:13px;}
@@ -48,10 +70,10 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
 .btn-green:hover{background:#047857;}
 .btn-purple-solid{background:var(--purple);color:white;}
 .btn-purple-solid:hover{background:var(--purple-dark);}
-.btn-blue{background:#2563eb;color:white;}
-.btn-blue:hover{background:#1d4ed8;}
+.btn-blue{background:#5B4BFF;color:white;}
+.btn-blue:hover{background:#3d2fe0;}
 .landing-note{font-size:13px;color:#6b7280;}
-.aivm-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#1e1b4b,#312e81);color:white;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:600;letter-spacing:0.02em;}
+.aivm-badge{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:white;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:600;letter-spacing:0.02em;}
 
 /* APP SHELL */
 #app{height:100vh;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;}
@@ -61,7 +83,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
 .paid-badge{background:#d1fae5;color:#065f46;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;white-space:nowrap;}
 .free-badge{background:#fef9c3;color:#713f12;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;white-space:nowrap;}
 .tab-content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:88px;}
-.tab-section{padding:14px 20px 20px;max-width:1100px;margin:0 auto;width:100%;}
+.tab-section{padding:14px 20px 20px;max-width:none;margin:0;width:100%;}
 .home-welcome{font-size:24px;font-weight:800;color:var(--text);margin-bottom:12px;line-height:1.2;}
 .home-welcome-sub{font-size:14px;font-weight:500;color:var(--text-muted);margin:-6px 0 14px;}
 
@@ -99,7 +121,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
 .action-icon{font-size:32px;}
 .action-title{font-size:15px;font-weight:700;color:var(--text);}
 .action-sub{font-size:13px;color:var(--text-muted);}
-.free-banner{background:linear-gradient(135deg,var(--purple-light),var(--blue-light));border:1px solid #c4b5fd;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.free-banner{background:linear-gradient(135deg,var(--purple-light),var(--blue-light));border:1px solid #CCCEEF;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;margin-bottom:16px;}
 .free-banner-icon{font-size:24px;}
 .free-banner-text{flex:1;}
 .free-banner-title{font-size:14px;font-weight:700;color:var(--text);}
@@ -109,7 +131,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
 
 /* LESSONS / PLANS */
 .plan-card{background:white;border-radius:16px;padding:18px;border:1px solid var(--border);margin-bottom:12px;cursor:pointer;transition:all 0.15s;}
-.plan-card:hover{border-color:var(--purple);box-shadow:0 2px 8px rgba(124,58,237,0.1);}
+.plan-card:hover{border-color:var(--purple);box-shadow:0 2px 8px rgba(91,75,255,0.1);}
 .plan-card-header{display:flex;align-items:flex-start;gap:14px;}
 .plan-subject-icon{font-size:36px;flex-shrink:0;}
 .plan-card-info{flex:1;min-width:0;}
@@ -182,7 +204,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
 .modal-body{flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:18px;}
 .modal-footer{padding:16px 22px;border-top:1px solid var(--border);display:flex;gap:12px;flex-shrink:0;}
 .modal-footer .btn{flex:1;padding:15px;font-size:16px;}
-.avatar-picker{display:flex;flex-wrap:wrap;gap:8px;}
+.avatar-picker{display:grid;grid-template-columns:repeat(5,44px);gap:8px;justify-content:start;}
 .avatar-opt{width:44px;height:44px;border-radius:12px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;transition:all 0.15s;}
 .avatar-opt.selected{border-color:var(--purple);background:var(--purple-light);}
 
@@ -209,7 +231,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
 .empty-state p{font-size:14px;margin-bottom:20px;}
 
 /* TOAST */
-#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:#1e1b4b;color:white;padding:10px 20px;border-radius:24px;font-size:14px;font-weight:500;z-index:200;opacity:0;transition:all 0.3s;white-space:nowrap;max-width:90vw;}
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:#14152C;color:white;padding:10px 20px;border-radius:24px;font-size:14px;font-weight:500;z-index:200;opacity:0;transition:all 0.3s;white-space:nowrap;max-width:90vw;}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 #toast.error{background:#dc2626;}
 
@@ -225,7 +247,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
 .text-center{text-align:center;}
 .text-muted{color:var(--text-muted);font-size:13px;}
 .divider{height:1px;background:var(--border);margin:16px 0;}
-.info-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px;font-size:13px;color:#1e40af;line-height:1.5;}
+.info-box{background:#f5f3ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px;font-size:13px;color:#1e40af;line-height:1.5;}
 .warn-box{background:#fef9c3;border:1px solid #fde047;border-radius:10px;padding:12px;font-size:13px;color:#713f12;line-height:1.5;}
 
 @media(min-width:600px){
@@ -265,7 +287,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
 /* VOGRABULARY */
 .vocab-phonetic-card{background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:2px solid #7dd3fc;border-radius:20px;padding:24px;text-align:center;}
 .vocab-phonetic{font-size:30px;font-weight:800;color:#0369a1;letter-spacing:2px;margin-bottom:6px;line-height:1.2;}
-.vocab-word-big{font-size:26px;font-weight:700;color:#1e1b4b;margin-bottom:6px;}
+.vocab-word-big{font-size:26px;font-weight:700;color:#14152C;margin-bottom:6px;}
 .vocab-definition{font-size:14px;color:#374151;line-height:1.6;background:rgba(255,255,255,0.75);border-radius:10px;padding:10px 14px;margin-top:10px;text-align:left;}
 .vocab-example{font-size:13px;color:#0369a1;font-style:italic;margin-top:8px;text-align:left;}
 .vocab-tries-row{display:flex;gap:8px;justify-content:center;margin:10px 0;}
@@ -281,10 +303,50 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
 .vocab-band-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
 .vocab-band-btn{padding:16px 12px;border:2px solid var(--border);border-radius:14px;background:white;font-size:15px;font-weight:700;color:var(--text);cursor:pointer;transition:all 0.15s;text-align:center;font-family:inherit;}
 .vocab-band-btn.selected{border-color:var(--purple);background:var(--purple-light);color:var(--purple);}
-.vocab-band-btn:hover:not(.selected){border-color:#c4b5fd;}
+.vocab-band-btn:hover:not(.selected){border-color:#CCCEEF;}
+.plan-h{font-size:16px;font-weight:800;color:var(--text);margin:16px 0 6px;}
+.plan-p{margin:0 0 8px;font-size:14px;line-height:1.6;color:#374151;}
+.plan-list{margin:0 0 8px 20px;color:#374151;line-height:1.6;}
+.plan-list li{margin:2px 0;}
+.lessons-layout{display:block;}
+.plan-pane{display:none;}
+.quiz-layout{display:block;}
+.quiz-stage{display:none;}
+.home-desk{display:block;}
+#app.app-open{display:flex;}
+.site-footer{text-align:center;padding:8px 20px 20px;display:flex;flex-direction:column;gap:8px;align-items:center;}
+.site-footer a{text-decoration:none;font-weight:700;}
+@media(min-width:1024px){
+  #landing{height:100vh;overflow:hidden;}
+  .landing-hero{padding:12px 48px 16px;justify-content:center;}
+  .hero-inner{max-width:none;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,0.85fr);align-items:center;gap:40px;text-align:left;}
+  .hero-copy{align-items:flex-start;}
+  .landing-title{font-size:40px;}
+  .landing-hero{padding:8px 40px 8px;}
+  .hero-copy{gap:8px;}
+  .landing-subtitle{font-size:15px;line-height:1.4;}
+  .pill{padding:6px 14px;font-size:13px;}
+  .landing-note{font-size:12px;line-height:1.35;}
+  .landing-pills{justify-content:flex-start;}
+  .hero-logo{width:64px;height:64px;border-radius:16px;}
+  .hero-copy .site-footer{gap:4px;padding:2px 0 0;}
+  .btn-large{width:auto;min-width:280px;}
+  .hero-preview{max-width:none;}
+  #app.app-open{display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100vh;}
+  .app-nav{grid-column:2;grid-row:1;}
+  .tab-content{grid-column:2;grid-row:2;padding-bottom:12px;}
+  .bottom-nav{grid-column:1;grid-row:1 / span 2;position:relative;top:auto;bottom:auto;left:auto;right:auto;flex-direction:column;height:100vh;border-top:none;border-right:1px solid var(--border);box-shadow:none;justify-content:flex-start;padding-top:16px;}
+  .bottom-nav-btn{flex:0 0 auto;flex-direction:row;justify-content:flex-start;gap:12px;padding:14px 18px;}
+  .tab-section{padding:18px 28px 24px;}
+  .home-desk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,0.85fr);gap:24px;align-items:start;}
+  .lessons-layout{display:grid;grid-template-columns:minmax(280px,0.85fr) minmax(360px,1.15fr);gap:18px;align-items:start;}
+  .plan-pane{display:block;background:white;border:1px solid var(--border);border-radius:16px;padding:16px;min-height:360px;}
+  .quiz-layout{display:grid;grid-template-columns:minmax(280px,0.8fr) minmax(360px,1.2fr);gap:18px;align-items:start;}
+  .quiz-stage{display:block;background:white;border:1px solid var(--border);border-radius:16px;padding:16px;min-height:360px;}
+}
 </style>
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#3b82f6">
+  <meta name="theme-color" content="#5B4BFF">
   <link rel="apple-touch-icon" href="icon-192.png">
 <style>
   .keiko-android-install { text-align:center; padding:12px 16px 14px; border-top:1px solid rgba(255,255,255,0.08); background:rgba(0,0,0,0.25); }
@@ -306,6 +368,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
   </nav>
   <main class="landing-hero">
     <div class="hero-inner">
+      <div class="hero-copy">
       <img src="orcalearn-logo.png" class="hero-logo" alt="OrcaLearn" onerror="this.outerHTML='<div style=\'font-size:80px\'>🐋</div>'">
       <h1 class="landing-title">Homeschooling,<br><span class="title-gradient">Made Simple</span></h1>
       <p class="landing-subtitle">Lesson plans, progress tracking, and quizzes for homeschool families — free to start. Premium unlocks personalized AI on Lightchain.</p>
@@ -321,43 +384,89 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
       <p class="landing-note">✨ Free: 5 starter lesson plans + unlimited math quizzes (templates, no wallet needed)<br>⚡ Premium (~$4.99/mo in native LCAI): personalized AI lessons &amp; quizzes via Lightchain AIVM</p>
       <p id="landing-wallet-hint" class="landing-note" style="display:none;color:#059669;font-weight:600;"></p>
       <button type="button" class="btn btn-secondary btn-sm mt-2" id="btn-continue-free" onclick="window.startFree&&window.startFree()">📚 Continue Without Wallet</button>
-      <div class="aivm-badge mt-2">⚡ Premium AI on Lightchain AIVM · Free tier = starter templates</div>
+      <div class="aivm-badge mt-2">Built on Lightchain</div>
       <a href="#" onclick="openModal('modal-terms');return false;" style="font-size:12px;color:#9ca3af;text-decoration:none;margin-top:6px;">📋 Terms &amp; Disclaimer</a>
-      <div style="margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;">
-        <a href="https://keiko-dev-lcai.github.io/orcapod/" target="_blank" rel="noopener" style="color:#7c3aed;font-size:14px;text-decoration:none;font-weight:700;">🐬 Other Orca dApps →</a>
+      <div class="site-footer" style="align-items:flex-start;padding:8px 0 0;">
+        <a href="https://bridge.lightchain.ai/" target="_blank" rel="noopener" style="color:#5B4BFF;font-size:14px;">Get LCAI ↗</a>
+        <a href="https://keiko-dev-lcai.github.io/orcapod/" target="_blank" rel="noopener" style="color:#5B4BFF;font-size:14px;">🐬 Other Orca dApps →</a>
         <div style="font-size:13px;opacity:0.75;">
-          <a href="https://x.com/KeikoDevLCAI" target="_blank" rel="noopener" style="color:#9b7fe8;text-decoration:none;font-weight:600;">𝕏 @KeikoDevLCAI</a>
-          <span style="color:#c4b5fd;margin:0 8px;">·</span>
-          <a href="https://orcamail.ai" target="_blank" rel="noopener" style="color:#6c47ff;text-decoration:none;font-weight:600;">Contact via OrcaMail 🐬</a>
+          <a href="https://x.com/KeikoDevLCAI" target="_blank" rel="noopener" style="color:#5B4BFF;font-weight:600;">𝕏 @KeikoDevLCAI</a>
+          <span style="color:#CCCEEF;margin:0 8px;">·</span>
+          <a href="https://orcamail.ai" target="_blank" rel="noopener" style="color:#5B4BFF;font-weight:600;">Contact via OrcaMail 🐬</a>
         </div>
       </div>
+      </div>
+      <aside class="hero-preview" aria-label="Sample lesson">
+        <div class="preview-card">
+          <div class="preview-top"><span>Grade 3 · Mathematics</span><span class="aivm-badge">Built on Lightchain</span></div>
+          <h2>Day 1 — Introduction &amp; Overview</h2>
+          <ul>
+            <li>Warm-up: what is a fraction?</li>
+            <li>Show one half with paper strips</li>
+            <li>Practice: shade 1/4 of a square</li>
+          </ul>
+          <div class="preview-q">1/2 + 1/4 = ?</div>
+          <div class="preview-choices"><span>1/4</span><span class="on">3/4</span><span>2/4</span><span>1/8</span></div>
+        </div>
+      </aside>
     </div>
   </main>
 </div>
 
 <script>
-window.OL_BUILD='20260816c';
+window.OL_BUILD='20261214a';
+window.OL_TERMS_KEY='orcalearn_terms_ok';
+window.olTermsOk=function(){try{return localStorage.getItem(window.OL_TERMS_KEY)==='1';}catch(e){return false;}};
+window._olAfterTerms=null;
+window.requireTerms=function(next){
+  if(window.olTermsOk()){next();return;}
+  window._olAfterTerms=next;
+  var g=document.getElementById('terms-gate');
+  if(g)g.style.display='flex';
+  else if(next)next();
+};
+window.termsGateToggle=function(){
+  var box=document.getElementById('terms-agree-check');
+  var btn=document.getElementById('terms-gate-continue');
+  if(btn)btn.disabled=!(box&&box.checked);
+};
+window.acceptTermsGate=function(){
+  var box=document.getElementById('terms-agree-check');
+  if(!box||!box.checked)return;
+  try{localStorage.setItem(window.OL_TERMS_KEY,'1');}catch(e){}
+  var g=document.getElementById('terms-gate');
+  if(g)g.style.display='none';
+  var fn=window._olAfterTerms;window._olAfterTerms=null;
+  if(fn)fn();
+};
+window.openAppShell=function(){
+  var land=document.getElementById('landing');
+  var app=document.getElementById('app');
+  if(land)land.style.display='none';
+  if(app){app.style.display='';app.classList.add('app-open');}
+};
 // Early stub so the button works even if a later script errors during load
 window.startFree=function(){
-  try{
-    var land=document.getElementById('landing');
-    var app=document.getElementById('app');
-    if(land)land.style.display='none';
-    if(app)app.style.display='flex';
-    if(typeof showTab==='function')showTab('home');
-    if(typeof renderHome==='function')renderHome();
-    if(typeof renderLessons==='function')renderLessons();
-    if(typeof renderQuiz==='function')renderQuiz();
-    if(typeof renderStudents==='function')renderStudents();
-  }catch(e){console.error(e);alert('Could not open free mode — hard-refresh (Ctrl+Shift+R).');}
+  window.requireTerms(function(){
+    try{
+      window.openAppShell();
+      if(typeof showTab==='function')showTab('home');
+      if(typeof renderHome==='function')renderHome();
+      if(typeof renderLessons==='function')renderLessons();
+      if(typeof renderQuiz==='function')renderQuiz();
+      if(typeof renderStudents==='function')renderStudents();
+    }catch(e){console.error(e);alert('Could not open free mode — hard-refresh (Ctrl+Shift+R).');}
+  });
 };
 window.connectWallet=function(){
-  var m=document.getElementById('modal-wallet');
-  var t=document.getElementById('toast');
-  if(t){t.textContent='Opening wallet picker...';t.className='show';clearTimeout(t._t);t._t=setTimeout(function(){t.className='';},2500);}
-  if(!m){alert('OrcaLearn: hard-refresh this page (Ctrl+Shift+R)');return;}
-  m.style.display='flex';
-  if(typeof openWalletPicker==='function'){try{openWalletPicker();}catch(e){console.error('openWalletPicker',e);}}
+  window.requireTerms(function(){
+    var m=document.getElementById('modal-wallet');
+    var t=document.getElementById('toast');
+    if(t){t.textContent='Opening wallet picker...';t.className='show';clearTimeout(t._t);t._t=setTimeout(function(){t.className='';},2500);}
+    if(!m){alert('OrcaLearn: hard-refresh this page (Ctrl+Shift+R)');return;}
+    m.style.display='flex';
+    if(typeof openWalletPicker==='function'){try{openWalletPicker();}catch(e){console.error('openWalletPicker',e);}}
+  });
 };
 document.addEventListener('DOMContentLoaded',function(){
   ['hero-connect-btn','nav-connect-btn'].forEach(function(id){
@@ -367,6 +476,20 @@ document.addEventListener('DOMContentLoaded',function(){
   if(freeBtn)freeBtn.addEventListener('click',function(e){e.preventDefault();window.startFree&&window.startFree();});
 });
 </script>
+<div id="terms-gate" style="display:none;position:fixed;inset:0;z-index:90;background:rgba(20,21,44,0.55);align-items:center;justify-content:center;padding:20px;">
+  <div style="background:#fff;border-radius:18px;max-width:480px;width:100%;padding:22px;box-shadow:0 16px 50px rgba(20,21,44,0.25);">
+    <div style="font-size:18px;font-weight:800;color:#14152C;margin-bottom:8px">Terms &amp; Disclaimer</div>
+    <p style="font-size:14px;color:#374151;line-height:1.6;margin-bottom:14px">By continuing, you agree to the Terms &amp; Disclaimer. Lesson plans and scores stay in this browser. Premium AI features run on the Lightchain AIVM network through the OrcaLearn relay.</p>
+    <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-bottom:14px;cursor:pointer;color:#14152C;">
+      <input type="checkbox" id="terms-agree-check" onchange="termsGateToggle()" style="margin-top:3px">
+      <span>I agree to the Terms &amp; Disclaimer</span>
+    </label>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button type="button" class="btn btn-outline" onclick="openModal('modal-terms')">Read</button>
+      <button type="button" class="btn btn-primary" id="terms-gate-continue" disabled onclick="acceptTermsGate()">Continue</button>
+    </div>
+  </div>
+</div>
 
 <!-- APP -->
 <div id="app" style="display:none">
@@ -390,9 +513,17 @@ document.addEventListener('DOMContentLoaded',function(){
         <h2 class="section-title">&#x1F4DA; Lessons</h2>
         <button class="btn btn-primary btn-sm" onclick="openGenerateModal()">+ New Lesson</button>
       </div>
-      <div id="lessons-list"></div>
+      <div class="lessons-layout">
+        <div id="lessons-list"></div>
+        <div id="plan-pane" class="plan-pane"><div class="empty-state"><h3>Open a lesson</h3><p>The plan shows here.</p></div></div>
+      </div>
     </div>
-    <div id="tab-quiz" class="tab-section" style="display:none"><div id="quiz-content"></div></div>
+    <div id="tab-quiz" class="tab-section" style="display:none">
+      <div class="quiz-layout">
+        <div id="quiz-content"></div>
+        <div id="quiz-stage" class="quiz-stage"><div class="empty-state"><h3>Quiz</h3><p>Set up a quiz, then start. Questions show here.</p></div></div>
+      </div>
+    </div>
     <div id="tab-students" class="tab-section" style="display:none">
       <div class="section-header">
         <h2 class="section-title">&#x1F464; Students</h2>
@@ -401,12 +532,14 @@ document.addEventListener('DOMContentLoaded',function(){
       <div id="students-list"></div>
     </div>
     <div id="tab-vocab" class="tab-section" style="display:none"><div id="vocab-content"></div></div>
-    <div style="text-align:center;padding:16px 20px 28px;border-top:1px solid rgba(0,0,0,0.06);display:flex;flex-direction:column;gap:10px;align-items:center;">
-      <a href="https://keiko-dev-lcai.github.io/orcapod/" target="_blank" rel="noopener" style="color:#7c3aed;font-size:14px;text-decoration:none;font-weight:700;">🐬 Other Orca dApps →</a>
+    <div class="site-footer" style="border-top:1px solid rgba(0,0,0,0.06);">
+      <div class="aivm-badge">Built on Lightchain</div>
+      <a href="https://bridge.lightchain.ai/" target="_blank" rel="noopener" style="color:#5B4BFF;font-size:14px;">Get LCAI ↗</a>
+      <a href="https://keiko-dev-lcai.github.io/orcapod/" target="_blank" rel="noopener" style="color:#5B4BFF;font-size:14px;">🐬 Other Orca dApps →</a>
       <div style="font-size:13px;opacity:0.75;">
-        <a href="https://x.com/KeikoDevLCAI" target="_blank" rel="noopener" style="color:#9b7fe8;text-decoration:none;font-weight:600;">𝕏 @KeikoDevLCAI</a>
-        <span style="color:#c4b5fd;margin:0 8px;">·</span>
-        <a href="https://orcamail.ai" target="_blank" rel="noopener" style="color:#6c47ff;text-decoration:none;font-weight:600;">Contact via OrcaMail 🐬</a>
+        <a href="https://x.com/KeikoDevLCAI" target="_blank" rel="noopener" style="color:#5B4BFF;text-decoration:none;font-weight:600;">𝕏 @KeikoDevLCAI</a>
+        <span style="color:#CCCEEF;margin:0 8px;">·</span>
+        <a href="https://orcamail.ai" target="_blank" rel="noopener" style="color:#5B4BFF;text-decoration:none;font-weight:600;">Contact via OrcaMail 🐬</a>
       </div>
     </div>
   </div>
@@ -606,14 +739,14 @@ document.addEventListener('DOMContentLoaded',function(){
     <div class="modal-body" style="gap:0">
 
       <!-- Welcome -->
-      <div style="background:#f5f3ff;border:1px solid #c4b5fd;border-radius:12px;padding:18px 20px;margin-bottom:20px">
-        <div style="font-size:17px;font-weight:800;color:#1e1b4b;margin-bottom:8px">🐋 Welcome to OrcaLearn</div>
-        <div style="font-size:15px;color:#374151;line-height:1.7">OrcaLearn is an AI-powered homeschool helper. It generates full lesson plans and quizzes for any subject and grade level. <strong>All your data stays in your browser</strong> — nothing is stored on anyone else's computer. AI runs through the Lightchain network, not through us.</div>
+      <div style="background:#f5f3ff;border:1px solid #CCCEEF;border-radius:12px;padding:18px 20px;margin-bottom:20px">
+        <div style="font-size:17px;font-weight:800;color:#14152C;margin-bottom:8px">🐋 Welcome to OrcaLearn</div>
+        <div style="font-size:15px;color:#374151;line-height:1.7">OrcaLearn is a homeschool helper. It builds lesson plans and quizzes for any subject and grade level. <strong>Student names, plans, and scores stay in your browser.</strong> Premium AI requests pass through the OrcaLearn relay to the Lightchain AIVM network. The relay does not save them. Student names are never sent.</div>
       </div>
 
       <!-- Getting Started -->
       <div style="margin-bottom:20px">
-        <div style="font-size:16px;font-weight:800;color:#7c3aed;margin-bottom:12px">🚀 Getting Started</div>
+        <div style="font-size:16px;font-weight:800;color:#5B4BFF;margin-bottom:12px">🚀 Getting Started</div>
         <div style="font-size:15px;color:#374151;line-height:1.75">
           You get <strong>5 free starter lesson plans</strong> (templates) plus unlimited math quizzes — no wallet required.<br><br>
           Premium AI lesson plans need a wallet + <strong>~$4.99/month in native LCAI</strong> on Lightchain (chain 9200). Free templates are not personalized AIVM.
@@ -623,7 +756,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
       <!-- Students -->
       <div style="margin-bottom:20px">
-        <div style="font-size:16px;font-weight:800;color:#7c3aed;margin-bottom:12px">👨‍👩‍👧 Setting Up Students</div>
+        <div style="font-size:16px;font-weight:800;color:#5B4BFF;margin-bottom:12px">👨‍👩‍👧 Setting Up Students</div>
         <div style="font-size:15px;color:#374151;line-height:1.75">
           Go to the <strong>Students</strong> tab and tap <strong>+ Add Student</strong>. Enter the child's name, pick a grade level, and choose an avatar. You can add as many students as you need.<br><br>
           On the <strong>Home</strong> tab, tap a student's name at the top to switch between children. All lessons and quiz scores are tracked separately per student.
@@ -633,10 +766,10 @@ document.addEventListener('DOMContentLoaded',function(){
 
       <!-- Lessons -->
       <div style="margin-bottom:20px">
-        <div style="font-size:16px;font-weight:800;color:#7c3aed;margin-bottom:12px">📚 Generating a Lesson Plan</div>
+        <div style="font-size:16px;font-weight:800;color:#5B4BFF;margin-bottom:12px">📚 Generating a Lesson Plan</div>
         <div style="font-size:15px;color:#374151;line-height:1.75">
-          Go to the <strong>Lessons</strong> tab and tap <strong>+ New Lesson</strong>. Choose a subject, grade, and how many days (1–10). You can add optional notes like "focus on fractions" or "keep it fun."<br><br>
-          The AI generates a full multi-day plan in about 30 seconds. Tap any lesson card to open it and see the full plan broken into daily activities.<br><br>
+          Go to the <strong>Lessons</strong> tab and tap <strong>+ New Lesson</strong>. Choose a subject, grade, and how many days (5 or 10). You can add optional notes like "focus on fractions" or "keep it fun."<br><br>
+          A Premium plan usually takes 1 to 4 minutes. A free plan is a starter template and shows up right away. Tap any lesson card to open it and see the full plan broken into daily activities.<br><br>
           <strong>Check off each day</strong> as you complete it — OrcaLearn tracks your progress automatically.<br><br>
           <strong>Download / Print:</strong> Open a lesson and tap the blue <strong>Download</strong> button. A print-ready version opens in a new tab. Press <strong>Ctrl+P</strong> to print it, or change the printer to <em>Save as PDF</em> to keep a digital copy.
         </div>
@@ -645,7 +778,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
       <!-- Quizzes -->
       <div style="margin-bottom:20px">
-        <div style="font-size:16px;font-weight:800;color:#7c3aed;margin-bottom:12px">🎯 Taking a Quiz</div>
+        <div style="font-size:16px;font-weight:800;color:#5B4BFF;margin-bottom:12px">🎯 Taking a Quiz</div>
         <div style="font-size:15px;color:#374151;line-height:1.75">
           Go to the <strong>Quiz</strong> tab. Pick a subject, grade level, number of questions, and set a time limit if you want one. For Math, you can also pick a specific topic like Addition, Fractions, or Word Problems.<br><br>
           Tap <strong>Start Quiz</strong>. Each question shows 4 choices — tap your answer. You'll see instantly if you got it right. At the end you'll see a score, grade (A–F), and full results saved to your history.
@@ -655,7 +788,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
       <!-- Progress & Reports -->
       <div style="margin-bottom:20px">
-        <div style="font-size:16px;font-weight:800;color:#7c3aed;margin-bottom:12px">📊 Progress & Reports</div>
+        <div style="font-size:16px;font-weight:800;color:#5B4BFF;margin-bottom:12px">📊 Progress & Reports</div>
         <div style="font-size:15px;color:#374151;line-height:1.75">
           The <strong>Home</strong> tab shows a summary of lessons completed and quizzes taken for the active student.<br><br>
           In the <strong>Students</strong> tab, tap a student and you'll see options to:<br>
@@ -668,7 +801,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
       <!-- Payment -->
       <div style="margin-bottom:20px">
-        <div style="font-size:16px;font-weight:800;color:#7c3aed;margin-bottom:12px">💳 Subscribing ($4.99/month)</div>
+        <div style="font-size:16px;font-weight:800;color:#5B4BFF;margin-bottom:12px">💳 Subscribing ($4.99/month)</div>
         <div style="font-size:15px;color:#374151;line-height:1.75">
           After your 5 free starter plans, open <strong>Upgrade</strong>. Connect MetaMask or Trust Wallet, then tap <strong>Pay with Wallet</strong>. The app switches to Lightchain, quotes ~$4.99 in native LCAI, and opens one confirm in your wallet. Premium lasts 31 days — no paste-hash needed.
         </div>
@@ -726,10 +859,6 @@ document.addEventListener('DOMContentLoaded',function(){
 'use strict';
 
 // ── CONSTANTS ─────────────────────────────────────────────────────────────
-const AIVM_GATEWAY = 'https://chat-api.mainnet.lightchain.ai';
-const AIVM_RELAY   = 'wss://relay.mainnet.lightchain.ai/ws';
-const AIVM_JOB_REG = '0xfB15F90298e4CcD7106E76fFB5e520315cC42B0b';
-const AIVM_JOB_FEE = 20000000000000000n;
 const AIVM_CHAIN_ID = 9200;
 const AIVM_CHAIN_HEX = '0x23F0';
 const LC_RPC = 'https://rpc.mainnet.lightchain.ai';
@@ -739,27 +868,6 @@ const SUB_USD = 4.99;
 const OL_LESSON_WAIT_MS = 270000;
 const FREE_USES = 5;
 const LS_KEY = 'orcalearn_v2_data';
-
-const AIVM_ABI = [
-  {name:'createSession',type:'function',stateMutability:'payable',
-   inputs:[{name:'paramsHash',type:'bytes32'},{name:'worker',type:'address'},
-           {name:'encWorkerKey',type:'bytes'},{name:'ephemeralPubKey',type:'bytes'},
-           {name:'initState',type:'bytes'},{name:'expiry',type:'uint256'}],
-   outputs:[{name:'sessionId',type:'uint256'}]},
-  {name:'submitJob',type:'function',stateMutability:'payable',
-   inputs:[{name:'sessionId',type:'uint256'},{name:'promptHash',type:'bytes32'}],
-   outputs:[{name:'jobId',type:'uint256'}]},
-  {anonymous:false,name:'SessionCreated',type:'event',
-   inputs:[{indexed:true,name:'sessionId',type:'uint256'},{indexed:true,name:'user',type:'address'},
-           {indexed:true,name:'paramsHash',type:'bytes32'},{indexed:false,name:'worker',type:'address'},
-           {indexed:false,name:'encWorkerKey',type:'bytes'},{indexed:false,name:'ephemeralPubKey',type:'bytes'}]},
-  {anonymous:false,name:'JobSubmitted',type:'event',
-   inputs:[{indexed:true,name:'jobId',type:'uint256'},{indexed:true,name:'sessionId',type:'uint256'},
-           {indexed:false,name:'worker',type:'address'}]},
-  {anonymous:false,name:'JobCompleted',type:'event',
-   inputs:[{indexed:true,name:'jobId',type:'uint256'},{indexed:true,name:'worker',type:'address'},
-           {indexed:false,name:'responseHash',type:'bytes32'},{indexed:false,name:'ciphertextHash',type:'bytes32'}]}
-];
 
 const SUBJECTS = {
   math:     {name:'Mathematics',        icon:'🔢'},
@@ -794,7 +902,7 @@ const S = {
   vocabHistory:{},
   quizTimer:null
 };
-let _aivmJWT=null, _aivmJWTExp=0;
+let _olSession=null;
 let _viewPlanId=null;
 let QZ=null;
 
@@ -854,6 +962,7 @@ function invalidatePremium(){
   _restorePromise=null;
   _premiumAddr='';
   S.serverPaid=false;
+  _olSession=null;
 }
 function kickRestore(){
   if(_restorePromise)return _restorePromise;
@@ -875,63 +984,7 @@ async function ensurePremiumChecked(){
   try{return await kickRestore();}catch(e){return false;}
 }
 function canUseAI(){return isPaid()||S.freeUsesLeft>0;}
-function consumeFree(){if(!isPaid()&&S.freeUsesLeft>0){S.freeUsesLeft--;saveData();}}
-
-// ── ENCODING HELPERS ──────────────────────────────────────────────────────
-function bytesToHex(arr){let h='0x';for(const b of arr)h+=b.toString(16).padStart(2,'0');return h;}
-function hexToBytes(hex){
-  const s=hex.replace(/^0x/i,'');
-  const out=new Uint8Array(s.length/2);
-  for(let i=0;i<out.length;i++)out[i]=parseInt(s.slice(i*2,i*2+2),16);
-  return out;
-}
-function base64ToBytes(b64){
-  const bin=atob(b64.replace(/-/g,'+').replace(/_/g,'/'));
-  const out=new Uint8Array(bin.length);
-  for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);
-  return out;
-}
-function bytesToBase64(arr){
-  let bin='';const bytes=new Uint8Array(arr);
-  for(const b of bytes)bin+=String.fromCharCode(b);
-  return btoa(bin);
-}
-function decodePubkey(s){
-  if(!s)throw new Error('empty pubkey');
-  s=s.trim();
-  if(s.startsWith('0x')||s.startsWith('0X')){return hexToBytes(s);}
-  if(/^[0-9a-fA-F]{130}$/.test(s)){return hexToBytes(s);}
-  return base64ToBytes(s);
-}
-
-// ── CRYPTO (WebCrypto) ────────────────────────────────────────────────────
-async function ecdhWrap(sessionKey,peerPubBytes){
-  const peerPub=await crypto.subtle.importKey('raw',peerPubBytes,{name:'ECDH',namedCurve:'P-256'},false,[]);
-  const ephemKP=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits']);
-  const sharedBits=await crypto.subtle.deriveBits({name:'ECDH',public:peerPub},ephemKP.privateKey,256);
-  const aesKey=await crypto.subtle.importKey('raw',sharedBits,{name:'AES-GCM'},false,['encrypt']);
-  const nonce=crypto.getRandomValues(new Uint8Array(12));
-  const ctBuf=await crypto.subtle.encrypt({name:'AES-GCM',iv:nonce},aesKey,sessionKey);
-  const ct=new Uint8Array(ctBuf);
-  const ephemPubRaw=await crypto.subtle.exportKey('raw',ephemKP.publicKey);
-  const ephemPub=new Uint8Array(ephemPubRaw);
-  const result=new Uint8Array(65+12+ct.byteLength);
-  result.set(ephemPub,0);result.set(nonce,65);result.set(ct,77);
-  return result;
-}
-async function aesEncrypt(key,plaintext){
-  const nonce=crypto.getRandomValues(new Uint8Array(12));
-  const aesKey=await crypto.subtle.importKey('raw',key,{name:'AES-GCM'},false,['encrypt']);
-  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:nonce},aesKey,plaintext);
-  const result=new Uint8Array(12+ct.byteLength);
-  result.set(nonce,0);result.set(new Uint8Array(ct),12);
-  return result;
-}
-async function aesDecrypt(key,blob){
-  const nonce=blob.slice(0,12);const ct=blob.slice(12);
-  const aesKey=await crypto.subtle.importKey('raw',key,{name:'AES-GCM'},false,['decrypt']);
-  return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:nonce},aesKey,ct));
-}
+function consumeFree(){if(!isPaid()&&S.freeUsesLeft>0){S.freeUsesLeft--;saveData();if(typeof updateNavBadge==='function')updateNavBadge();}}
 
 // ── LCAI PRICE ────────────────────────────────────────────────────────────
 let _lcaiPrice=null,_lcaiPriceTs=0;
@@ -1191,50 +1244,46 @@ async function switchToLightchain(){
   }
 }
 
-// ── AIVM JWT ──────────────────────────────────────────────────────────────
-async function getAivmJWT(){
-  if(_aivmJWT&&Date.now()<_aivmJWTExp-30000)return _aivmJWT;
-  if(!S.addr||!S.signer)throw new Error('Wallet not connected');
-  const r=await fetch(AIVM_GATEWAY+'/api/auth/challenge?address='+S.addr);
-  if(!r.ok)throw new Error('AIVM auth challenge failed ('+r.status+')');
-  const {message}=await r.json();
-  const signature=await S.signer.signMessage(message);
-  const r2=await fetch(AIVM_GATEWAY+'/api/auth/verify',{
-    method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({message,signature})
-  });
-  if(!r2.ok)throw new Error('AIVM auth verify failed ('+r2.status+')');
-  const d2=await r2.json();
-  _aivmJWT=d2.token;
-  _aivmJWTExp=new Date(d2.expiresAt).getTime();
-  return _aivmJWT;
-}
-
 // ── AIVM INFERENCE (shared Railway relay; mode=orcalearn = teacher persona) ─
-// Reuse name AIVM_RELAY for HTTP relay (const above is the WS URL — reassign via let-style overwrite)
 var AIVM_HTTP_RELAY='https://web-production-aaaba.up.railway.app';
+async function ensureOlSession(){
+  const addr=String(S.addr||'').toLowerCase();
+  if(!addr||!S.signer) throw new Error('Connect your wallet to use premium AI.');
+  if(!S.paymentTxHash) throw new Error('Premium payment was not found on this device.');
+  if(_olSession&&_olSession.addr===addr&&_olSession.token&&Date.now()<_olSession.expMs-20000) return _olSession.token;
+  const ts=Math.floor(Date.now()/1000);
+  const authMessage='OrcaLearn|session|'+addr+'|'+ts;
+  const signature=await S.signer.signMessage(authMessage);
+  const res=await fetch(AIVM_HTTP_RELAY+'/api/orcalearn/session',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({address:S.addr,auth_message:authMessage,signature:signature,payment_tx:S.paymentTxHash})
+  });
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok||!data.token) throw new Error(data.error||'Could not open an AI session.');
+  _olSession={token:data.token,expMs:(Number(data.expires)||(ts+3600))*1000,addr:addr};
+  return _olSession.token;
+}
 async function aivmInference(prompt,onProgress){
-  onProgress('Connecting to Lightchain AIVM... (up to 4 minutes)');
+  onProgress('Connecting to Lightchain AIVM... (usually 1 to 4 minutes)');
   if(!S.addr||!S.signer) throw new Error('Connect your wallet to use premium AI.');
   if(!S.paymentTxHash) throw new Error('Premium payment was not found on this device.');
   const text=String(prompt||'').trim();
-  const promptHash=ethers.sha256(ethers.toUtf8Bytes(text)).slice(2);
-  const ts=Math.floor(Date.now()/1000);
-  const authMessage='OrcaLearn|chat|'+S.addr.toLowerCase()+'|'+ts+'|'+promptHash;
-  const signature=await S.signer.signMessage(authMessage);
-  // mode orcalearn → server uses OrcaLearn teacher system prompt (not OrcaAppBuilder)
+  const body={message:text,mode:'orcalearn',lang:'en',address:S.addr,payment_tx:S.paymentTxHash};
+  try{
+    body.session_token=await ensureOlSession();
+  }catch(e){
+    const msg=String(e&&(e.shortMessage||e.message)||e);
+    if(e&&(e.code===4001)||/user rejected|denied/i.test(msg)) throw e;
+    if(/subscription|payment|Premium|below the subscription|not from this wallet|not sent to OrcaLearn/i.test(msg)) throw e;
+    const promptHash=ethers.sha256(ethers.toUtf8Bytes(text)).slice(2);
+    const ts=Math.floor(Date.now()/1000);
+    const authMessage='OrcaLearn|chat|'+S.addr.toLowerCase()+'|'+ts+'|'+promptHash;
+    body.auth_message=authMessage;
+    body.signature=await S.signer.signMessage(authMessage);
+  }
   const res=await fetch(AIVM_HTTP_RELAY+'/api/chat',{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({
-      message:text,
-      mode:'orcalearn',
-      lang:'en',
-      address:S.addr,
-      auth_message:authMessage,
-      signature:signature,
-      payment_tx:S.paymentTxHash
-    })
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(body)
   });
   if(!res.ok){
     const txt=await res.text().catch(()=>'');
@@ -1250,8 +1299,16 @@ async function aivmInference(prompt,onProgress){
   while(Date.now()<deadline){
     await new Promise(r=>setTimeout(r,5000));
     onProgress('Lightchain worker processing...');
-    const poll=await fetch(AIVM_HTTP_RELAY+'/api/chat/status?job_id='+encodeURIComponent(jobId));
-    if(!poll.ok)throw new Error('Poll error '+poll.status);
+    let poll;
+    try{
+      poll=await fetch(AIVM_HTTP_RELAY+'/api/chat/status?job_id='+encodeURIComponent(jobId));
+    }catch(e){
+      continue;
+    }
+    if(!poll.ok){
+      if(poll.status>=500||poll.status===408||poll.status===429) continue;
+      throw new Error('Poll error '+poll.status);
+    }
     const d=await poll.json();
     if(d.status==='done')return olUsableAiReply(d.reply);
     if(d.status==='error')throw new Error(d.error||'AIVM failed');
@@ -1409,19 +1466,38 @@ function generateLessonTemplate(subject,grade,goals,numDays){
 function makePlan(subject,grade,numDays,objectives,materials,vocab,topics,goalsLine){
   const line='='.repeat(48);
   const dline='-'.repeat(48);
+  const note=String(goalsLine||'').replace(/\n?Teacher Notes:\s*/g,'').trim();
+  const gnum=parseInt(grade,10)||0;
+  if(note){
+    if(/fraction/i.test(note)&&/math/i.test(subject)){
+      objectives=['Name the numerator and denominator of a fraction','Show a fraction as equal parts of a whole','Compare fractions with the same denominator','Solve a short word problem that uses a fraction'];
+      topics='fractions, equal parts, numerators, and denominators';
+      vocab='fraction, numerator, denominator, equal parts';
+      materials=gnum<=3?['Paper strips or fraction circles','Ruler','Math workbook']:materials;
+    }else{
+      objectives=['Focus: '+note].concat(objectives.slice(0,3));
+      topics=note.replace(/\s+/g,' ').slice(0,90);
+    }
+  }
+  if(gnum<=3&&/math/i.test(subject)){
+    materials=(materials||[]).filter(function(m){return !/protractor/i.test(m);});
+    if(!materials.length) materials=['Graph paper or math workbook','Ruler'];
+  }
   const dayTitles=['Introduction & Overview','Exploration & Discovery','Practice & Application','Deep Dive & Examples','Review & Assessment',
     'Extension Activities','Real-World Connections','Creative Projects','Peer Discussion','Final Review & Quiz Prep'];
+  const pieces=(topics||'').split(',').map(function(s){return s.trim();}).filter(Boolean);
   let days='';
   for(let i=0;i<numDays;i++){
     const title=dayTitles[i%dayTitles.length];
     const isFirst=i===0,isLast=i===numDays-1;
-    days+='\n'+line+'\nDAY '+(i+1)+' — '+title.toUpperCase()+'\n'+line+'\n';
+    const bit=pieces[i%Math.max(pieces.length,1)]||topics;
+    days+='\n\n'+line+'\nDAY '+(i+1)+' — '+title.toUpperCase()+'\n'+line+'\n';
     if(isFirst){
       days+='Warm-Up (10 min):\n  • Review prior knowledge\n  • Vocabulary preview\n\nMain Activity (30 min):\n  • Introduce key concepts for this unit\n  • Teacher demonstration / read-aloud\n  • Discussion: What do we already know about '+topics+'?\n\nPractice (20 min):\n  • Guided worksheet or hands-on activity\n  • Partner work on a starter problem\n\nWrap-Up (5 min):\n  • Exit ticket: 1 thing learned today\n';
     }else if(isLast){
       days+='Review (15 min):\n  • Recap key concepts from all '+(i+1)+' days\n  • Answer remaining questions\n\nAssessment (25 min):\n  • Use the Quiz tab to generate a quiz on this topic\n  • Written reflection: What was most interesting?\n\nCelebration (5 min):\n  • Share one thing learned this unit\n  • Mark all days complete in the lesson tracker!\n';
     }else{
-      days+='Warm-Up (10 min):\n  • Review Day '+(i)+' concepts\n  • Quick oral quiz\n\nMain Activity (30 min):\n  • Build on previous lesson\n  • Introduce: '+topics.split(',')[i%3]||topics+'\n  • Worked examples with student participation\n\nPractice (20 min):\n  • Independent or partner activity\n  • Apply concepts to a new problem\n\nExtension (optional):\n  • Research one real-world use of today\'s topic\n';
+      days+='Warm-Up (10 min):\n  • Review Day '+(i)+' concepts\n  • Quick oral quiz\n\nMain Activity (30 min):\n  • Build on previous lesson\n  • Introduce: '+bit+'\n  • Worked examples with student participation\n\nPractice (20 min):\n  • Independent or partner activity\n  • Apply concepts to a new problem\n\nWrap-Up (5 min):\n  • Exit ticket: 1 thing learned today\n';
     }
   }
   return subject+' Lesson Plan — Grade '+grade+'\n'+numDays+'-Day Unit | OrcaLearn\n\n'+line+
@@ -1429,9 +1505,9 @@ function makePlan(subject,grade,numDays,objectives,materials,vocab,topics,goalsL
     '\nBy the end of this unit, students will:\n'+objectives.map(o=>'  • '+o).join('\n')+
     '\n\n'+line+'\nMATERIALS\n'+line+'\n'+materials.map(m=>'  • '+m).join('\n')+
     '\n\n'+line+'\nKEY VOCABULARY\n'+line+'\n  '+vocab+goalsLine+days+
-    '\n'+line+'\nASSESSMENT IDEAS\n'+line+
+    '\n\n'+line+'\nASSESSMENT IDEAS\n'+line+
     '\n  • Daily exit tickets\n  • Unit quiz (see Quiz tab)\n  • Written reflection or creative project\n  • Oral presentation of one concept learned\n\n'+
-    dline+'\nGenerated by OrcaLearn — Free Template\nUpgrade to Premium for AI-personalized plans powered by Lightchain AIVM\n'+dline;
+    dline+'\nGenerated by OrcaLearn — Free Template\n'+dline;
 }
 
 // ── FREE-TIER QUIZ BANK ───────────────────────────────────────────────────
@@ -1484,14 +1560,14 @@ const QUIZ_BANK={
     {q:'What art style uses geometric shapes and multiple viewpoints?',c:['Impressionism','Cubism','Realism','Surrealism'],a:1},
     {q:'What tool do artists use to mix paint?',c:['Palette','Canvas','Easel','Frame'],a:0},
     {q:'What does "perspective" create in a drawing?',c:['Color','Texture','Depth','Pattern'],a:2},
-    {q:'Who cut off his own ear and is famous for "Starry Night"?',c:['Monet','Dali','Van Gogh','Cezanne'],a:2}
+    {q:'Who painted The Starry Night?',c:['Monet','Dali','Van Gogh','Cezanne'],a:2}
   ],
   music:[
     {q:'How many lines are on a standard music staff?',c:['4','5','6','7'],a:1},
     {q:'Which tempo marking means very fast?',c:['Adagio','Andante','Moderato','Presto'],a:3},
     {q:'Who composed Symphony No. 5?',c:['Mozart','Bach','Beethoven','Handel'],a:2},
     {q:'What is the lowest male singing voice called?',c:['Tenor','Baritone','Alto','Bass'],a:3},
-    {q:'A group of musicians playing together is called an:',c:['Choir','Band','Orchestra','Ensemble'],a:2},
+    {q:'A large group of musicians playing classical instruments together is called an:',c:['Choir','Band','Orchestra','Soloist'],a:2},
     {q:'What does "forte" mean in music?',c:['Slow','Loud','Soft','Fast'],a:1},
     {q:'How many notes are in an octave?',c:['6','7','8','9'],a:2},
     {q:'Which instrument has black and white keys?',c:['Violin','Trumpet','Piano','Guitar'],a:2}
@@ -1536,14 +1612,54 @@ async function generateLessonAIVM(subject,grade,goals,numDays,onProgress){
   return aivmInference(prompt,onProgress);
 }
 
+function normalizeQuizItem(q){
+  if(!q||typeof q!=='object')return null;
+  const question=String(q.q||q.question||'').trim();
+  const rawChoices=q.choices||q.options;
+  if(!Array.isArray(rawChoices))return null;
+  const choices=rawChoices.map(function(c){return String(c==null?'':c).trim();});
+  if(choices.length!==4||choices.some(function(c){return !c;}))return null;
+  const keys=choices.map(function(c){return c.toLowerCase();});
+  if(new Set(keys).size!==4)return null;
+  if(!question)return null;
+  let ans=q.answer!=null?q.answer:(q.ans!=null?q.ans:q.correct);
+  if(typeof ans==='string'){
+    const t=ans.trim();
+    if(/^[A-Da-d]$/.test(t)) ans=t.toUpperCase().charCodeAt(0)-65;
+    else ans=choices.findIndex(function(c){return c.toLowerCase()===t.toLowerCase();});
+  }
+  ans=Number(ans);
+  if(!Number.isInteger(ans)||ans<0||ans>3)return null;
+  return {q:question,choices:choices,ans:ans,isIndex:true};
+}
+function parseQuizPayload(raw){
+  let text=String(raw||'').replace(/```(?:json)?/gi,'').replace(/```/g,'').trim();
+  const match=text.match(/\[[\s\S]*\]/);
+  if(!match)return [];
+  try{
+    const parsed=JSON.parse(match[0]);
+    if(!Array.isArray(parsed))return [];
+    return parsed.map(normalizeQuizItem).filter(Boolean);
+  }catch(e){return [];}
+}
 async function generateQuizAIVM(subject,grade,numQ,topic,onProgress){
   const name=SUBJECTS[subject]?.name||subject;
-  const prompt='You are OrcaLearn (homeschool teacher). Generate '+numQ+' multiple-choice questions about '+name+' for Grade '+grade+(topic?' focusing on '+topic:'')+'.\n\nRETURN ONLY a JSON array, no extra text, no markdown:\n[{"q":"Question text?","choices":["A","B","C","D"],"answer":0},{"q":"...","choices":[...],"answer":2}]\n\nAnswer is the 0-based index of the correct choice. Make questions grade-appropriate and educational. Do not mention app building or OrcaApp.';
-  const raw=await aivmInference(prompt,onProgress);
-  const match=raw.match(/\[[\s\S]*\]/);
-  if(!match)throw new Error('Could not parse AI quiz response');
-  const parsed=JSON.parse(match[0]);
-  return parsed.map(q=>({q:q.q,choices:q.choices,ans:q.answer,isIndex:true}));
+  const focus=topic||name;
+  const need=Math.ceil(Number(numQ)/2);
+  async function once(strict){
+    const prompt=strict
+      ?('You are OrcaLearn. Return ONLY a JSON array of exactly '+numQ+' objects about '+focus+' for Grade '+grade+'. Each object has "q" (non-empty string), "choices" (exactly 4 different non-empty strings), and "answer" (integer 0, 1, 2, or 3). No markdown. No extra text.')
+      :('You are OrcaLearn (homeschool teacher). Generate '+numQ+' multiple-choice questions about '+name+' for Grade '+grade+' focusing on '+focus+'.\n\nRETURN ONLY a JSON array, no extra text, no markdown:\n[{"q":"Question text?","choices":["A","B","C","D"],"answer":0}]\n\nAnswer is the 0-based index of the correct choice, or the letter A-D, or the correct choice text. Make questions grade-appropriate. Do not mention app building or OrcaApp.');
+    const raw=await aivmInference(prompt,onProgress);
+    return parseQuizPayload(raw);
+  }
+  let good=await once(false);
+  if(good.length<need){
+    onProgress('Checking the quiz shape, trying once more...');
+    good=await once(true);
+  }
+  if(good.length<need) throw new Error('The quiz did not come back in a usable shape. Nothing was saved. Try again.');
+  return good.slice(0,numQ);
 }
 
 // ── MATH QUIZ ENGINE (programmatic, always free) ──────────────────────────
@@ -1588,14 +1704,28 @@ function qAlg(g){
 function genMathQ(topicId,grade){
   const map={addition:qAdd,subtraction:qSub,multiplication:qMul,division:qDiv,
     fractions:qFrac,decimals:qDec,wordproblems:qWord,prealgebra:qAlg,
-    mixed:g=>{const pool=['addition','subtraction','multiplication','division','decimals'];return genMathQ(pool[rnd(0,pool.length-1)],g);}};
+    mixed:g=>{const pool=g<=3?['addition','subtraction','multiplication','division']:['addition','subtraction','multiplication','division','decimals'];return genMathQ(pool[rnd(0,pool.length-1)],g);}};
   return(map[topicId]||qAdd)(grade);
 }
-function makeMathChoices(ans,txt){
+function makeMathChoices(ans,txt,grade){
   if(txt)return null;
   const a=typeof ans==='number'?ans:parseFloat(ans);
+  const nonNeg=(grade||0)<=5;
   const set=new Set([a]);let tries=0;
-  while(set.size<4&&tries<40){tries++;const off=rnd(1,Math.max(3,Math.abs(Math.round(a*0.3))||5));const w=Math.random()<0.5?a+off:a-off;if(!isNaN(w))set.add(Number(w.toFixed(2)));}
+  while(set.size<4&&tries<40){
+    tries++;
+    const off=rnd(1,Math.max(3,Math.abs(Math.round(a*0.3))||5));
+    let w=Math.random()<0.5?a+off:a-off;
+    if(nonNeg&&w<0)w=Math.abs(w);
+    if(nonNeg&&w<0)continue;
+    if(!isNaN(w))set.add(Number(w.toFixed(2)));
+  }
+  let n=1;
+  while(set.size<4&&n<12){
+    const w=nonNeg?Math.abs(a)+n:a+n;
+    set.add(Number(w.toFixed(2)));
+    n++;
+  }
   return[...set].sort((x,y)=>x-y);
 }
 </script>
@@ -1680,7 +1810,7 @@ function openWalletPicker(){
   if(window.WCEthereumProvider){
     var isMobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
     var wcBtn=document.createElement('button');
-    wcBtn.style.cssText='display:flex;align-items:center;gap:14px;background:#eff6ff;border:1.5px solid #3b82f6;border-radius:14px;padding:14px 16px;width:100%;text-align:left;color:var(--text);cursor:pointer;margin-bottom:10px;font-family:inherit;';
+    wcBtn.style.cssText='display:flex;align-items:center;gap:14px;background:#f5f3ff;border:1.5px solid #DD00AC;border-radius:14px;padding:14px 16px;width:100%;text-align:left;color:var(--text);cursor:pointer;margin-bottom:10px;font-family:inherit;';
     wcBtn.innerHTML='<span style="font-size:28px;flex-shrink:0">🔗</span><div><div style="font-size:17px;font-weight:700">WalletConnect</div><div style="font-size:14px;color:var(--text-muted)">'+(isMobile?'Open any wallet app':'Scan QR with Trust Wallet or any wallet')+'</div></div>';
     wcBtn.onclick=connectViaWalletConnect;
     list.appendChild(wcBtn);
@@ -1754,12 +1884,14 @@ async function connectViaWalletConnect(){
   }
 }
 async function connectWallet(){
+  if(window.olTermsOk&&!window.olTermsOk()){window.requireTerms(connectWallet);return;}
   toast('Opening wallet picker...',false,2500);
   var m=el('modal-wallet');if(m)m.style.display='flex';
   openWalletPicker();
 }
 window.connectWallet=connectWallet;
 function startFree(){
+  if(window.olTermsOk&&!window.olTermsOk()){window.requireTerms(startFree);return;}
   try{
     S.addr=null;S.provider=null;S.signer=null;
     enterApp();
@@ -1769,7 +1901,7 @@ function startFree(){
       var land=document.getElementById('landing');
       var app=document.getElementById('app');
       if(land)land.style.display='none';
-      if(app)app.style.display='flex';
+      if(app){app.style.display='';app.classList.add('app-open');}
     }catch(e2){}
     alert('Could not open free mode. Hard-refresh (Ctrl+Shift+R) and try again.');
   }
@@ -1777,13 +1909,14 @@ function startFree(){
 window.startFree=startFree;
 function goLanding(){
   if(S.addr){showTab('home');return;}
+  el('app').classList.remove('app-open');
   el('app').style.display='none';el('landing').style.display='';
 }
 function disconnectWallet(){
   invalidatePremium();
   if(_wcProv){try{_wcProv.disconnect();}catch{}_wcProv=null;}
   _activeProvider=null;
-  S.addr=null;S.provider=null;S.signer=null;_aivmJWT=null;_aivmJWTExp=0;
+  S.addr=null;S.provider=null;S.signer=null;
   setConnectButtonsLoading(false);
   var navBtn=el('nav-connect-btn');if(navBtn){navBtn.textContent='Connect Wallet';navBtn.disabled=false;}
   var connectBtn=el('btn-app-connect');if(connectBtn)connectBtn.style.display='';
@@ -1791,7 +1924,8 @@ function disconnectWallet(){
   var disc=el('btn-disconnect');if(disc)disc.style.display='none';
   // Remember the user explicitly disconnected so init() won't auto-reconnect on refresh
   try{const d=JSON.parse(localStorage.getItem(LS_KEY)||'{}');d.manualDisconnect=true;localStorage.setItem(LS_KEY,JSON.stringify(d));}catch{}
-  el('app').style.display='none';el('landing').style.display='flex';
+  el('app').classList.remove('app-open');
+  el('app').style.display='none';el('landing').style.display='';
 }
 function afterConnect(){
   // Clear manual-disconnect flag so refresh works normally
@@ -1806,14 +1940,15 @@ function afterConnect(){
     });
   }catch(e){
     console.error('afterConnect',e);
-    el('landing').style.display='none';
-    el('app').style.display='flex';
+    if(window.openAppShell)window.openAppShell();
     updateWalletUI();
     toast('Wallet connected! '+shortAddr(S.addr),false,5000);
   }
 }
 function enterApp(){
-  el('landing').style.display='none';el('app').style.display='flex';
+  if(window.olTermsOk&&!window.olTermsOk()){window.requireTerms(enterApp);return;}
+  if(window.openAppShell)window.openAppShell();
+  else{el('landing').style.display='none';el('app').style.display='';el('app').classList.add('app-open');}
   updateWalletUI();
   // Use showTab to ensure tab visibility is set correctly
   showTab('home');
@@ -1848,64 +1983,62 @@ function toggleHowTo(){
 
 function renderHome(){
   const c=el('home-content');if(!c)return;
-  let h='';
   if(S.students.length===0){
-    h+='<div class="card text-center" style="padding:24px"><div style="font-size:40px;margin-bottom:10px">&#x1F44B;</div><div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px">Add your first student</div><div class="text-muted" style="margin-bottom:16px">Create a student profile to get started.</div><button class="btn btn-primary" onclick="showTab(\'students\');openStudentModal()">+ Add Student</button></div>';
-  }else{
-    const st0=S.students.find(s=>s.id===S.activeStudentId)||S.students[0];
-    h+='<div class="home-welcome">'+st0.avatar+' Hi, '+esc(st0.name)+'!</div>';
-    const st=S.students.find(s=>s.id===S.activeStudentId);
-    if(st){
-      const myPlans=S.plans.filter(p=>p.studentId===st.id);
-      const doneDays=Object.values(S.progress[st.id]||{}).reduce((a,p)=>a+(p.completedDays?.length||0),0);
-      const myQ=S.quizHistory.filter(q=>q.studentId===st.id);
-      const lastQ=myQ[0];
-      h+='<div class="section-header"><div class="section-title">Quick Actions</div></div><div class="quick-actions">';
-      h+='<div class="action-card" onclick="openGenerateModal()"><div class="action-icon">&#x1F916;</div><div class="action-title">New Lesson</div><div class="action-sub">AI lesson plan</div></div>';
-      h+='<div class="action-card" onclick="showTab(\'quiz\')"><div class="action-icon">&#x1F9EE;</div><div class="action-title">Take Quiz</div><div class="action-sub">Any subject</div></div>';
-      h+='<div class="action-card" onclick="showTab(\'vocab\')"><div class="action-icon">&#x1F4D6;</div><div class="action-title">VOGRABULARY</div><div class="action-sub">Spelling &amp; sentences</div></div>';
-      h+='<div class="action-card" onclick="showTab(\'lessons\')"><div class="action-icon">&#x1F4DA;</div><div class="action-title">My Lessons</div><div class="action-sub">'+myPlans.length+' saved</div></div>';
-      h+='<div class="action-card" onclick="showTab(\'students\')"><div class="action-icon">&#x1F464;</div><div class="action-title">Students</div><div class="action-sub">'+S.students.length+' profile'+(S.students.length!==1?'s':'')+'</div></div>';
-      h+='</div>';
-      h+='<div class="stats-grid mt-4">';
-      h+='<div class="stat-card"><div class="stat-card-num">'+myPlans.length+'</div><div class="stat-card-label">Lesson Plans</div></div>';
-      h+='<div class="stat-card"><div class="stat-card-num">'+doneDays+'</div><div class="stat-card-label">Days Completed</div></div>';
-      h+='<div class="stat-card"><div class="stat-card-num">'+myQ.length+'</div><div class="stat-card-label">Quizzes Taken</div></div>';
-      h+='<div class="stat-card"><div class="stat-card-num">'+(lastQ?lastQ.pct+'%':'&#x2014;')+'</div><div class="stat-card-label">Last Score</div></div>';
-      h+='</div>';
-      h+='<div class="report-btns"><button class="btn btn-green" onclick="printProgressReport()">&#x1F4CA; Progress Report</button><button class="btn btn-purple-solid" onclick="openTranscriptModal()">&#x1F393; Progress Record</button><button class="btn btn-blue" onclick="exportPortfolio()">&#x1F4E6; Portfolio</button></div>';
-      h+='<div class="section-header mt-4"><div class="section-title">Students</div></div>';
-      h+='<div class="students-row">';
-      for(const s of S.students){
-        h+='<div class="student-chip'+(s.id===S.activeStudentId?' active':'')+'" onclick="selectStudent(\''+s.id+'\')">';
-        h+='<span class="student-avatar">'+s.avatar+'</span><span class="student-chip-name">'+esc(s.name)+'</span><span class="student-chip-grade">Grade '+s.grade+'</span></div>';
-      }
-      h+='</div>';
-      h+='<div class="how-to-card mt-4">';
-      h+='<div class="how-to-header" onclick="toggleHowTo()">';
-      h+='<span class="how-to-title">&#x2753; How to Use OrcaLearn</span>';
-      h+='<span class="how-to-arrow" id="how-to-arrow">&#x25BC;</span>';
-      h+='</div>';
-      h+='<div class="how-to-body" id="how-to-body">';
-      h+='<div class="how-to-inner">';
-      h+='<div class="how-to-step"><div class="how-to-num">1</div><div class="how-to-step-text"><strong>Start by adding a student</strong> — tap Students, enter their name and grade. You can add as many students as you want.</div></div>';
-      h+='<div class="how-to-step"><div class="how-to-num">2</div><div class="how-to-step-text"><strong>Pick a lesson</strong> — go to Lessons, select your student, choose a subject. A lesson is generated just for them.</div></div>';
-      h+='<div class="how-to-step"><div class="how-to-num">3</div><div class="how-to-step-text"><strong>Test their knowledge</strong> — after lessons, use the Quiz tab to check comprehension. Quizzes pull from what they\'ve already studied.</div></div>';
-      h+='<div class="how-to-step"><div class="how-to-num">4</div><div class="how-to-step-text"><strong>Practice vocabulary</strong> — VOGRABULARY gives grade-matched spelling and sentence exercises. Each word is tracked so they never repeat.</div></div>';
-      h+='<div class="how-to-step"><div class="how-to-num">5</div><div class="how-to-step-text"><strong>Free vs. paid</strong> — 5 free starter lesson templates + unlimited math quizzes. Premium (~$4.99/mo in native LCAI) unlocks personalized AI lessons &amp; quizzes for all your students.</div></div>';
-      h+='<div class="how-to-tip"><strong>Tip:</strong> Use the built-in browser inside Trust Wallet for the smoothest wallet connection on mobile.</div>';
-      h+='</div></div></div>';
-    }
+    c.innerHTML='<div class="card text-center" style="padding:24px"><div style="font-size:40px;margin-bottom:10px">&#x1F44B;</div><div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px">Add your first student</div><div class="text-muted" style="margin-bottom:16px">Create a student profile to get started.</div><button class="btn btn-primary" onclick="showTab(\'students\');openStudentModal()">+ Add Student</button></div><div style="text-align:center;margin-top:18px"><div class="aivm-badge" style="display:inline-flex">Built on Lightchain</div></div>';
+    return;
   }
-  h+='<div style="height:60px"></div><div style="text-align:center"><div class="aivm-badge" style="display:inline-flex">&#x26A1; Powered by Lightchain AIVM</div></div>';
-  c.innerHTML=h;
+  const st=S.students.find(s=>s.id===S.activeStudentId)||S.students[0];
+  const myPlans=S.plans.filter(p=>p.studentId===st.id);
+  const doneDays=Object.values(S.progress[st.id]||{}).reduce((a,p)=>a+(p.completedDays?.length||0),0);
+  const myQ=S.quizHistory.filter(q=>q.studentId===st.id);
+  const lastQ=myQ[0];
+  const lessonSub=isPaid()?'AI lesson plan':'Starter lesson plan';
+  let students='<div class="section-header"><div class="section-title">Students</div></div><div class="students-row">';
+  for(const s of S.students){
+    students+='<div class="student-chip'+(s.id===S.activeStudentId?' active':'')+'" onclick="selectStudent(\''+s.id+'\')">';
+    students+='<span class="student-avatar">'+s.avatar+'</span><span class="student-chip-name">'+esc(s.name)+'</span><span class="student-chip-grade">Grade '+s.grade+'</span></div>';
+  }
+  students+='</div>';
+  const howto=
+    '<div class="how-to-card mt-4">'+
+    '<div class="how-to-header" onclick="toggleHowTo()">'+
+    '<span class="how-to-title">&#x2753; How to Use OrcaLearn</span>'+
+    '<span class="how-to-arrow" id="how-to-arrow">&#x25BC;</span></div>'+
+    '<div class="how-to-body" id="how-to-body"><div class="how-to-inner">'+
+    '<div class="how-to-step"><div class="how-to-num">1</div><div class="how-to-step-text"><strong>Start by adding a student</strong> — tap Students, enter their name and grade. You can add as many students as you want.</div></div>'+
+    '<div class="how-to-step"><div class="how-to-num">2</div><div class="how-to-step-text"><strong>Pick a lesson</strong> — go to Lessons, select your student, choose a subject. A starter plan is built for the grade. Premium AI plans also use your goals.</div></div>'+
+    '<div class="how-to-step"><div class="how-to-num">3</div><div class="how-to-step-text"><strong>Test their knowledge</strong> — after lessons, use the Quiz tab to check comprehension. Quizzes pull from what they\'ve already studied.</div></div>'+
+    '<div class="how-to-step"><div class="how-to-num">4</div><div class="how-to-step-text"><strong>Practice vocabulary</strong> — VOGRABULARY gives grade-matched spelling and sentence exercises. Each word is tracked so they never repeat.</div></div>'+
+    '<div class="how-to-step"><div class="how-to-num">5</div><div class="how-to-step-text"><strong>Free vs. paid</strong> — 5 free starter lesson templates + unlimited math quizzes. Premium (~$4.99/mo in native LCAI) unlocks personalized AI lessons &amp; quizzes for all your students.</div></div>'+
+    '<div class="how-to-tip"><strong>Tip:</strong> Use the built-in browser inside Trust Wallet for the smoothest wallet connection on mobile.</div>'+
+    '</div></div></div>';
+  const actions=
+    '<div class="section-header"><div class="section-title">Quick Actions</div></div><div class="quick-actions">'+
+    '<div class="action-card" onclick="openGenerateModal()"><div class="action-icon">&#x1F916;</div><div class="action-title">New Lesson</div><div class="action-sub">'+lessonSub+'</div></div>'+
+    '<div class="action-card" onclick="showTab(\'quiz\')"><div class="action-icon">&#x1F9EE;</div><div class="action-title">Take Quiz</div><div class="action-sub">Any subject</div></div>'+
+    '<div class="action-card" onclick="showTab(\'vocab\')"><div class="action-icon">&#x1F4D6;</div><div class="action-title">VOGRABULARY</div><div class="action-sub">Spelling &amp; sentences</div></div>'+
+    '<div class="action-card" onclick="showTab(\'lessons\')"><div class="action-icon">&#x1F4DA;</div><div class="action-title">My Lessons</div><div class="action-sub">'+myPlans.length+' saved</div></div>'+
+    '<div class="action-card" onclick="showTab(\'students\')"><div class="action-icon">&#x1F464;</div><div class="action-title">Students</div><div class="action-sub">'+S.students.length+' profile'+(S.students.length!==1?'s':'')+'</div></div>'+
+    '</div>';
+  const stats=
+    '<div class="stats-grid mt-4">'+
+    '<div class="stat-card"><div class="stat-card-num">'+myPlans.length+'</div><div class="stat-card-label">Lesson Plans</div></div>'+
+    '<div class="stat-card"><div class="stat-card-num">'+doneDays+'</div><div class="stat-card-label">Days Completed</div></div>'+
+    '<div class="stat-card"><div class="stat-card-num">'+myQ.length+'</div><div class="stat-card-label">Quizzes Taken</div></div>'+
+    '<div class="stat-card"><div class="stat-card-num">'+(lastQ?lastQ.pct+'%':'&#x2014;')+'</div><div class="stat-card-label">Last Score</div></div>'+
+    '</div>'+
+    '<div class="report-btns"><button class="btn btn-green" onclick="printProgressReport()">&#x1F4CA; Progress Report</button><button class="btn btn-purple-solid" onclick="openTranscriptModal()">&#x1F393; Progress Record</button><button class="btn btn-blue" onclick="exportPortfolio()">&#x1F4E6; Portfolio</button></div>';
+  c.innerHTML='<div class="home-welcome">'+st.avatar+' Hi, '+esc(st.name)+'!</div><div class="home-desk"><div>'+students+howto+'</div><div>'+actions+stats+'</div></div><div style="text-align:center;margin-top:18px"><div class="aivm-badge" style="display:inline-flex">Built on Lightchain</div></div>';
 }
 
 // ── LESSONS ───────────────────────────────────────────────────────────────
 function renderLessons(){
   const c=el('lessons-list');if(!c)return;
   if(S.plans.length===0){
-    c.innerHTML='<div class="empty-state"><div class="empty-state-icon">&#x1F4DA;</div><h3>No lessons yet</h3><p>Generate your first AI-powered lesson plan &#x2014; '+(S.freeUsesLeft>0?'free to start':'premium).')+'</p><button class="btn btn-primary" onclick="openGenerateModal()">&#x1F916; Generate First Lesson</button></div>';
+    const lead=isPaid()?'Generate your first AI lesson plan.':'Generate your first starter lesson plan'+(S.freeUsesLeft>0?' &#x2014; free to start.':'.');
+    c.innerHTML='<div class="empty-state"><div class="empty-state-icon">&#x1F4DA;</div><h3>No lessons yet</h3><p>'+lead+'</p><button class="btn btn-primary" onclick="openGenerateModal()">&#x1F916; Generate First Lesson</button></div>';
+    const pane=el('plan-pane');
+    if(pane)pane.innerHTML='<div class="empty-state"><h3>Open a lesson</h3><p>The plan shows here.</p></div>';
     return;
   }
   let h='';
@@ -1995,11 +2128,63 @@ async function startGenerate(){
   }
 }
 
+function wideApp(){return !!(window.matchMedia&&window.matchMedia('(min-width:1024px)').matches);}
+function stripUpgradeLine(text){
+  return String(text||'').replace(/\n?Upgrade to Premium for AI-personalized plans powered by Lightchain AIVM\n?/g,'\n');
+}
+function dayLabel(content,d){
+  const re=new RegExp('DAY\\s+'+d+'\\s*[\\u2014\\u2013-]\\s*([^\\n=]+)');
+  const m=String(content||'').match(re);
+  if(!m)return 'Day '+d;
+  const title=m[1].trim().toLowerCase().replace(/\b[a-z]/g,function(ch){return ch.toUpperCase();});
+  return 'Day '+d+' \u2014 '+title;
+}
+function prettyHeading(t){
+  const m=String(t||'').match(/^DAY\s+(\d+)\s*[\u2014\u2013-]\s*(.+)$/i);
+  if(m){
+    const title=m[2].trim().toLowerCase().replace(/\b[a-z]/g,function(ch){return ch.toUpperCase();});
+    return 'Day '+m[1]+' \u2014 '+title;
+  }
+  if(/^[A-Z][A-Z0-9 &/'’-]{3,}$/.test(t)&&t.length<60){
+    return t.toLowerCase().replace(/\b[a-z]/g,function(ch){return ch.toUpperCase();});
+  }
+  return t;
+}
+function renderPlanHtml(raw){
+  const lines=stripUpgradeLine(raw).split('\n');
+  let html='',list=[],first=true;
+  function flush(){
+    if(!list.length)return;
+    html+='<ul class="plan-list">'+list.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';
+    list=[];
+  }
+  for(const line of lines){
+    const t=line.trim();
+    if(!t||/^=+$/.test(t)||/^-+$/.test(t)){flush();continue;}
+    const bullet=line.match(/^\s*[•]\s+(.*)$/);
+    if(bullet){list.push(bullet[1]);continue;}
+    flush();
+    if(first&&/lesson plan/i.test(t)){
+      html+='<h3 class="plan-h" style="margin-top:0">'+esc(t)+'</h3>';
+      first=false;
+      continue;
+    }
+    first=false;
+    if(/^DAY\s+\d+\s*[\u2014\u2013-]/i.test(t)||(/^[A-Z][A-Z0-9 &/'’-]{3,}$/.test(t)&&t.length<60)){
+      html+='<h3 class="plan-h">'+esc(prettyHeading(t))+'</h3>';
+    }else{
+      html+='<p class="plan-p">'+esc(t)+'</p>';
+    }
+  }
+  flush();
+  return html;
+}
 function openPlan(id){
   const p=S.plans.find(x=>x.id===id);if(!p)return;
   _viewPlanId=id;
   const subj=SUBJECTS[p.subject]||{name:p.subject,icon:'📄'};
-  el('modal-plan-title').textContent=subj.name+' — Grade '+p.grade;
+  const title=subj.name+' — Grade '+p.grade;
+  if(el('modal-plan-title'))el('modal-plan-title').textContent=title;
   const st=S.students.find(s=>s.id===p.studentId);
   const prog=(S.progress[p.studentId||'']||{})[p.id]||{completedDays:[]};
   const done=prog.completedDays||[];
@@ -2007,13 +2192,24 @@ function openPlan(id){
   let cl='<div class="plan-days-checklist">';
   for(let d=1;d<=total;d++){
     const isDone=done.includes(d);
-    cl+='<div class="day-check'+(isDone?' completed':'')+'" id="dc-'+d+'"><input type="checkbox" id="cb-'+d+'" '+(isDone?'checked':'')+' onchange="toggleDay('+d+',this.checked,\''+id+'\',\''+p.studentId+'\')"><label for="cb-'+d+'">Day '+d+'</label></div>';
+    cl+='<div class="day-check'+(isDone?' completed':'')+'" id="dc-'+d+'"><input type="checkbox" id="cb-'+d+'" '+(isDone?'checked':'')+' onchange="toggleDay('+d+',this.checked,\''+id+'\',\''+p.studentId+'\')"><label for="cb-'+d+'">'+esc(dayLabel(p.content,d))+'</label></div>';
   }
   cl+='</div>';
-  el('modal-plan-body').innerHTML='<div class="text-muted mb-4">'+(st?esc(st.name)+' &nbsp;&#183;&nbsp; ':'')+total+' days &nbsp;&#183;&nbsp; '+new Date(p.date).toLocaleDateString()+'</div>'+cl+'<div class="divider"></div><div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:12px">Lesson Content</div><pre class="plan-viewer-text">'+esc(p.content||'')+'</pre>';
-  const certBtn=el('btn-certificate');
-  if(certBtn)certBtn.style.display=(done.length>=total)?'':'none';
-  openModal('modal-plan');
+  const note=(/Free Template|Upgrade to Premium/i.test(p.content||''))?'<div class="info-box" style="margin-top:12px">Upgrade to Premium for AI-personalized plans.</div>':'';
+  const wide=wideApp()&&el('plan-pane');
+  const actions=wide?'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn btn-blue btn-sm" onclick="printPlan(\''+id+'\')">&#x1F34E; Download</button><button class="btn btn-green btn-sm" id="btn-certificate-desk" onclick="printCertificate(\''+id+'\')" style="display:'+(done.length>=total?'':'none')+'">&#x1F3C6; Certificate</button><button class="btn btn-danger btn-sm" onclick="confirmDeletePlan()">&#x1F5D1; Delete</button></div>':'';
+  const body='<div class="text-muted mb-4">'+(st?esc(st.name)+' &nbsp;&#183;&nbsp; ':'')+total+' days &nbsp;&#183;&nbsp; '+new Date(p.date).toLocaleDateString()+'</div>'+cl+'<div class="divider"></div>'+renderPlanHtml(p.content||'')+note+actions;
+  if(wide){
+    closeModal('modal-plan');
+    if(el('modal-plan-body'))el('modal-plan-body').innerHTML='';
+    showTab('lessons');
+    el('plan-pane').innerHTML='<h3 class="plan-h" style="margin-top:0">'+esc(title)+'</h3>'+body;
+  }else{
+    el('modal-plan-body').innerHTML=body;
+    const certBtn=el('btn-certificate');
+    if(certBtn)certBtn.style.display=(done.length>=total)?'':'none';
+    openModal('modal-plan');
+  }
 }
 
 function toggleDay(day,done,planId,studentId){
@@ -2024,12 +2220,19 @@ function toggleDay(day,done,planId,studentId){
   if(done&&!days.includes(day))days.push(day);
   else if(!done){const i=days.indexOf(day);if(i!==-1)days.splice(i,1);}
   saveData();renderLessons();renderHome();
+  const p=S.plans.find(x=>x.id===planId);
+  const prog=p?((S.progress[studentId]||{})[planId]||{completedDays:[]}):{completedDays:[]};
+  const show=p&&(prog.completedDays||[]).length>=(p.numDays||5);
+  ['btn-certificate','btn-certificate-desk'].forEach(function(cid){const b=el(cid);if(b)b.style.display=show?'':'none';});
 }
 function confirmDeletePlan(){
   if(!_viewPlanId)return;
   if(!confirm('Delete this lesson plan? This cannot be undone.'))return;
   S.plans=S.plans.filter(p=>p.id!==_viewPlanId);
-  saveData();closeModal('modal-plan');renderLessons();renderHome();toast('Plan deleted.');
+  saveData();closeModal('modal-plan');
+  const pane=el('plan-pane');
+  if(pane)pane.innerHTML='<div class="empty-state"><h3>Open a lesson</h3><p>The plan shows here.</p></div>';
+  renderLessons();renderHome();toast('Plan deleted.');
 }
 
 // ── STUDENTS ──────────────────────────────────────────────────────────────
@@ -2102,6 +2305,30 @@ function toggleMathTopic(){
 }
 function quizStChange(id){S.activeStudentId=id;saveData();renderQuiz();renderHome();}
 
+function quizMount(){
+  if(wideApp()){
+    const stage=el('quiz-stage');
+    if(stage)return stage;
+  }
+  return el('quiz-run-body');
+}
+function quizClose(){
+  closeModal('modal-quiz-run');
+  const stage=el('quiz-stage');
+  if(stage)stage.innerHTML='<div class="empty-state"><h3>Quiz</h3><p>Set up a quiz, then start. Questions show here.</p></div>';
+}
+function showQuizSurface(){
+  if(wideApp()&&el('quiz-stage')){
+    closeModal('modal-quiz-run');
+    if(el('tab-quiz')&&el('tab-quiz').style.display==='none')showTab('quiz');
+  }else{
+    openModal('modal-quiz-run');
+  }
+}
+function quizSet(html){
+  const host=quizMount();
+  if(host)host.innerHTML=html;
+}
 async function startQuiz(){
   const sid=S.students.length>0?(el('quiz-st')?.value||null):null;
   const st=S.students.find(s=>s.id===sid)||null;
@@ -2120,40 +2347,39 @@ async function startQuiz(){
   }
 
   if(isMath){
-    // Programmatic — always free
     const qs=[];
-    for(let i=0;i<cnt;i++){const q=genMathQ(topicId,grade);q.choices=makeMathChoices(q.ans,q.txt);qs.push(q);}
-    QZ={sid,st,subject,topicId,cnt,tmr,qs,cur:0,ok:0,start:Date.now(),isAI:false};
-    openModal('modal-quiz-run');renderQQ();
+    for(let i=0;i<cnt;i++){const q=genMathQ(topicId,grade);q.choices=makeMathChoices(q.ans,q.txt,grade);qs.push(q);}
+    QZ={sid,st,subject,topicId,cnt,tmr,qs,cur:0,ok:0,start:Date.now(),isAI:false,misses:[]};
+    showQuizSurface();renderQQ();
   }else{
     if(S.addr&&!isPaid()){
-      openModal('modal-quiz-run');
-      el('quiz-run-body').innerHTML=loadingHTML('Checking Premium...','');
+      showQuizSurface();
+      quizSet(loadingHTML('Checking Premium...',''));
       await ensurePremiumChecked();
     }
-    if(!canUseAI()){closeModal('modal-quiz-run');openPaymentModal();return;}
-    // Show loading in quiz modal
-    openModal('modal-quiz-run');
+    if(!canUseAI()){quizClose();openPaymentModal();return;}
+    showQuizSurface();
     try{
       let qs;
       let fromAI=false;
       if(isPaid()&&S.addr&&S.signer){
-        el('quiz-run-body').innerHTML=loadingHTML('Generating quiz questions...','This may take a few minutes');
-        qs=await generateQuizAIVM(subject,grade,cnt,null,msg=>{
-          el('quiz-run-body').innerHTML=loadingHTML(msg,'');
+        quizSet(loadingHTML('Generating quiz questions...','This may take a few minutes'));
+        const topicName=(SUBJECTS[subject]&&SUBJECTS[subject].name)||subject;
+        qs=await generateQuizAIVM(subject,grade,cnt,topicName,msg=>{
+          quizSet(loadingHTML(msg,''));
         });
         fromAI=true;
       }else{
         if(isPaid())throw new Error('Connect your wallet to use Premium.');
-        el('quiz-run-body').innerHTML=loadingHTML('Building a starter template...','This is a starter quiz template.');
+        quizSet(loadingHTML('Building a starter template...','This is a starter quiz template.'));
         await sleep(800);
         qs=getFreeTierQuiz(subject,cnt);
         consumeFree();
       }
-      QZ={sid,st,subject,topicId:null,cnt:qs.length,tmr,qs,cur:0,ok:0,start:Date.now(),isAI:fromAI};
+      QZ={sid,st,subject,topicId:null,cnt:qs.length,tmr,qs,cur:0,ok:0,start:Date.now(),isAI:fromAI,misses:[]};
       renderQQ();
     }catch(e){
-      el('quiz-run-body').innerHTML='<div class="empty-state"><div class="empty-state-icon">&#x274C;</div><h3>Could not generate quiz</h3><p>'+esc(e.message||'Try again in a moment')+'</p><button class="btn btn-secondary" onclick="closeModal(\'modal-quiz-run\')">Close</button></div>';
+      quizSet('<div class="empty-state"><div class="empty-state-icon">&#x274C;</div><h3>Could not generate quiz</h3><p>'+esc(e.message||'Try again in a moment')+'</p><button class="btn btn-secondary" onclick="quizClose()">Close</button></div>');
     }
   }
 }
@@ -2172,7 +2398,8 @@ function renderQQ(){
   }else{
     choicesH='<div style="display:flex;gap:10px;margin-top:4px"><input type="text" id="qtxt" class="form-input" placeholder="Your answer..." style="font-size:18px;text-align:center"><button class="btn btn-primary" style="padding:10px 20px;white-space:nowrap" onclick="ansTxt()">Check</button></div>';
   }
-  el('quiz-run-body').innerHTML='<div class="quiz-meta"><div class="quiz-progress">Q '+(QZ.cur+1)+' of '+QZ.cnt+' &nbsp;&#183;&nbsp; &#x2705; '+QZ.ok+'</div>'+timerH+'</div><div class="quiz-question">'+esc(q.q)+'</div>'+choicesH+'<div id="qfb"></div>';
+  const head=wideApp()?'<h3 class="plan-h" style="margin-top:0">'+esc(el('quiz-run-title')?.textContent||'Quiz')+'</h3>':'';
+  quizSet(head+'<div class="quiz-meta"><div class="quiz-progress">Q '+(QZ.cur+1)+' of '+QZ.cnt+' &nbsp;&#183;&nbsp; &#x2705; '+QZ.ok+'</div>'+timerH+'</div><div class="quiz-question">'+esc(q.q)+'</div>'+choicesH+'<div id="qfb"></div>');
   if(QZ.tmr)startQTimer();
 }
 function startQTimer(){
@@ -2180,20 +2407,26 @@ function startQTimer(){
   S.quizTimer=setInterval(()=>{
     sec--;const d=el('qtimer');if(!d){clearInterval(S.quizTimer);return;}
     d.textContent=sec;if(sec<=10)d.className='quiz-timer warn';
-    if(sec<=0){clearInterval(S.quizTimer);disableChoices();showFB(false,QZ.qs[QZ.cur].ans);setTimeout(nextQ,1800);}
+    if(sec<=0){clearInterval(S.quizTimer);disableChoices();recordMiss(QZ.qs[QZ.cur],'(timed out)');showFB(false,QZ.qs[QZ.cur].ans);setTimeout(nextQ,1800);}
   },1000);
 }
 function disableChoices(){document.querySelectorAll('.choice-btn').forEach(b=>b.disabled=true);}
+function recordMiss(q,chosen){
+  if(!QZ||!q)return;
+  if(!QZ.misses)QZ.misses=[];
+  const correct=(q.isIndex&&q.choices)?String(q.choices[q.ans]):String(q.ans);
+  QZ.misses.push({q:String(q.q||''),choices:q.choices?q.choices.slice():null,chosen:String(chosen),correct:correct});
+}
 function ansQ(btn,sel,correct){
   clearInterval(S.quizTimer);disableChoices();
   const ok=sel===correct;btn.className='choice-btn '+(ok?'correct':'wrong');
-  if(!ok)document.querySelectorAll('.choice-btn').forEach(b=>{if(parseFloat(b.textContent)===correct)b.className='choice-btn reveal';});
+  if(!ok){document.querySelectorAll('.choice-btn').forEach(b=>{if(parseFloat(b.textContent)===correct)b.className='choice-btn reveal';});recordMiss(QZ.qs[QZ.cur],sel);}
   if(ok)QZ.ok++;showFB(ok,correct);setTimeout(nextQ,1500);
 }
 function ansQIdx(btn,idx,correctIdx){
   clearInterval(S.quizTimer);disableChoices();
   const ok=idx===correctIdx;btn.className='choice-btn '+(ok?'correct':'wrong');
-  if(!ok){const btns=document.querySelectorAll('.choice-btn');if(btns[correctIdx])btns[correctIdx].className='choice-btn reveal';}
+  if(!ok){const btns=document.querySelectorAll('.choice-btn');if(btns[correctIdx])btns[correctIdx].className='choice-btn reveal';recordMiss(QZ.qs[QZ.cur],QZ.qs[QZ.cur].choices[idx]);}
   if(ok)QZ.ok++;showFB(ok,QZ.qs[QZ.cur].choices[correctIdx]);setTimeout(nextQ,1500);
 }
 function fractionParts(raw){
@@ -2216,7 +2449,7 @@ function sameNumberAnswer(user,expected){
 function ansTxt(){
   const inp=el('qtxt');if(!inp)return;
   const ua=inp.value.trim(),ca=String(QZ.qs[QZ.cur].ans);
-  const ok=sameNumberAnswer(ua,ca);if(ok)QZ.ok++;
+  const ok=sameNumberAnswer(ua,ca);if(ok)QZ.ok++;else recordMiss(QZ.qs[QZ.cur],ua);
   inp.disabled=true;inp.style.borderColor=ok?'#059669':'#dc2626';inp.style.background=ok?'#d1fae5':'#fee2e2';
   showFB(ok,ca);setTimeout(nextQ,1800);
 }
@@ -2230,12 +2463,34 @@ function finishQuiz(){
   const pct=Math.round((QZ.ok/QZ.cnt)*100);
   const elapsed=Math.round((Date.now()-QZ.start)/1000);
   const grade=pct>=90?'A':pct>=80?'B':pct>=70?'C':pct>=60?'D':'F';
-  el('quiz-run-body').innerHTML='<div class="quiz-score-card"><div class="score-big">'+pct+'%</div><div class="score-grade">'+grade+'</div><div class="score-label">'+QZ.ok+' of '+QZ.cnt+' correct</div><div class="text-muted mt-2">'+(QZ.st?esc(QZ.st.name)+' &nbsp;&#183;&nbsp; ':'')+esc(SUBJECTS[QZ.subject]?.name||QZ.subject)+'</div></div><div style="display:flex;gap:10px;margin-top:20px"><button class="btn btn-secondary" style="flex:1;padding:13px" onclick="closeModal(\'modal-quiz-run\');renderQuiz()">Done</button><button class="btn btn-primary" style="flex:1;padding:13px" onclick="reQuiz()">Try Again</button></div>';
+  const explain=(QZ.isAI&&isPaid()&&QZ.misses&&QZ.misses.length)?'<button class="btn btn-outline" style="width:100%;margin-top:12px;padding:13px" onclick="explainWrong()">Explain my wrong answers</button><div id="quiz-explain"></div>':'';
+  const head=wideApp()?'<h3 class="plan-h" style="margin-top:0">'+esc(el('quiz-run-title')?.textContent||'Quiz')+'</h3>':'';
+  quizSet(head+'<div class="quiz-score-card"><div class="score-big">'+pct+'%</div><div class="score-grade">'+grade+'</div><div class="score-label">'+QZ.ok+' of '+QZ.cnt+' correct</div><div class="text-muted mt-2">'+(QZ.st?esc(QZ.st.name)+' &nbsp;&#183;&nbsp; ':'')+esc(SUBJECTS[QZ.subject]?.name||QZ.subject)+'</div></div><div style="display:flex;gap:10px;margin-top:20px"><button class="btn btn-secondary" style="flex:1;padding:13px" onclick="quizClose();renderQuiz()">Done</button><button class="btn btn-primary" style="flex:1;padding:13px" onclick="reQuiz()">Try Again</button></div>'+explain);
   const result={date:Date.now(),subject:QZ.subject,topicId:QZ.topicId,grade:QZ.st?.grade||0,score:QZ.ok,total:QZ.cnt,pct,letterGrade:grade,elapsed,studentId:QZ.sid};
   S.quizHistory.unshift(result);saveData();renderQuiz();renderHome();
 }
-function reQuiz(){closeModal('modal-quiz-run');setTimeout(startQuiz,100);}
-function abortQuiz(){clearInterval(S.quizTimer);closeModal('modal-quiz-run');}
+async function explainWrong(){
+  if(!QZ||!QZ.misses||!QZ.misses.length)return;
+  const box=el('quiz-explain');
+  if(box)box.innerHTML=loadingHTML('Explaining the misses...','');
+  const lines=QZ.misses.map(function(m,i){
+    const choices=m.choices?('\nChoices: '+m.choices.join(' | ')):'';
+    return (i+1)+'. Question: '+m.q+choices+'\nChosen: '+m.chosen+'\nCorrect: '+m.correct;
+  }).join('\n');
+  try{
+    const text=await aivmInference('You are OrcaLearn. Explain each missed homeschool question in 2 to 4 short sentences a parent can read aloud. Use only the questions and answers below. Do not use a student name.\n\n'+lines,function(msg){
+      const live=el('quiz-explain');
+      if(live)live.innerHTML='<p class="text-muted">'+esc(msg)+'</p>';
+    });
+    const done=el('quiz-explain');
+    if(done)done.innerHTML='<div class="card" style="margin-top:12px;white-space:pre-wrap">'+esc(text)+'</div>';
+  }catch(e){
+    const fail=el('quiz-explain');
+    if(fail)fail.innerHTML='<p class="plan-p">'+esc(e.message||'Could not explain right now.')+'</p>';
+  }
+}
+function reQuiz(){quizClose();setTimeout(startQuiz,100);}
+function abortQuiz(){clearInterval(S.quizTimer);quizClose();}
 
 // ── TABS ──────────────────────────────────────────────────────────────────
 function showTab(name){
@@ -2300,15 +2555,15 @@ function printBase(title,bodyHtml){
   if(!w){toast('Allow pop-ups to print/export',true);return;}
   const footer=
     '<div style="text-align:center;padding:12px 16px;font-size:13px;opacity:0.75;">'+
-    '<a href="https://x.com/KeikoDevLCAI" target="_blank" rel="noopener" style="color:#9b7fe8;text-decoration:none;font-weight:600;">𝕏 @KeikoDevLCAI</a>'+
+    '<a href="https://x.com/KeikoDevLCAI" target="_blank" rel="noopener" style="color:#5B4BFF;text-decoration:none;font-weight:600;">𝕏 @KeikoDevLCAI</a>'+
     ' &nbsp;·&nbsp; '+
     '<a href="https://bridge.lightchain.ai/" target="_blank" rel="noopener" style="color:#7ec8e3;text-decoration:none;font-weight:600;">Get LCAI · Bridge ↗</a>'+
     ' &nbsp;·&nbsp; '+
-    '<a href="https://orcamail.ai" target="_blank" rel="noopener" style="color:#6c47ff;font-weight:600;text-decoration:none;">Contact via OrcaMail 🐬</a>'+
+    '<a href="https://orcamail.ai" target="_blank" rel="noopener" style="color:#5B4BFF;font-weight:600;text-decoration:none;">Contact via OrcaMail 🐬</a>'+
     ' &nbsp;·&nbsp; '+
-    '<a href="https://keiko-dev-lcai.github.io/orcapod/" target="_blank" rel="noopener" style="color:#7c3aed;font-weight:600;text-decoration:none;">Other Orca dApps →</a>'+
+    '<a href="https://keiko-dev-lcai.github.io/orcapod/" target="_blank" rel="noopener" style="color:#5B4BFF;font-weight:600;text-decoration:none;">Other Orca dApps →</a>'+
     '</div>';
-  const styles='*{box-sizing:border-box;margin:0;padding:0;}body{font-family:-apple-system,sans-serif;color:#1e1b4b;background:#fff;}#pb{background:#7c3aed;color:white;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;}#pb h2{font-size:15px;font-weight:700;}#pb button{background:white;color:#7c3aed;border:none;border-radius:8px;padding:8px 18px;font-size:14px;font-weight:700;cursor:pointer;}.content{max-width:800px;margin:0 auto;padding:32px 24px;}@media print{#pb{display:none!important;}.content{padding:0;max-width:100%;}}h1{font-size:22px;font-weight:800;margin-bottom:4px;}h2{font-size:16px;font-weight:700;margin:20px 0 8px;color:#7c3aed;border-bottom:2px solid #ede9fe;padding-bottom:4px;}p,li{font-size:14px;line-height:1.7;}table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;}th{background:#f5f3ff;color:#5b21b6;font-weight:700;padding:8px 12px;text-align:left;border:1px solid #e5e7eb;}td{padding:8px 12px;border:1px solid #e5e7eb;}tr:nth-child(even) td{background:#fafafa;}.meta{font-size:13px;color:#6b7280;margin-bottom:20px;}.badge-pass{background:#d1fae5;color:#065f46;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600;}.grade-A{background:#d1fae5;color:#065f46;}.grade-B{background:#dbeafe;color:#1e40af;}.grade-C{background:#fef9c3;color:#713f12;}.grade-D,.grade-F{background:#fee2e2;color:#991b1b;}.footer{margin-top:40px;padding-top:16px;border-top:2px solid #e5e7eb;font-size:12px;color:#9ca3af;text-align:center;}.sig-line{display:flex;gap:40px;margin-top:32px;}.sig-item{flex:1;}.sig-item .line{border-bottom:1px solid #374151;height:32px;margin-bottom:4px;}.sig-item .label{font-size:12px;color:#6b7280;}.progress-bar{height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden;margin:4px 0 8px;}.progress-fill{height:100%;background:linear-gradient(90deg,#7c3aed,#2563eb);border-radius:4px;}pre{white-space:pre-wrap;font-family:inherit;font-size:13px;line-height:1.7;background:#f9fafb;border-radius:8px;padding:16px;border:1px solid #e5e7eb;}.orca-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:16px;border-bottom:3px solid #7c3aed;}.orca-logo{font-size:40px;}.orca-title{font-size:24px;font-weight:900;color:#1e1b4b;}.orca-sub{font-size:13px;color:#7c3aed;font-weight:600;}';
+  const styles='*{box-sizing:border-box;margin:0;padding:0;}body{font-family:-apple-system,sans-serif;color:#14152C;background:#fff;}#pb{background:#5B4BFF;color:white;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;}#pb h2{font-size:15px;font-weight:700;}#pb button{background:white;color:#5B4BFF;border:none;border-radius:8px;padding:8px 18px;font-size:14px;font-weight:700;cursor:pointer;}.content{max-width:800px;margin:0 auto;padding:32px 24px;}@media print{#pb{display:none!important;}.content{padding:0;max-width:100%;}}h1{font-size:22px;font-weight:800;margin-bottom:4px;}h2{font-size:16px;font-weight:700;margin:20px 0 8px;color:#5B4BFF;border-bottom:2px solid #CCCEEF;padding-bottom:4px;}p,li{font-size:14px;line-height:1.7;}table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;}th{background:#f5f3ff;color:#3d2fe0;font-weight:700;padding:8px 12px;text-align:left;border:1px solid #e5e7eb;}td{padding:8px 12px;border:1px solid #e5e7eb;}tr:nth-child(even) td{background:#fafafa;}.meta{font-size:13px;color:#6b7280;margin-bottom:20px;}.badge-pass{background:#d1fae5;color:#065f46;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600;}.grade-A{background:#d1fae5;color:#065f46;}.grade-B{background:#dbeafe;color:#1e40af;}.grade-C{background:#fef9c3;color:#713f12;}.grade-D,.grade-F{background:#fee2e2;color:#991b1b;}.footer{margin-top:40px;padding-top:16px;border-top:2px solid #e5e7eb;font-size:12px;color:#9ca3af;text-align:center;}.sig-line{display:flex;gap:40px;margin-top:32px;}.sig-item{flex:1;}.sig-item .line{border-bottom:1px solid #374151;height:32px;margin-bottom:4px;}.sig-item .label{font-size:12px;color:#6b7280;}.progress-bar{height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden;margin:4px 0 8px;}.progress-fill{height:100%;background:linear-gradient(90deg,#5B4BFF,#EE11FB);border-radius:4px;}pre{white-space:pre-wrap;font-family:inherit;font-size:13px;line-height:1.7;background:#f9fafb;border-radius:8px;padding:16px;border:1px solid #e5e7eb;}.orca-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:16px;border-bottom:3px solid #5B4BFF;}.orca-logo{font-size:40px;}.orca-title{font-size:24px;font-weight:900;color:#14152C;}.orca-sub{font-size:13px;color:#5B4BFF;font-weight:600;}';
   w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+title+'</title><style>'+styles+'</style></head><body><div id="pb"><h2>&#x1F4C4; '+title+'</h2><button onclick="window.print()">&#x1F5A8; Print / Save as PDF</button></div><div class="content">'+bodyHtml+'</div>'+footer+'</body></html>');
   w.document.close();
 }
@@ -2321,7 +2576,7 @@ function printPlan(planId){
   const done=prog.completedDays||[];const total=p.numDays||5;
   const pct=Math.round((done.length/total)*100);
   const daysH=Array.from({length:total},(_,i)=>i+1).map(d=>'<span style="display:inline-block;margin:2px 6px;font-size:13px;'+(done.includes(d)?'color:#059669;font-weight:700':'color:#9ca3af')+'">'+(done.includes(d)?'&#x2705;':'&#x25A1;')+' Day '+d+'</span>').join('');
-  const body='<div class="orca-header"><div class="orca-logo">&#x1F433;</div><div><div class="orca-title">OrcaLearn</div><div class="orca-sub">Lesson Plan</div></div></div><h1>'+esc(subj.name)+' &#x2014; Grade '+p.grade+'</h1><p class="meta">'+(st?esc(st.name)+' &nbsp;&#183;&nbsp; ':'')+total+' days &nbsp;&#183;&nbsp; '+new Date(p.date).toLocaleDateString()+'</p><h2>Progress</h2><div class="progress-bar"><div class="progress-fill" style="width:'+pct+'%"></div></div><p style="font-size:13px;color:#6b7280;margin-bottom:8px">'+done.length+' of '+total+' days ('+pct+'%)</p><div>'+daysH+'</div>'+(p.goals?'<h2>Goals</h2><p>'+esc(p.goals)+'</p>':'')+'<h2>Lesson Plan</h2><pre>'+esc(p.content||'')+'</pre><div class="footer">OrcaLearn v2 &nbsp;&#183;&nbsp; '+new Date().toLocaleDateString()+'</div>';
+  const body='<div class="orca-header"><div class="orca-logo">&#x1F433;</div><div><div class="orca-title">OrcaLearn</div><div class="orca-sub">Lesson Plan</div></div></div><h1>'+esc(subj.name)+' &#x2014; Grade '+p.grade+'</h1><p class="meta">'+(st?esc(st.name)+' &nbsp;&#183;&nbsp; ':'')+total+' days &nbsp;&#183;&nbsp; '+new Date(p.date).toLocaleDateString()+'</p><h2>Progress</h2><div class="progress-bar"><div class="progress-fill" style="width:'+pct+'%"></div></div><p style="font-size:13px;color:#6b7280;margin-bottom:8px">'+done.length+' of '+total+' days ('+pct+'%)</p><div>'+daysH+'</div>'+(p.goals?'<h2>Goals</h2><p>'+esc(p.goals)+'</p>':'')+'<h2>Lesson Plan</h2><pre>'+esc(stripUpgradeLine(p.content||''))+'</pre><div class="footer">OrcaLearn v2 &nbsp;&#183;&nbsp; '+new Date().toLocaleDateString()+'</div>';
   printBase(esc(subj.name)+' &#x2014; Grade '+p.grade,body);
 }
 
@@ -2331,7 +2586,7 @@ function printCertificate(planId){
   const subj=SUBJECTS[p.subject]||{name:p.subject,icon:'📚'};
   const dateStr=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
   const w=window.open('','_blank');
-  w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Certificate</title><style>*{box-sizing:border-box;margin:0;padding:0;}body{font-family:Georgia,serif;background:#faf7ff;display:flex;flex-direction:column;min-height:100vh;}#pb{background:#7c3aed;color:white;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;}#pb h2{font-size:15px;font-weight:700;font-family:-apple-system,sans-serif;}#pb button{background:white;color:#7c3aed;border:none;border-radius:8px;padding:8px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:-apple-system,sans-serif;}.cert{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px;}.cert-inner{background:white;border:8px solid #7c3aed;border-radius:24px;padding:48px 56px;text-align:center;max-width:700px;width:100%;box-shadow:0 8px 40px rgba(124,58,237,0.15);position:relative;}.cert-inner::before{content:\'\';position:absolute;inset:12px;border:2px solid #ede9fe;border-radius:16px;pointer-events:none;}.cert-logo{font-size:56px;margin-bottom:8px;}.cert-org{font-size:14px;font-weight:700;letter-spacing:3px;color:#7c3aed;text-transform:uppercase;margin-bottom:24px;font-family:-apple-system,sans-serif;}.cert-title{font-size:36px;font-weight:400;color:#1e1b4b;margin-bottom:8px;font-style:italic;}.cert-of{font-size:16px;letter-spacing:2px;text-transform:uppercase;color:#9ca3af;margin-bottom:32px;font-family:-apple-system,sans-serif;}.cert-name{font-size:42px;font-weight:700;color:#7c3aed;margin-bottom:24px;border-bottom:2px solid #ede9fe;padding-bottom:16px;}.cert-body{font-size:18px;color:#374151;line-height:1.7;margin-bottom:32px;}.cert-subject{font-size:24px;font-weight:700;color:#1e1b4b;}.cert-footer{display:flex;justify-content:space-between;align-items:flex-end;margin-top:40px;padding-top:20px;border-top:1px solid #e5e7eb;}.cert-date{font-size:14px;color:#6b7280;font-family:-apple-system,sans-serif;}.cert-seal{font-size:48px;}.cert-issued{font-size:12px;color:#9ca3af;font-family:-apple-system,sans-serif;}@media print{#pb{display:none!important;}}</style></head><body><div id="pb"><h2>&#x1F3C6; Certificate of Completion</h2><button onclick="window.print()">&#x1F5A8; Print / Save PDF</button></div><div class="cert"><div class="cert-inner"><div class="cert-logo">&#x1F433;</div><div class="cert-org">OrcaLearn</div><div class="cert-title">Certificate</div><div class="cert-of">of Completion</div><div class="cert-name">'+(st?esc(st.name):'Student')+'</div><div class="cert-body">has successfully completed all '+p.numDays+' days of the<br><span class="cert-subject">'+subj.icon+' '+esc(subj.name)+'</span><br>lesson plan for Grade '+p.grade+'</div><div class="cert-footer"><div><div class="cert-date">'+dateStr+'</div><div class="cert-issued">Date Completed</div></div><div class="cert-seal">&#x1F3C5;</div><div style="text-align:right"><div class="cert-date">OrcaLearn v2</div><div class="cert-issued">Powered by Lightchain</div></div></div></div></div></body></html>');
+  w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Certificate</title><style>*{box-sizing:border-box;margin:0;padding:0;}body{font-family:Georgia,serif;background:#faf7ff;display:flex;flex-direction:column;min-height:100vh;}#pb{background:#5B4BFF;color:white;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;}#pb h2{font-size:15px;font-weight:700;font-family:-apple-system,sans-serif;}#pb button{background:white;color:#5B4BFF;border:none;border-radius:8px;padding:8px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:-apple-system,sans-serif;}.cert{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px;}.cert-inner{background:white;border:8px solid #5B4BFF;border-radius:24px;padding:48px 56px;text-align:center;max-width:700px;width:100%;box-shadow:0 8px 40px rgba(91,75,255,0.15);position:relative;}.cert-inner::before{content:\'\';position:absolute;inset:12px;border:2px solid #CCCEEF;border-radius:16px;pointer-events:none;}.cert-logo{font-size:56px;margin-bottom:8px;}.cert-org{font-size:14px;font-weight:700;letter-spacing:3px;color:#5B4BFF;text-transform:uppercase;margin-bottom:24px;font-family:-apple-system,sans-serif;}.cert-title{font-size:36px;font-weight:400;color:#14152C;margin-bottom:8px;font-style:italic;}.cert-of{font-size:16px;letter-spacing:2px;text-transform:uppercase;color:#9ca3af;margin-bottom:32px;font-family:-apple-system,sans-serif;}.cert-name{font-size:42px;font-weight:700;color:#5B4BFF;margin-bottom:24px;border-bottom:2px solid #CCCEEF;padding-bottom:16px;}.cert-body{font-size:18px;color:#374151;line-height:1.7;margin-bottom:32px;}.cert-subject{font-size:24px;font-weight:700;color:#14152C;}.cert-footer{display:flex;justify-content:space-between;align-items:flex-end;margin-top:40px;padding-top:20px;border-top:1px solid #e5e7eb;}.cert-date{font-size:14px;color:#6b7280;font-family:-apple-system,sans-serif;}.cert-seal{font-size:48px;}.cert-issued{font-size:12px;color:#9ca3af;font-family:-apple-system,sans-serif;}@media print{#pb{display:none!important;}}</style></head><body><div id="pb"><h2>&#x1F3C6; Certificate of Completion</h2><button onclick="window.print()">&#x1F5A8; Print / Save PDF</button></div><div class="cert"><div class="cert-inner"><div class="cert-logo">&#x1F433;</div><div class="cert-org">OrcaLearn</div><div class="cert-title">Certificate</div><div class="cert-of">of Completion</div><div class="cert-name">'+(st?esc(st.name):'Student')+'</div><div class="cert-body">has successfully completed all '+p.numDays+' days of the<br><span class="cert-subject">'+subj.icon+' '+esc(subj.name)+'</span><br>lesson plan for Grade '+p.grade+'</div><div class="cert-footer"><div><div class="cert-date">'+dateStr+'</div><div class="cert-issued">Date Completed</div></div><div class="cert-seal">&#x1F3C5;</div><div style="text-align:right"><div class="cert-date">OrcaLearn v2</div><div class="cert-issued">Built on Lightchain</div></div></div></div></div></body></html>');
   w.document.close();
 }
 
@@ -2368,7 +2623,7 @@ async function exportPortfolio(){
   const myQ=S.quizHistory.filter(q=>q.studentId===st.id);
   const zip=new JSZip();
   const folder=zip.folder('OrcaLearn_Portfolio_'+st.name.replace(/\s+/g,'_'));
-  const makeHtml=(title,body)=>'<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+title+'</title><style>body{font-family:sans-serif;color:#1e1b4b;padding:32px 24px;max-width:800px;margin:0 auto;}h1{font-size:22px;font-weight:800;margin-bottom:4px;}h2{font-size:16px;font-weight:700;margin:20px 0 8px;color:#7c3aed;border-bottom:2px solid #ede9fe;padding-bottom:4px;}p,li{font-size:14px;line-height:1.7;}table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;}th{background:#f5f3ff;color:#5b21b6;font-weight:700;padding:8px 12px;text-align:left;border:1px solid #e5e7eb;}td{padding:8px 12px;border:1px solid #e5e7eb;}pre{white-space:pre-wrap;font-size:13px;line-height:1.7;background:#f9fafb;padding:16px;border:1px solid #e5e7eb;}.footer{margin-top:40px;border-top:2px solid #e5e7eb;padding-top:16px;font-size:12px;color:#9ca3af;text-align:center;}</style></head><body>'+body+'</body></html>';
+  const makeHtml=(title,body)=>'<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+title+'</title><style>body{font-family:sans-serif;color:#14152C;padding:32px 24px;max-width:800px;margin:0 auto;}h1{font-size:22px;font-weight:800;margin-bottom:4px;}h2{font-size:16px;font-weight:700;margin:20px 0 8px;color:#5B4BFF;border-bottom:2px solid #CCCEEF;padding-bottom:4px;}p,li{font-size:14px;line-height:1.7;}table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;}th{background:#f5f3ff;color:#3d2fe0;font-weight:700;padding:8px 12px;text-align:left;border:1px solid #e5e7eb;}td{padding:8px 12px;border:1px solid #e5e7eb;}pre{white-space:pre-wrap;font-size:13px;line-height:1.7;background:#f9fafb;padding:16px;border:1px solid #e5e7eb;}.footer{margin-top:40px;border-top:2px solid #e5e7eb;padding-top:16px;font-size:12px;color:#9ca3af;text-align:center;}</style></head><body>'+body+'</body></html>';
   const totalDone=Object.values(S.progress[st.id]||{}).reduce((a,p)=>a+(p.completedDays?.length||0),0);
   const avg=myQ.length>0?Math.round(myQ.reduce((a,r)=>a+r.pct,0)/myQ.length):null;
   const planRows=myPlans.map(p=>{const pr=(S.progress[st.id]||{})[p.id]||{};const d=pr.completedDays?.length||0;const t=p.numDays||5;return '<tr><td>'+esc(SUBJECTS[p.subject]?.name||p.subject)+'</td><td>Grade '+p.grade+'</td><td>'+d+'/'+t+'</td><td>'+Math.round((d/t)*100)+'%</td></tr>';}).join('');
@@ -2377,9 +2632,9 @@ async function exportPortfolio(){
   for(const p of myPlans){
     const pr=(S.progress[st.id]||{})[p.id]||{completedDays:[]};
     const subj=SUBJECTS[p.subject]||{name:p.subject};
-    plansFolder.file(p.subject+'_grade'+p.grade+'_'+new Date(p.date).toISOString().slice(0,10)+'.html',makeHtml(subj.name+' Grade '+p.grade,'<h1>'+esc(subj.name)+' — Grade '+p.grade+'</h1><p style="color:#6b7280;margin-bottom:20px">'+(p.numDays||5)+' days &nbsp;&#183;&nbsp; '+new Date(p.date).toLocaleDateString()+'</p><pre>'+esc(p.content||'')+'</pre><div class="footer">OrcaLearn v2 &nbsp;&#183;&nbsp; '+new Date().toLocaleDateString()+'</div>'));
+    plansFolder.file(p.subject+'_grade'+p.grade+'_'+new Date(p.date).toISOString().slice(0,10)+'.html',makeHtml(subj.name+' Grade '+p.grade,'<h1>'+esc(subj.name)+' — Grade '+p.grade+'</h1><p style="color:#6b7280;margin-bottom:20px">'+(p.numDays||5)+' days &nbsp;&#183;&nbsp; '+new Date(p.date).toLocaleDateString()+'</p><pre>'+esc(stripUpgradeLine(p.content||''))+'</pre><div class="footer">OrcaLearn v2 &nbsp;&#183;&nbsp; '+new Date().toLocaleDateString()+'</div>'));
   }
-  folder.file('README.txt','OrcaLearn Student Portfolio\nStudent: '+st.name+' (Grade '+st.grade+')\nExported: '+new Date().toLocaleDateString()+'\n\nGenerated by OrcaLearn v2 — Powered by Lightchain AIVM');
+  folder.file('README.txt','OrcaLearn Student Portfolio\nStudent: '+st.name+' (Grade '+st.grade+')\nExported: '+new Date().toLocaleDateString()+'\n\nGenerated by OrcaLearn v2 — Built on Lightchain');
   try{
     const blob=await zip.generateAsync({type:'blob'});
     const url=URL.createObjectURL(blob);
@@ -2635,13 +2890,18 @@ async function vocabGo(){
   consumeFree();
   try{
     let batch=null;
+    let aiMiss=false;
     if(isPaid()&&S.signer){
       try{
         batch=await vocabFetchAIBatch(band,sid,specificWord,function(msg){
           const c=el('vocab-content');
           if(c)c.innerHTML=loadingHTML('Getting your word...',msg);
         });
-      }catch(e){console.warn('AIVM vocab failed, using built-in:',e.message);}
+        if(!batch||!batch.length)aiMiss=true;
+      }catch(e){
+        aiMiss=true;
+        console.warn('AIVM vocab failed, using built-in:',e.message);
+      }
     }
     if(!batch||!batch.length){
       if(specificWord){
@@ -2660,6 +2920,7 @@ async function vocabGo(){
       }
     }
     if(!batch||!batch.length){toast('No words available. Try a different grade band.',true);VB=null;renderVocab();return;}
+    if(aiMiss)toast('AI was busy, using built-in words',false,4000);
     VB.batch=batch;VB.batchIdx=0;
     vocabStartWord();
   }catch(e){
@@ -2679,6 +2940,15 @@ function vocabStartWord(){
   renderVocab();
 }
 
+function speakVocabWord(){
+  try{
+    if(!VB||!VB.word||!window.speechSynthesis){toast('This browser has no speech.',true);return;}
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(VB.word.word);
+    u.lang='en-US';
+    window.speechSynthesis.speak(u);
+  }catch(e){toast('Could not speak that word.',true);}
+}
 function renderVocabSpell(c){
   const w=VB.word;if(!w)return;
   const dots=[0,1,2].map(i=>'<div class="vocab-try-dot'+(i<VB.spellTries?' used':'')+'"></div>').join('');
@@ -2690,10 +2960,9 @@ function renderVocabSpell(c){
       '<span style="font-size:13px;color:var(--text-muted)">Word '+(VB.batchIdx+1)+' of '+VB.batch.length+'</span>'+
     '</div>'+
     '<div class="vocab-phonetic-card">'+
-      '<div style="font-size:13px;color:#0369a1;font-weight:600;margin-bottom:8px">&#x1F50A; Say it out loud!</div>'+
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px"><div style="font-size:13px;color:#0369a1;font-weight:600">&#x1F50A; Say it out loud!</div><button type="button" class="btn btn-outline btn-sm" onclick="speakVocabWord()">&#x1F50A;</button></div>'+
       '<div class="vocab-phonetic">'+esc(w.phonetic)+'</div>'+
       '<div class="vocab-definition">'+esc(w.definition)+'</div>'+
-      (w.example?'<div class="vocab-example">&#x201C;'+esc(w.example)+'&#x201D;</div>':'')+
     '</div>'+
     '<div class="card" style="margin-top:14px">'+
       '<div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:12px">Now type the word:</div>'+
@@ -2759,6 +3028,7 @@ function renderVocabSentence(c){
       '<div class="vocab-word-big">'+esc(w.word)+'</div>'+
       '<div class="vocab-phonetic" style="font-size:22px">'+esc(w.phonetic)+'</div>'+
       '<div class="vocab-definition">'+esc(w.definition)+'</div>'+
+      (w.example?'<div class="vocab-example">&#x201C;'+esc(w.example)+'&#x201D;</div>':'')+
     '</div>'+
     prevSents+
     (idx>=3?'':
@@ -2770,7 +3040,7 @@ function renderVocabSentence(c){
           '<input type="text" id="vocab-sent-input" class="form-input" placeholder="Write your sentence here..." onkeydown="if(event.key===\'Enter\')checkVocabSentence()">'+
           '<button class="btn btn-primary" onclick="checkVocabSentence()" style="flex-shrink:0;padding:13px 16px">&#x2714;</button>'+
         '</div>'+
-        '<div id="vocab-sent-feedback"></div>'+
+        '<div id="vocab-sent-feedback">'+(VB.sentNote?'<div style="background:#fef9c3;border-radius:10px;padding:8px 12px;font-size:13px;color:#713f12">'+esc(VB.sentNote)+'</div>':'')+'</div>'+
       '</div>'
     );
   if(idx<3)setTimeout(function(){var inp=el('vocab-sent-input');if(inp)inp.focus();},100);
@@ -2785,7 +3055,10 @@ function checkVocabSentence(){
   var idx=VB.sentIdx;
   var hasWord=typed.toLowerCase().includes(word);
   var wordCount=typed.split(/\s+/).filter(Boolean).length;
-  if(hasWord&&wordCount>=4){
+  var startsCap=/^[A-Z]/.test(typed);
+  var endsPunct=/[.!?]$/.test(typed);
+  if(hasWord&&wordCount>=4&&startsCap&&endsPunct){
+    VB.sentNote='';
     VB.sentences[idx]=typed;VB.sentIdx++;
     if(fb)fb.innerHTML='<div style="background:#d1fae5;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700;color:#065f46">&#x2705; Great sentence!</div>';
     inp.disabled=true;
@@ -2793,15 +3066,13 @@ function checkVocabSentence(){
     return;
   }
   VB.sentTries[idx]++;
-  if(!hasWord){
-    if(fb)fb.innerHTML='<div style="background:#fef9c3;border-radius:10px;padding:8px 12px;font-size:13px;color:#713f12">Make sure you use the word <strong>'+esc(VB.word.word)+'</strong> in your sentence!</div>';
-    inp.select();renderVocab();return;
-  }
-  if(wordCount<4){
-    if(fb)fb.innerHTML='<div style="background:#fef9c3;border-radius:10px;padding:8px 12px;font-size:13px;color:#713f12">Add more detail to your sentence — make it longer!</div>';
-    inp.select();renderVocab();return;
-  }
+  if(!hasWord)VB.sentNote='Make sure you use the word '+VB.word.word+' in your sentence!';
+  else if(wordCount<4)VB.sentNote='Add more detail to your sentence — make it longer!';
+  else if(!startsCap)VB.sentNote='Start the sentence with a capital letter.';
+  else if(!endsPunct)VB.sentNote='End the sentence with . ! or ?';
+  else VB.sentNote='Try a fuller sentence.';
   if(VB.sentTries[idx]>=3){
+    VB.sentNote='';
     VB.sentences[idx]=VB.word.example||('I used the word '+VB.word.word+' in a sentence.');
     VB.sentIdx++;
     if(fb)fb.innerHTML='<div style="background:#fee2e2;border-radius:10px;padding:8px 12px;font-size:13px;color:#991b1b">Here is an example: <em>'+esc(VB.word.example)+'</em></div>';
@@ -2915,43 +3186,43 @@ function showLandingWalletHint(){
       <p style="font-size:12px;color:#9ca3af;margin-bottom:20px">Last updated: December 2026 &nbsp;·&nbsp; OrcaLearn — Built on Lightchain</p>
 
       <div style="margin-bottom:16px">
-        <div style="font-size:14px;font-weight:700;color:#1e1b4b;margin-bottom:6px">1. What OrcaLearn Is</div>
+        <div style="font-size:14px;font-weight:700;color:#14152C;margin-bottom:6px">1. What OrcaLearn Is</div>
         <p>OrcaLearn is an AI-powered homeschool assistant built on the Lightchain blockchain. It is operated by an individual developer and provided as-is for families worldwide. It is not a licensed educational institution and does not provide accredited instruction.</p>
       </div>
       <div style="height:1px;background:#e5e7eb;margin-bottom:16px"></div>
 
       <div style="margin-bottom:16px">
-        <div style="font-size:14px;font-weight:700;color:#1e1b4b;margin-bottom:6px">2. For Educational Reference Only</div>
+        <div style="font-size:14px;font-weight:700;color:#14152C;margin-bottom:6px">2. For Educational Reference Only</div>
         <p>AI-generated lesson plans, quizzes, and educational content are for general reference purposes only. They are not a substitute for professional educators, accredited curricula, or licensed tutoring services. The operator makes no representations about the accuracy, completeness, or suitability of any content for any specific student or educational goal.</p>
       </div>
       <div style="height:1px;background:#e5e7eb;margin-bottom:16px"></div>
 
       <div style="margin-bottom:16px">
-        <div style="font-size:14px;font-weight:700;color:#1e1b4b;margin-bottom:6px">3. Your Data &amp; Privacy</div>
-        <p>Student profiles, lesson history, quiz results, and progress stay in this browser. OrcaLearn does not keep a copy of them. A Premium lesson sends the subject, the grade, and the goals you type. It does not add the student name. If a name is typed into goals, that text is sent with the lesson. Clearing browser data deletes the local copy. The operator is not responsible for any loss of data stored on your device.</p>
+        <div style="font-size:14px;font-weight:700;color:#14152C;margin-bottom:6px">3. Your Data &amp; Privacy</div>
+        <p>Student profiles, lesson history, quiz results, and progress stay in this browser. OrcaLearn does not keep a copy of them. Premium requests pass through the OrcaLearn relay server, which does not store them. A Premium lesson sends the subject, the grade, and the goals you type. It does not add the student name. If a name is typed into goals, that text is sent with the lesson. Clearing browser data deletes the local copy. The operator is not responsible for any loss of data stored on your device.</p>
       </div>
       <div style="height:1px;background:#e5e7eb;margin-bottom:16px"></div>
 
       <div style="margin-bottom:16px">
-        <div style="font-size:14px;font-weight:700;color:#1e1b4b;margin-bottom:6px">4. Payments &amp; No Refunds</div>
-        <p>Subscription payments are made in LCAI on the Lightchain blockchain. All on-chain transactions are final and irreversible. <strong style="color:#1e1b4b">No refunds will be issued under any circumstances</strong>, including but not limited to service interruptions, dissatisfaction with AI output, device loss, or accidental payment. By making a payment you acknowledge that you understand and accept the irreversible nature of blockchain transactions.</p>
+        <div style="font-size:14px;font-weight:700;color:#14152C;margin-bottom:6px">4. Payments &amp; No Refunds</div>
+        <p>Subscription payments are made in LCAI on the Lightchain blockchain. All on-chain transactions are final and irreversible. <strong style="color:#14152C">No refunds will be issued under any circumstances</strong>, including but not limited to service interruptions, dissatisfaction with AI output, device loss, or accidental payment. By making a payment you acknowledge that you understand and accept the irreversible nature of blockchain transactions.</p>
       </div>
       <div style="height:1px;background:#e5e7eb;margin-bottom:16px"></div>
 
       <div style="margin-bottom:16px">
-        <div style="font-size:14px;font-weight:700;color:#1e1b4b;margin-bottom:6px">5. Service May Change or Stop</div>
+        <div style="font-size:14px;font-weight:700;color:#14152C;margin-bottom:6px">5. Service May Change or Stop</div>
         <p>OrcaLearn may be modified, suspended, or permanently discontinued at any time without notice. Features may be added, removed, or altered. The operator is under no obligation to maintain or continue the service. Access to AI features depends on the availability of the Lightchain AIVM network, which is outside the operator's control.</p>
       </div>
       <div style="height:1px;background:#e5e7eb;margin-bottom:16px"></div>
 
       <div style="margin-bottom:16px">
-        <div style="font-size:14px;font-weight:700;color:#1e1b4b;margin-bottom:6px">6. No Warranty — Service Provided AS-IS</div>
+        <div style="font-size:14px;font-weight:700;color:#14152C;margin-bottom:6px">6. No Warranty — Service Provided AS-IS</div>
         <p>THIS SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, EDUCATIONAL ACCURACY, OR NON-INFRINGEMENT. THE OPERATOR DOES NOT WARRANT THAT THE SERVICE WILL BE UNINTERRUPTED, ERROR-FREE, OR SECURE.</p>
       </div>
       <div style="height:1px;background:#e5e7eb;margin-bottom:16px"></div>
 
       <div style="margin-bottom:16px">
-        <div style="font-size:14px;font-weight:700;color:#1e1b4b;margin-bottom:6px">7. Limitation of Liability</div>
+        <div style="font-size:14px;font-weight:700;color:#14152C;margin-bottom:6px">7. Limitation of Liability</div>
         <p>TO THE FULLEST EXTENT PERMITTED BY LAW, THE OPERATOR SHALL NOT BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES ARISING FROM YOUR USE OF THIS SERVICE, INCLUDING BUT NOT LIMITED TO LOSS OF DATA, SERVICE INTERRUPTION, UNAUTHORIZED ACCESS, INACCURATE AI OUTPUT, OR ANY EDUCATIONAL OUTCOMES. YOUR USE OF ORCALEARN IS ENTIRELY AT YOUR OWN RISK.</p>
       </div>
     </div>

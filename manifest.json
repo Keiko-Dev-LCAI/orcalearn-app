@@ -1,12 +1,11 @@
 {
   "name": "OrcaLearn \u2014 Education",
   "short_name": "OrcaLearn",
-  "description": "OrcaLearn \u2014 Blockchain Education on Lightchain AI",
+  "description": "Homeschool lesson plans, quizzes and vocab. Your data stays on your device.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0d1a2e",
-  "theme_color": "#3b82f6",
-  "orientation": "portrait-primary",
+  "background_color": "#f5f3ff",
+  "theme_color": "#5B4BFF",
   "icons": [
     {
       "src": "icon-192.png",
