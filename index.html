@@ -357,7 +357,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
   .home-col .how-to-card{flex:1 1 auto;margin-bottom:0;display:flex;flex-direction:column;min-height:0;}
   .home-col .how-to-body.open{max-height:none;}
   .home-unlock{width:100%;margin-top:12px;padding:12px 16px;font-size:15px;}
-  #plan-choice.open{grid-column:2;grid-row:1 / span 2;min-height:0;z-index:30;}
+  #plan-choice.open{grid-column:2;grid-row:2;min-height:0;z-index:20;overflow:hidden;}
   .lessons-layout{display:grid;grid-template-columns:minmax(280px,0.85fr) minmax(360px,1.15fr);gap:18px;align-items:start;}
   .plan-pane{display:block;background:white;border:1px solid var(--border);border-radius:16px;padding:16px;min-height:360px;}
   .quiz-layout{display:grid;grid-template-columns:minmax(280px,0.8fr) minmax(360px,1.2fr);gap:18px;align-items:start;}
@@ -376,19 +376,25 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
   .preview-step{padding:8px 10px;font-size:12px;}
   .landing-footer{padding:6px 40px 8px;}
 }
-#plan-choice{display:none;min-height:0;background:linear-gradient(180deg,#CCCEEF 0%,#ffffff 38%);overflow:auto;}
+#plan-choice{display:none;min-height:0;background:linear-gradient(180deg,#CCCEEF 0%,#ffffff 42%);overflow:hidden;}
 #plan-choice.open{display:flex;flex-direction:column;}
-.plan-choice-hold{flex:1;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#14152C;padding:28px;}
-.plan-choice-inner{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:28px 40px;min-height:0;width:100%;box-sizing:border-box;}
-.plan-choice-title{font-size:32px;font-weight:800;color:#14152C;margin:0;}
-.plan-choice-lead{font-size:16px;color:#374151;margin:0;max-width:720px;line-height:1.45;}
-.plan-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;width:100%;}
-.plan-option{background:#fff;border:1px solid #CCCEEF;border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;min-width:0;}
+.plan-choice-hold{flex:1;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#14152C;padding:28px;}
+.plan-choice-inner{flex:1;display:flex;flex-direction:column;justify-content:stretch;gap:14px;padding:18px 36px 8px;min-height:0;width:100%;box-sizing:border-box;}
+.plan-choice-title{font-size:36px;font-weight:800;color:#14152C;margin:0;}
+.plan-choice-lead{font-size:17px;color:#374151;margin:0;max-width:760px;line-height:1.4;}
+.plan-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;width:100%;flex:1;min-height:0;}
+.plan-option{background:#fff;border:1px solid #CCCEEF;border-radius:20px;padding:28px 32px;display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0;}
 .plan-option.premium{border:2px solid #5B4BFF;background:#f5f3ff;}
-.plan-option h3{margin:0;font-size:22px;color:#14152C;}
-.plan-option p,.plan-option li{font-size:15px;line-height:1.45;color:#374151;}
-.plan-option ul{margin:0;padding-left:18px;}
-.plan-option .btn{margin-top:8px;padding:12px 16px;font-size:16px;}
+.plan-option h3{margin:0;font-size:30px;color:#14152C;}
+.plan-option p,.plan-option li{font-size:17px;line-height:1.45;color:#374151;}
+.plan-option ul{margin:0;padding-left:20px;}
+.plan-option p.plan-price{font-size:42px;font-weight:900;color:#5B4BFF;line-height:1.05;margin:4px 0 0;}
+.plan-option p.plan-price span{font-size:28px;font-weight:700;color:#6b7280;}
+.plan-option .btn{margin-top:auto;padding:14px 18px;font-size:17px;}
+.btn-plan-free{background:#fff;color:#5B4BFF;border:2px solid #5B4BFF;box-shadow:none;}
+.btn-plan-free:hover{background:#f5f3ff;}
+.plan-choice-footer{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 16px;padding:8px 24px 12px;flex-shrink:0;}
+.home-empty-card{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;}
 #pc-only{display:none;}
 #ol-guest{display:none;position:fixed;inset:0;z-index:80;background:#f5f3ff;overflow:auto;}
 #ol-guest .ol-guest-shell{min-height:100%;display:flex;flex-direction:column;}
@@ -472,7 +478,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
         <button type="button" class="btn btn-primary" id="btn-continue-free" onclick="window.startFree&&window.startFree()">Start free — no wallet needed</button>
         <button class="btn btn-wallet" id="hero-connect-btn" type="button">Connect wallet for Premium AI</button>
       </div>
-      <p class="landing-note">✨ Free: 5 starter lesson plans + unlimited math quizzes (templates, no wallet needed)<br>⚡ Premium (~$4.99/mo in native LCAI): personalized AI lessons &amp; quizzes via Lightchain AIVM</p>
+      <p class="landing-note">✨ Free: 5 starter lesson plans + unlimited math quizzes (templates, no wallet needed)<br>⚡ Premium ($4.99 in LCAI per 31 days): personalized AI lessons &amp; quizzes via Lightchain AIVM</p>
       <p id="landing-wallet-hint" class="landing-note" style="display:none;color:#059669;font-weight:600;"></p>
       <p class="landing-file-link"><button type="button" class="landing-file-btn" id="btn-open-share-file" onclick="openTeacherFile()">Got a file from your teacher? Open it</button></p>
       </div>
@@ -536,7 +542,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
 <input id="ol-open-file" type="file" accept=".orcalearn,.orcalearn-result,.json,application/json" style="display:none" onchange="onTeacherFile(this)">
 
 <script>
-window.OL_BUILD='20261214g';
+window.OL_BUILD='20261214h';
 window._olFullHref=location.href;
 window._olShareHash=location.hash||'';
 window.OL_TERMS_KEY='orcalearn_terms_ok';
@@ -721,14 +727,24 @@ document.addEventListener('DOMContentLoaded',function(){
             <li>Vocab practice</li>
             <li>Share links</li>
           </ul>
-          <button type="button" class="btn btn-primary" id="btn-plan-free" onclick="continueFreePlan()">Continue free</button>
+          <button type="button" class="btn btn-plan-free" id="btn-plan-free" onclick="continueFreePlan()">Continue free</button>
         </section>
         <section class="plan-option premium">
           <h3>Premium</h3>
-          <p>$4.99 in LCAI for 31 days.</p>
-          <p>AI lessons and quizzes made by Lightchain AIVM.</p>
+          <p class="plan-price">$4.99 <span>/ 31 days</span></p>
+          <p>in LCAI. AI lessons and quizzes made by Lightchain AIVM.</p>
           <button type="button" class="btn btn-primary" id="btn-plan-premium" onclick="getPremiumPlan()">Get Premium</button>
         </section>
+      </div>
+    </div>
+    <div class="site-footer plan-choice-footer">
+      <div class="aivm-badge">Built on Lightchain</div>
+      <a href="https://bridge.lightchain.ai/" target="_blank" rel="noopener" style="color:#5B4BFF;font-size:14px;">Get LCAI ↗</a>
+      <a href="https://keiko-dev-lcai.github.io/orcapod/" target="_blank" rel="noopener" style="color:#5B4BFF;font-size:14px;">🐬 Other Orca dApps →</a>
+      <div style="font-size:13px;">
+        <a href="https://x.com/KeikoDevLCAI" target="_blank" rel="noopener" style="color:#5B4BFF;text-decoration:none;font-weight:600;">𝕏 @KeikoDevLCAI</a>
+        <span style="color:#CCCEEF;margin:0 8px;">·</span>
+        <a href="https://orcamail.ai" target="_blank" rel="noopener" style="color:#5B4BFF;text-decoration:none;font-weight:600;">Contact via OrcaMail 🐬</a>
       </div>
     </div>
   </div>
@@ -998,7 +1014,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <div style="margin-bottom:20px">
         <div style="font-size:16px;font-weight:800;color:#5B4BFF;margin-bottom:12px">💳 Subscribing ($4.99/month)</div>
         <div style="font-size:15px;color:#374151;line-height:1.75">
-          After your 5 free starter plans, open <strong>Upgrade</strong>. Connect MetaMask or Trust Wallet, then tap <strong>Pay with Wallet</strong>. The app switches to Lightchain, quotes ~$4.99 in native LCAI, and opens one confirm in your wallet. Premium lasts 31 days — no paste-hash needed.
+          After your 5 free starter plans, open <strong>Upgrade</strong>. Connect a browser wallet like MetaMask, or WalletConnect, then tap <strong>Pay with Wallet</strong>. The app switches to Lightchain, quotes ~$4.99 in native LCAI, and opens one confirm in your wallet. Premium lasts 31 days — no paste-hash needed.
         </div>
       </div>
       <div style="height:1px;background:#e5e7eb;margin-bottom:20px"></div>
@@ -1039,15 +1055,8 @@ document.addEventListener('DOMContentLoaded',function(){
       <button class="modal-close" onclick="closeWalletPicker()">&#x2715;</button>
     </div>
     <div class="modal-body" style="gap:0">
-      <p style="font-size:15px;color:var(--text-muted);line-height:1.6;text-align:center;margin-bottom:18px">Choose a wallet extension, scan a QR code with WalletConnect, or copy the link and open it in Trust Wallet's browser.</p>
+      <p style="font-size:15px;color:var(--text-muted);line-height:1.6;text-align:center;margin-bottom:18px">Choose a wallet extension, or scan a QR code with WalletConnect.</p>
       <div id="ol-wallet-list"></div>
-      <button id="ol-copy-link-btn" onclick="copyOrcaLearnLink()" style="display:flex;align-items:center;gap:14px;background:#f9fafb;border:1.5px solid var(--border);border-radius:14px;padding:14px 16px;width:100%;text-align:left;color:var(--text);cursor:pointer;margin-bottom:10px;font-family:inherit">
-        <span style="font-size:28px;flex-shrink:0">🔗</span>
-        <div>
-          <div style="font-size:17px;font-weight:700">Copy Link</div>
-          <div style="font-size:14px;color:var(--text-muted)">Paste into Trust Wallet browser</div>
-        </div>
-      </button>
     </div>
     <div class="modal-footer">
       <button class="btn btn-secondary" onclick="closeWalletPicker()">Cancel</button>
@@ -2052,7 +2061,7 @@ async function ensureLightchainOn(rawProvider){
   }
 }
 async function connectWithProvider(rawProvider,skipLoading){
-  if(!rawProvider){toast('Wallet not detected. Use WalletConnect or copy the link below.',true,5000);return;}
+  if(!rawProvider){toast('Wallet not detected. Use a browser wallet or WalletConnect.',true,5000);return;}
   closeWalletPicker();
   if(!skipLoading)setConnectButtonsLoading(true);
   try{
@@ -2091,7 +2100,7 @@ async function connectViaWalletConnect(){
   }catch(e){
     setConnectButtonsLoading(false);
     if(!e||e.message?.includes('User rejected')||e.message?.includes('rejected')||e.code===4001)return;
-    toast('WalletConnect failed. Try Copy Link and open in Trust Wallet browser.',true,7000);
+    toast('WalletConnect failed. Try a browser wallet extension instead.',true,7000);
   }
 }
 async function connectWallet(){
@@ -2263,10 +2272,25 @@ function toggleHowTo(){
   arrow.classList.toggle('open',isOpen);
 }
 
+function homeHowTo(howOpen){
+  return '<div class="how-to-card mt-4">'+
+    '<div class="how-to-header" onclick="toggleHowTo()">'+
+    '<span class="how-to-title">&#x2753; How to Use OrcaLearn</span>'+
+    '<span class="how-to-arrow'+(howOpen?' open':'')+'" id="how-to-arrow">&#x25BC;</span></div>'+
+    '<div class="how-to-body'+(howOpen?' open':'')+'" id="how-to-body"><div class="how-to-inner">'+
+    '<div class="how-to-step"><div class="how-to-num">1</div><div class="how-to-step-text"><strong>Start by adding a student</strong> — tap Students, enter their name and grade. You can add as many students as you want.</div></div>'+
+    '<div class="how-to-step"><div class="how-to-num">2</div><div class="how-to-step-text"><strong>Pick a lesson</strong> — go to Lessons, select your student, choose a subject. A starter plan is built for the grade. Premium AI plans also use your goals.</div></div>'+
+    '<div class="how-to-step"><div class="how-to-num">3</div><div class="how-to-step-text"><strong>Test their knowledge</strong> — after lessons, use the Quiz tab to check comprehension. Quizzes pull from what they\'ve already studied.</div></div>'+
+    '<div class="how-to-step"><div class="how-to-num">4</div><div class="how-to-step-text"><strong>Practice vocabulary</strong> — Vocabulary gives grade-matched spelling and sentence exercises. Each word is tracked so they never repeat.</div></div>'+
+    '<div class="how-to-step"><div class="how-to-num">5</div><div class="how-to-step-text"><strong>Free vs. paid</strong> — 5 free starter lesson templates + unlimited math quizzes. Premium ($4.99 in LCAI per 31 days) unlocks personalized AI lessons and quizzes for all your students.</div></div>'+
+    '</div></div></div>';
+}
 function renderHome(){
   const c=el('home-content');if(!c)return;
+  const howOpen=S.plans.length===0;
+  const howto=homeHowTo(howOpen);
   if(S.students.length===0){
-    c.innerHTML='<div class="card text-center" style="padding:24px"><div style="font-size:40px;margin-bottom:10px">&#x1F44B;</div><div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px">Add your first student</div><div class="text-muted" style="margin-bottom:16px">Create a student profile to get started.</div><button class="btn btn-primary btn-sm" onclick="showTab(\'students\');openStudentModal()">+ Add Student</button></div>';
+    c.innerHTML='<div class="home-desk home-empty"><div class="home-col"><div class="card text-center home-empty-card" style="padding:28px"><div style="font-size:48px;margin-bottom:12px">&#x1F44B;</div><div style="font-size:22px;font-weight:800;color:var(--text);margin-bottom:8px">Add your first student</div><div class="text-muted" style="margin-bottom:18px">Create a student profile to get started.</div><button class="btn btn-primary" style="padding:12px 18px;font-size:16px" onclick="showTab(\'students\');openStudentModal()">+ Add Student</button></div></div><div class="home-col">'+howto+'</div></div>';
     return;
   }
   const st=S.students.find(s=>s.id===S.activeStudentId)||S.students[0];
@@ -2281,20 +2305,6 @@ function renderHome(){
     students+='<span class="student-avatar">'+s.avatar+'</span><span class="student-chip-name">'+esc(s.name)+'</span><span class="student-chip-grade">Grade '+s.grade+'</span></div>';
   }
   students+='</div>';
-  const howOpen=S.plans.length===0;
-  const howto=
-    '<div class="how-to-card mt-4">'+
-    '<div class="how-to-header" onclick="toggleHowTo()">'+
-    '<span class="how-to-title">&#x2753; How to Use OrcaLearn</span>'+
-    '<span class="how-to-arrow'+(howOpen?' open':'')+'" id="how-to-arrow">&#x25BC;</span></div>'+
-    '<div class="how-to-body'+(howOpen?' open':'')+'" id="how-to-body"><div class="how-to-inner">'+
-    '<div class="how-to-step"><div class="how-to-num">1</div><div class="how-to-step-text"><strong>Start by adding a student</strong> — tap Students, enter their name and grade. You can add as many students as you want.</div></div>'+
-    '<div class="how-to-step"><div class="how-to-num">2</div><div class="how-to-step-text"><strong>Pick a lesson</strong> — go to Lessons, select your student, choose a subject. A starter plan is built for the grade. Premium AI plans also use your goals.</div></div>'+
-    '<div class="how-to-step"><div class="how-to-num">3</div><div class="how-to-step-text"><strong>Test their knowledge</strong> — after lessons, use the Quiz tab to check comprehension. Quizzes pull from what they\'ve already studied.</div></div>'+
-    '<div class="how-to-step"><div class="how-to-num">4</div><div class="how-to-step-text"><strong>Practice vocabulary</strong> — Vocabulary gives grade-matched spelling and sentence exercises. Each word is tracked so they never repeat.</div></div>'+
-    '<div class="how-to-step"><div class="how-to-num">5</div><div class="how-to-step-text"><strong>Free vs. paid</strong> — 5 free starter lesson templates + unlimited math quizzes. Premium (~$4.99/mo in native LCAI) unlocks personalized AI lessons &amp; quizzes for all your students.</div></div>'+
-    '<div class="how-to-tip"><strong>Tip:</strong> Use the built-in browser inside Trust Wallet for the smoothest wallet connection on mobile.</div>'+
-    '</div></div></div>';
   const actions=
     '<div class="section-header"><div class="section-title">Quick Actions</div></div><div class="quick-actions">'+
     '<div class="action-card" onclick="openGenerateModal()"><div class="action-icon">&#x1F916;</div><div class="action-title">New Lesson</div><div class="action-sub">'+lessonSub+'</div></div>'+
