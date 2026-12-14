@@ -9,15 +9,15 @@
 <meta http-equiv="Expires" content="0">
 <title>OrcaLearn — Homeschool lesson plans</title>
 <link rel="icon" href="icon-192.png">
-<meta name="description" content="Homeschool lesson plans, quizzes and vocab. Your data stays on your device.">
+<meta name="description" content="Homeschool lesson plans, quizzes and vocab. OrcaLearn never stores children's data.">
 <meta property="og:title" content="OrcaLearn — Homeschool lesson plans">
-<meta property="og:description" content="Homeschool lesson plans, quizzes and vocab. Your data stays on your device.">
+<meta property="og:description" content="Homeschool lesson plans, quizzes and vocab. OrcaLearn never stores children's data.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://orcalearn.ai/">
 <meta property="og:image" content="https://orcalearn.ai/orcalearn-logo.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="OrcaLearn — Homeschool lesson plans">
-<meta name="twitter:description" content="Homeschool lesson plans, quizzes and vocab. Your data stays on your device.">
+<meta name="twitter:description" content="Homeschool lesson plans, quizzes and vocab. OrcaLearn never stores children's data.">
 <meta name="twitter:image" content="https://orcalearn.ai/orcalearn-logo.png">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -474,7 +474,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
         <span class="pill">📊 Progress Tracking</span>
         <span class="pill">👨‍👩‍👧 Multiple Students</span>
         <span class="pill">🎯 Any Subject</span>
-        <span class="pill">📱 Your Data, Your Device</span>
+        <span class="pill">🔒 No children's data stored</span>
         <span class="pill">⚡ Premium AI on AIVM</span>
       </div>
       <div class="landing-actions">
@@ -527,7 +527,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
 <div id="pc-only">
   <img src="orcalearn-logo.png" alt="OrcaLearn" width="96" height="96">
   <h1>OrcaLearn works best on a computer</h1>
-  <p class="pc-line" id="pc-only-line">Open orcalearn.ai on a laptop or desktop to plan lessons, run quizzes and practice vocab. Your data stays in that browser.</p>
+  <p class="pc-line" id="pc-only-line">OrcaLearn never stores children's data. Names, lessons and scores stay on this computer.</p>
   <button type="button" class="btn" id="pc-copy-btn" onclick="copyPcLink()">Copy link</button>
   <p id="pc-copy-note"></p>
   <div class="site-footer">
@@ -545,7 +545,31 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
 <input id="ol-open-file" type="file" accept=".orcalearn,.orcalearn-result,.json,application/json" style="display:none" onchange="onTeacherFile(this)">
 
 <script>
-window.OL_BUILD='20261214i';
+window.OL_BUILD='20261214l';
+(function(){
+  try{
+    localStorage.removeItem('orcalearn_student_keys');
+    localStorage.removeItem('orcalearn_student_done');
+    localStorage.removeItem('orcalearn_pin_fail');
+  }catch(e){}
+  try{
+    var raw=localStorage.getItem('orcalearn_v2_data');
+    if(!raw)return;
+    var d=JSON.parse(raw);
+    if(!d||typeof d!=='object')return;
+    var changed=false;
+    if(Object.prototype.hasOwnProperty.call(d,'teacherPin')){delete d.teacherPin;changed=true;}
+    if(Array.isArray(d.students)){
+      d.students.forEach(function(st){
+        if(!st||typeof st!=='object')return;
+        ['mbox','k','mailFrom'].forEach(function(key){
+          if(Object.prototype.hasOwnProperty.call(st,key)){delete st[key];changed=true;}
+        });
+      });
+    }
+    if(changed)localStorage.setItem('orcalearn_v2_data',JSON.stringify(d));
+  }catch(e){}
+})();
 window._olFullHref=location.href;
 window._olShareHash=location.hash||'';
 window.OL_TERMS_KEY='orcalearn_terms_ok';
@@ -644,7 +668,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <div id="terms-gate" style="display:none;position:fixed;inset:0;z-index:90;background:rgba(20,21,44,0.55);align-items:center;justify-content:center;padding:20px;">
   <div style="background:#fff;border-radius:18px;max-width:480px;width:100%;padding:22px;box-shadow:0 16px 50px rgba(20,21,44,0.25);">
     <div style="font-size:18px;font-weight:800;color:#14152C;margin-bottom:8px">Terms &amp; Disclaimer</div>
-    <p style="font-size:14px;color:#374151;line-height:1.6;margin-bottom:14px">By continuing, you agree to the Terms &amp; Disclaimer. Lesson plans and scores stay in this browser. Premium AI features run on the Lightchain AIVM network through the OrcaLearn relay.</p>
+    <p style="font-size:14px;color:#374151;line-height:1.6;margin-bottom:14px">By continuing, you agree to the Terms &amp; Disclaimer. OrcaLearn never stores children's data. Names, lessons and scores stay on this computer. Premium AI features run on the Lightchain AIVM network through the OrcaLearn relay.</p>
     <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-bottom:14px;cursor:pointer;color:#14152C;">
       <input type="checkbox" id="terms-agree-check" onchange="termsGateToggle()" style="margin-top:3px">
       <span>I agree to the Terms &amp; Disclaimer</span>
@@ -737,10 +761,10 @@ document.addEventListener('DOMContentLoaded',function(){
           <h3>Premium</h3>
           <p class="plan-price">$4.99 <span>/ 31 days</span></p>
           <ul>
-            <li>AI lesson plans built for your student's grade and goals</li>
+            <li>AI lesson plans for the student's grade</li>
             <li>AI quizzes for non-math subjects</li>
             <li>Made by Lightchain AIVM</li>
-            <li>Everything still saved only on this computer</li>
+            <li>Saved only on this computer</li>
           </ul>
           <button type="button" class="btn btn-primary" id="btn-plan-premium" onclick="getPremiumPlan()">Get Premium</button>
         </section>
@@ -842,7 +866,8 @@ document.addEventListener('DOMContentLoaded',function(){
         </select>
       </div>
       <div class="form-group"><label class="form-label">Goals / Notes (optional)</label>
-        <textarea id="gen-goals" class="form-textarea" placeholder="e.g. Focus on fractions, struggling with reading comprehension..."></textarea>
+        <textarea id="gen-goals" class="form-textarea" placeholder="e.g. Focus on fractions"></textarea>
+        <p class="text-muted">Stays on this computer. It is not sent to the AI.</p>
       </div>
     </div>
     <div id="generate-modal-footer" class="modal-footer">
@@ -961,7 +986,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <!-- Welcome -->
       <div style="background:#f5f3ff;border:1px solid #CCCEEF;border-radius:12px;padding:18px 20px;margin-bottom:20px">
         <div style="font-size:17px;font-weight:800;color:#14152C;margin-bottom:8px">🐋 Welcome to OrcaLearn</div>
-        <div style="font-size:15px;color:#374151;line-height:1.7">OrcaLearn is a homeschool helper. It builds lesson plans and quizzes for any subject and grade level. <strong>Student names, plans, and scores stay in your browser.</strong> Premium AI requests pass through the OrcaLearn relay to the Lightchain AIVM network. The relay does not save them. Student names are never sent.</div>
+        <div style="font-size:15px;color:#374151;line-height:1.7">OrcaLearn is a homeschool helper. It builds lesson plans and quizzes for any subject and grade level. OrcaLearn never stores children's data. Names, lessons and scores stay on this computer.</div>
       </div>
 
       <!-- Getting Started -->
@@ -1043,7 +1068,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <!-- Privacy -->
       <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:16px 18px">
         <div style="font-size:15px;font-weight:800;color:#065f46;margin-bottom:6px">🔒 Your Privacy</div>
-        <div style="font-size:14px;color:#374151;line-height:1.7">Student names, lesson plans, quiz scores, and progress stay <strong>in this browser</strong>. A Premium lesson sends the subject, the grade, and anything typed in Goals to the AI. It does not add the student name. Clearing this browser erases the saved plans, so use <strong>Download</strong> to keep the ones you want.</div>
+        <div style="font-size:14px;color:#374151;line-height:1.7">OrcaLearn never stores children's data. Names, lessons and scores stay on this computer. A Premium lesson or quiz sends only the subject and grade to the Lightchain AIVM network. Share links carry the lesson inside the link itself, so we never see or keep them. Clearing this browser erases everything, so use Download to keep what you need.</div>
         <button type="button" class="btn btn-danger" id="btn-erase-all" onclick="eraseAllData()" style="margin-top:12px;padding:10px 14px;font-size:14px;align-self:flex-start">Erase all OrcaLearn data on this computer</button>
       </div>
 
@@ -1836,9 +1861,9 @@ function getFreeTierQuiz(subject,numQ){
 }
 
 // ── AIVM QUIZ / LESSON GENERATORS ────────────────────────────────────────
-async function generateLessonAIVM(subject,grade,goals,numDays,onProgress){
+async function generateLessonAIVM(subject,grade,numDays,onProgress){
   const name=SUBJECTS[subject]?.name||subject;
-  const prompt='You are OrcaLearn (homeschool teacher). Create a structured '+numDays+'-day lesson plan for '+name+', Grade '+grade+'.'+(goals?'\nTeacher goals: '+goals:'')+'\n\nFormat:\n- Start with LEARNING OBJECTIVES (3-5 bullet points)\n- MATERIALS NEEDED\n- KEY VOCABULARY\n- Day 1 through Day '+numDays+' each with: focus topic, warm-up activity, main lesson, practice activity\n- End with ASSESSMENT IDEAS\n\nWrite in a friendly, practical homeschool style. Be specific and grade-appropriate. Do not mention app building or OrcaApp.';
+  const prompt='You are OrcaLearn (homeschool teacher). Create a structured '+numDays+'-day lesson plan for '+name+', Grade '+grade+'.\n\nFormat:\n- Start with LEARNING OBJECTIVES (3-5 bullet points)\n- MATERIALS NEEDED\n- KEY VOCABULARY\n- Day 1 through Day '+numDays+' each with: focus topic, warm-up activity, main lesson, practice activity\n- End with ASSESSMENT IDEAS\n\nWrite in a friendly, practical homeschool style. Be specific and grade-appropriate. Do not mention app building or OrcaApp.';
   return aivmInference(prompt,onProgress);
 }
 
@@ -2288,7 +2313,7 @@ function homeHowTo(howOpen){
     '<span class="how-to-arrow'+(howOpen?' open':'')+'" id="how-to-arrow">&#x25BC;</span></div>'+
     '<div class="how-to-body'+(howOpen?' open':'')+'" id="how-to-body"><div class="how-to-inner">'+
     '<div class="how-to-step"><div class="how-to-num">1</div><div class="how-to-step-text"><strong>Start by adding a student</strong> — tap Students, enter their name and grade. You can add as many students as you want.</div></div>'+
-    '<div class="how-to-step"><div class="how-to-num">2</div><div class="how-to-step-text"><strong>Pick a lesson</strong> — go to Lessons, select your student, choose a subject. A starter plan is built for the grade. Premium AI plans also use your goals.</div></div>'+
+    '<div class="how-to-step"><div class="how-to-num">2</div><div class="how-to-step-text"><strong>Pick a lesson</strong> — go to Lessons, select your student, choose a subject. A starter plan is built for the grade. Goals stay on this computer.</div></div>'+
     '<div class="how-to-step"><div class="how-to-num">3</div><div class="how-to-step-text"><strong>Test their knowledge</strong> — after lessons, use the Quiz tab to check comprehension. Quizzes pull from what they\'ve already studied.</div></div>'+
     '<div class="how-to-step"><div class="how-to-num">4</div><div class="how-to-step-text"><strong>Practice vocabulary</strong> — Vocabulary gives grade-matched spelling and sentence exercises. Each word is tracked so they never repeat.</div></div>'+
     '<div class="how-to-step"><div class="how-to-num">5</div><div class="how-to-step-text"><strong>Free vs. paid</strong> — 5 free starter lesson templates + unlimited math quizzes. Premium ($4.99 in LCAI per 31 days) unlocks personalized AI lessons and quizzes for all your students.</div></div>'+
@@ -2376,7 +2401,7 @@ function openGenerateModal(){
     <div class="form-group"><label class="form-label">Subject</label><select id="gen-subject" class="form-select"><option value="math">&#x1F522; Mathematics</option><option value="science">&#x1F52C; Science</option><option value="english">&#x1F4D6; English</option><option value="history">&#x1F3DB;&#xFE0F; History</option><option value="geography">&#x1F30D; Geography</option><option value="art">&#x1F3A8; Art</option><option value="music">&#x1F3B5; Music</option><option value="pe">&#x26BD; Physical Education</option><option value="coding">&#x1F4BB; Coding</option></select></div>
     <div class="form-group"><label class="form-label">Grade</label><select id="gen-grade" class="form-select">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>'<option value="'+n+'"'+(n===3?' selected':'')+'>Grade '+n+'</option>').join('')}</select></div>
     <div class="form-group"><label class="form-label">Plan Length</label><select id="gen-days" class="form-select"><option value="5">5 days (1 week)</option><option value="10">10 days (2 weeks)</option></select></div>
-    <div class="form-group"><label class="form-label">Goals / Notes (optional)</label><textarea id="gen-goals" class="form-textarea" placeholder="e.g. Focus on fractions, struggling with reading comprehension..."></textarea></div>`;
+    <div class="form-group"><label class="form-label">Goals / Notes (optional)</label><textarea id="gen-goals" class="form-textarea" placeholder="e.g. Focus on fractions"></textarea><p class="text-muted">Stays on this computer. It is not sent to the AI.</p></div>`;
   el('generate-modal-footer').innerHTML='<button class="btn btn-secondary" onclick="closeModal(\'modal-generate\')">Cancel</button><button class="btn btn-primary" onclick="startGenerate()">&#x1F680; Generate Plan</button>';
   el('generate-modal-footer').style.display='';
   openModal('modal-generate');
@@ -2403,9 +2428,10 @@ async function startGenerate(){
     let content;
     if(isPaid()&&S.addr&&S.signer){
       el('generate-modal-body').innerHTML=loadingHTML('Generating your lesson plan...','This may take a few minutes');
-      content=await generateLessonAIVM(subject,grade,goals,numDays,msg=>{
+      content=await generateLessonAIVM(subject,grade,numDays,msg=>{
         el('generate-modal-body').innerHTML=loadingHTML(msg,'Decentralized AI via Lightchain AIVM');
       });
+      if(goals) content=String(content||'')+'\nTeacher Notes: '+goals+'\n';
     }else{
       if(isPaid())throw new Error('Connect your wallet to use Premium.');
       el('generate-modal-body').innerHTML=loadingHTML('Building a starter template...','This is a starter lesson template.');
@@ -2587,6 +2613,9 @@ function deleteStudent(id){
 function eraseAllData(){
   if(!confirm('Erase all OrcaLearn data on this computer? This removes students, lessons, quizzes, and progress stored on this computer. This does not touch Premium on the server. Premium comes back when the same wallet reconnects.'))return;
   try{localStorage.removeItem(LS_KEY);}catch(e){}
+  try{localStorage.removeItem('orcalearn_student_keys');}catch(e){}
+  try{localStorage.removeItem('orcalearn_student_done');}catch(e){}
+  try{localStorage.removeItem('orcalearn_pin_fail');}catch(e){}
   try{localStorage.removeItem(window.OL_TERMS_KEY);}catch(e){}
   try{sessionStorage.removeItem(OL_PLAN_KEY);}catch(e){}
   location.reload();
@@ -3569,8 +3598,7 @@ function greetLine(obj){
   return name?('For: '+esc(name)):'From your teacher';
 }
 function resultFromLine(obj){
-  var name=obj&&typeof obj.name==='string'?String(obj.name).trim().slice(0,40):'';
-  return name?('Result from '+esc(name)):'Result from your student';
+  return 'Result from your student';
 }
 function guestHeader(obj,headerMode){
   var right=headerMode==='result'?resultFromLine(obj):greetLine(obj);
@@ -3928,8 +3956,7 @@ function renderGuestDone(){
     main+='<div class="quiz-score-card"><div class="score-big">'+ok+'/'+GUEST.payload.questions.length+'</div><div class="score-label">correct</div></div>';
   }else main+='<p class="plan-p">Send your answers back to your teacher.</p>';
   main+='<div class="card" style="margin-top:16px">'+
-    '<div class="form-group"><label class="form-label">Your name (optional)</label><input id="guest-name" class="form-input" maxlength="40" oninput="fillGuestResult()"></div>'+
-    '<div class="form-group" style="margin-top:12px"><label class="form-label">Note to your teacher</label><textarea id="guest-note" class="form-textarea" maxlength="500" style="min-height:72px" oninput="countShareNote(\'guest-note\');fillGuestResult()"></textarea><p class="text-muted"><span id="guest-note-count">0</span> / 500</p>'+notePrivacyLine()+'</div>'+
+    '<div class="form-group"><label class="form-label">Note to your teacher</label><textarea id="guest-note" class="form-textarea" maxlength="500" style="min-height:72px" oninput="countShareNote(\'guest-note\');fillGuestResult()"></textarea><p class="text-muted"><span id="guest-note-count">0</span> / 500</p>'+notePrivacyLine()+'</div>'+
     '<button type="button" class="btn btn-secondary" style="margin-top:12px" onclick="closeGuest()">Close</button>'+termsAgreeLine()+'</div>';
   var side='<textarea id="guest-link-box" class="form-textarea" readonly style="min-height:120px"></textarea>'+
     '<p id="guest-link-size" class="text-muted" style="margin-top:8px"></p>'+
@@ -3948,10 +3975,8 @@ function countGuestCorrect(){
   return ok;
 }
 function currentResultObject(){
-  var name=String((el('guest-name')&&el('guest-name').value)||'').trim().slice(0,40);
   var note=shareNoteText(el('guest-note')?el('guest-note').value:'');
   var obj={t:'result',v:1,aid:GUEST.payload.aid,n:GUEST.payload.n,answers:GUEST.answers.slice(),startedAt:GUEST.startedAt,finishedAt:GUEST.finishedAt};
-  if(name) obj.name=name;
   if(note) obj.note=note;
   return obj;
 }
@@ -4205,7 +4230,7 @@ window.addEventListener('resize',function(){
 
       <div style="margin-bottom:16px">
         <div style="font-size:14px;font-weight:700;color:#14152C;margin-bottom:6px">3. Your Data &amp; Privacy</div>
-        <p>Student profiles, lesson history, quiz results, and progress stay in this browser. OrcaLearn does not keep a copy of them. Premium requests pass through the OrcaLearn relay server, which does not store them. A Premium lesson sends the subject, the grade, and the goals you type. It does not add the student name. If a name is typed into goals, that text is sent with the lesson. Clearing browser data deletes the local copy. The operator is not responsible for any loss of data stored on your device. Shared lessons, quizzes and results are carried inside the link or file you send. OrcaLearn has no copy.</p>
+        <p>OrcaLearn never stores children's data. Names, lessons and scores stay on this computer. OrcaLearn and its relay never store children's data. A Premium request contains only the subject and grade, with no student name or notes. The relay keeps the paying wallet address and payment record, which is adult billing data, to confirm Premium. Shared lessons, quizzes, and results travel inside the link or file you send, and OrcaLearn has no copy. Clearing browser data deletes the local copy. The operator is not responsible for any loss of data stored on your device.</p>
       </div>
       <div style="height:1px;background:#e5e7eb;margin-bottom:16px"></div>
 
