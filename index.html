@@ -341,8 +341,10 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
   .landing-note{font-size:13px;line-height:1.35;}
   .landing-pills{justify-content:flex-start;gap:8px;}
   .btn-large{width:auto;min-width:280px;}
-  .hero-preview{max-width:none;width:100%;min-width:0;justify-self:stretch;}
-  .preview-card{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:22px 24px;}
+  .hero-preview{max-width:none;width:100%;min-width:0;justify-self:stretch;align-self:center;}
+  .preview-card{height:auto;display:flex;flex-direction:column;justify-content:flex-start;gap:18px;padding:22px 24px;}
+  .preview-card ul{margin-bottom:0;}
+  .preview-card .preview-block+.preview-block{padding-top:0;}
   .landing-footer{flex-shrink:0;}
   #app.app-open{display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100vh;}
   .app-nav{grid-column:2;grid-row:1;}
@@ -516,7 +518,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
 <input id="ol-open-file" type="file" accept=".orcalearn,.orcalearn-result,.json,application/json" style="display:none" onchange="onTeacherFile(this)">
 
 <script>
-window.OL_BUILD='20261214d';
+window.OL_BUILD='20261214e';
 window._olFullHref=location.href;
 window._olShareHash=location.hash||'';
 window.OL_TERMS_KEY='orcalearn_terms_ok';
@@ -3400,12 +3402,17 @@ function greetLine(obj){
   var name=obj&&obj.from?String(obj.from).trim():'';
   return name?('For: '+esc(name)):'From your teacher';
 }
-function guestHeader(obj){
-  return '<header class="ol-guest-bar"><div class="nav-brand"><img src="orcalearn-logo.png" class="nav-logo" alt="OrcaLearn"><span class="nav-brand-name">OrcaLearn</span></div><div class="ol-guest-from">'+greetLine(obj)+'</div></header>';
+function resultFromLine(obj){
+  var name=obj&&typeof obj.name==='string'?String(obj.name).trim().slice(0,40):'';
+  return name?('Result from '+esc(name)):'Result from your student';
 }
-function guestShell(main,side,obj,mode){
+function guestHeader(obj,headerMode){
+  var right=headerMode==='result'?resultFromLine(obj):greetLine(obj);
+  return '<header class="ol-guest-bar"><div class="nav-brand"><img src="orcalearn-logo.png" class="nav-logo" alt="OrcaLearn"><span class="nav-brand-name">OrcaLearn</span></div><div class="ol-guest-from">'+right+'</div></header>';
+}
+function guestShell(main,side,obj,mode,headerMode){
   var cls='ol-guest-body'+(mode?' is-'+mode:'');
-  return '<div class="ol-guest-shell">'+guestHeader(obj)+'<div class="'+cls+'"><div class="ol-guest-main">'+main+'</div><aside class="ol-guest-side">'+side+'</aside></div>'+kitFooter()+'</div>';
+  return '<div class="ol-guest-shell">'+guestHeader(obj,headerMode)+'<div class="'+cls+'"><div class="ol-guest-main">'+main+'</div><aside class="ol-guest-side">'+side+'</aside></div>'+kitFooter()+'</div>';
 }
 function guestDots(cur,total){
   var dots='';
@@ -3435,12 +3442,15 @@ function closeGuest(){
     if(el('landing'))el('landing').style.display='';
   }
 }
-function showGuestMessage(text,withKit){
-  var html='<div class="ol-guest-shell">'+guestHeader(null)+
+function showGuestMessage(text,withKit,headerMode,obj){
+  var html='<div class="ol-guest-shell">'+guestHeader(headerMode==='result'?obj:null, headerMode)+
     '<div class="ol-guest-msg"><p class="plan-p" style="font-size:18px;font-weight:700;color:#14152C">'+esc(text)+'</p>';
   if(withKit) html+='<button type="button" class="btn btn-secondary" style="margin-top:12px" onclick="closeGuest()">Close</button>';
   html+='</div>'+(withKit?kitFooter():'')+'</div>';
   showGuest(html);
+}
+function showResultMessage(text,obj){
+  renderWhenWide(function(){showGuestMessage(text,true,'result',obj);});
 }
 function stripTeacherNotes(text){
   return String(text||'').replace(/\n?Teacher Notes:\s*[^\n]*/gi,'\n');
@@ -3845,20 +3855,20 @@ function chosenShown(q,ans){
 function letterFor(pct){return pct>=90?'A':pct>=80?'B':pct>=70?'C':pct>=60?'D':'F';}
 function acceptResult(obj){
   if(!obj||obj.t!=='result'||obj.v!==1||typeof obj.aid!=='string'||!Array.isArray(obj.answers)){
-    renderWhenWide(function(){showGuestMessage('This link is damaged.',true);});
+    showResultMessage('This link is damaged.',obj);
     return;
   }
   var row=(S.assignments||[]).find(function(a){return a&&a.aid===obj.aid;});
   if(!row||String(row.nonce)!==String(obj.n)||row.type!=='quiz'||!Array.isArray(row.questions)||!Array.isArray(row.key)){
-    renderWhenWide(function(){showGuestMessage("This result doesn't match any assignment on this computer.",true);});
+    showResultMessage("This result doesn't match any assignment on this computer.",obj);
     return;
   }
   if(row.status==='returned'){
-    renderWhenWide(function(){showGuestMessage('Already in the grade book',true);});
+    showResultMessage('Already in the grade book',obj);
     return;
   }
   if(obj.answers.length!==row.questions.length||row.key.length!==row.questions.length){
-    renderWhenWide(function(){showGuestMessage('This link is damaged.',true);});
+    showResultMessage('This link is damaged.',obj);
     return;
   }
   var childNote=shareNoteText(typeof obj.note==='string'?obj.note:'');
@@ -3889,26 +3899,30 @@ function acceptResult(obj){
   var missHtml=misses.length?'<div class="card" style="margin-top:12px;text-align:left">'+misses.map(function(m){
     return '<p class="plan-p"><strong>'+esc(m.q)+'</strong><br>Chosen: '+esc(m.chosen)+'<br>Correct: '+esc(m.correct)+'</p>';
   }).join('')+'</div>':'<p class="plan-p">No misses.</p>';
+  var savedWho=(S.students||[]).find(function(s){return row.studentId&&s&&s.id===row.studentId;});
+  var savedName=savedWho&&savedWho.name?String(savedWho.name).trim():'';
+  var savedLine=savedName?('Saved to '+esc(savedName)+"'s grade book."):'Saved to your quiz list.';
   renderWhenWide(function(){
-    var main='<h2 class="plan-h">'+esc(row.title||'Quiz')+'</h2><div class="quiz-score-card"><div class="score-big">'+pct+'%</div><div class="score-grade">'+letterFor(pct)+'</div><div class="score-label">'+ok+' of '+total+' correct</div></div>'+renderNoteCard('Note from your student', childNote)+'<button type="button" class="btn btn-secondary" style="margin-top:12px" onclick="closeGuest()">Close</button>';
-    showGuest(guestShell(main,missHtml,null,'result'));
+    var main='<h2 class="plan-h">'+esc(row.title||'Quiz')+'</h2><div class="quiz-score-card"><div class="score-big">'+pct+'%</div><div class="score-grade">'+letterFor(pct)+'</div><div class="score-label">'+ok+' of '+total+' correct</div></div><p class="plan-p" style="margin-top:12px;font-weight:700">'+savedLine+'</p>'+renderNoteCard('Note from your student', childNote)+'<button type="button" class="btn btn-secondary" style="margin-top:12px" onclick="closeGuest()">Close</button>';
+    showGuest(guestShell(main,missHtml,obj,'result','result'));
   });
 }
 async function decodeFragment(hash){
   var m=String(hash||'').match(/^#(olr?)(\d+)=(.*)$/);
   if(!m) return {ignore:true};
-  if(m[2]!=='1') return {newer:true};
+  var asResult=m[1]==='olr';
+  if(m[2]!=='1') return {newer:true,result:asResult};
   var text;
   try{text=await inflateRaw(b64urlToBytes(m[3]));}
-  catch(e){return {damaged:true};}
-  if(text.length>300000) return {damaged:true};
+  catch(e){return {damaged:true,result:asResult};}
+  if(text.length>300000) return {damaged:true,result:asResult};
   var obj;
-  try{obj=JSON.parse(text);}catch(e){return {damaged:true};}
-  if(!obj||typeof obj!=='object'||Array.isArray(obj)) return {damaged:true};
-  if(obj.v!==1) return obj.v?{newer:true}:{damaged:true};
+  try{obj=JSON.parse(text);}catch(e){return {damaged:true,result:asResult};}
+  if(!obj||typeof obj!=='object'||Array.isArray(obj)) return {damaged:true,result:asResult};
+  if(obj.v!==1) return obj.v?{newer:true,result:asResult}:{damaged:true,result:asResult};
   if(m[1]==='ol'&&(obj.t==='lesson'||obj.t==='quiz')) return {obj:obj};
-  if(m[1]==='olr'&&obj.t==='result') return {obj:obj};
-  return {damaged:true};
+  if(m[1]==='olr'&&obj.t==='result') return {obj:obj,result:true};
+  return {damaged:true,result:asResult};
 }
 function lessonObjectOk(obj){
   if(typeof obj.content!=='string'||obj.content.length>300000) return false;
@@ -3934,8 +3948,8 @@ function openShareObject(obj){
 async function routeIncoming(hash){
   var found=await decodeFragment(hash);
   if(found.ignore) return;
-  if(found.newer){renderWhenWide(function(){showGuestMessage('This link was made by a newer OrcaLearn. Reload the page.',false);});return;}
-  if(found.damaged||!found.obj){renderWhenWide(function(){showGuestMessage('This link is damaged.',true);});return;}
+  if(found.newer){renderWhenWide(function(){showGuestMessage('This link was made by a newer OrcaLearn. Reload the page.',false,found.result?'result':null);});return;}
+  if(found.damaged||!found.obj){renderWhenWide(function(){showGuestMessage('This link is damaged.',true,found.result?'result':null);});return;}
   openShareObject(found.obj);
 }
 function openTeacherFile(){
@@ -3958,11 +3972,13 @@ function onTeacherFile(input){
   var reader=new FileReader();
   reader.onload=function(){
     var text=String(reader.result||'');
-    if(text.length>300000){renderWhenWide(function(){showGuestMessage('This link is damaged.',true);});return;}
+    var asResult=mode==='result';
+    if(text.length>300000){renderWhenWide(function(){showGuestMessage('This link is damaged.',true,asResult?'result':null);});return;}
     var obj;
-    try{obj=JSON.parse(text);}catch(e){renderWhenWide(function(){showGuestMessage('This link is damaged.',true);});return;}
+    try{obj=JSON.parse(text);}catch(e){renderWhenWide(function(){showGuestMessage('This link is damaged.',true,asResult?'result':null);});return;}
+    if(obj&&obj.t==='result') asResult=true;
     if(!obj||typeof obj!=='object'||obj.v!==1){
-      renderWhenWide(function(){showGuestMessage(obj&&obj.v&&obj.v!==1?'This link was made by a newer OrcaLearn. Reload the page.':'This link is damaged.',obj&&obj.v&&obj.v!==1?false:true);});
+      renderWhenWide(function(){showGuestMessage(obj&&obj.v&&obj.v!==1?'This link was made by a newer OrcaLearn. Reload the page.':'This link is damaged.',obj&&obj.v&&obj.v!==1?false:true,asResult?'result':null,obj);});
       return;
     }
     if(mode==='result'&&obj.t!=='result'){toast('This file is not a quiz result.',true);return;}
@@ -3981,7 +3997,7 @@ window.addEventListener('resize',function(){
   var incoming=window._olShareHash||'';
   if(/^#(olr?)(\d+)=/.test(incoming)){
     try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
-    try{await routeIncoming(incoming);}catch(err){renderWhenWide(function(){showGuestMessage('This link is damaged.',true);});}
+    try{await routeIncoming(incoming);}catch(err){renderWhenWide(function(){showGuestMessage('This link is damaged.',true,/^#olr/.test(incoming)?'result':null);});}
   }
   window.dispatchEvent(new Event('eip6963:requestProvider'));
   const prov=detectProvider();
