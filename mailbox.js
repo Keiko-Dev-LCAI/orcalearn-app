@@ -14,7 +14,7 @@
 
   function olStudentById(id){
     id = olSafeId(id);
-    if(!id || typeof S === 'undefined' || !S || !S.students) return null;
+    if(!id || !window.S || !S.students) return null;
     for(var i = 0; i < S.students.length; i++){
       if(S.students[i] && S.students[i].id === id) return S.students[i];
     }
@@ -22,7 +22,7 @@
   }
 
   function olHasTeacherData(){
-    if(typeof S === 'undefined' || !S) return false;
+    if(!window.S) return false;
     return (S.students && S.students.length) || (S.plans && S.plans.length) || (S.quizHistory && S.quizHistory.length) || (S.assignments && S.assignments.length);
   }
 
