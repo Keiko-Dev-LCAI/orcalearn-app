@@ -284,7 +284,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
 .how-to-tip{background:rgba(0,206,209,0.07);border:1px solid rgba(0,206,209,0.22);border-radius:10px;padding:10px 14px;font-size:13px;color:#9ca3af;margin-top:6px;line-height:1.5;}
 .how-to-tip strong{color:#00ced1;}
 
-/* VOGRABULARY */
+/* Vocabulary */
 .vocab-phonetic-card{background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:2px solid #7dd3fc;border-radius:20px;padding:24px;text-align:center;}
 .vocab-phonetic{font-size:30px;font-weight:800;color:#0369a1;letter-spacing:2px;margin-bottom:6px;line-height:1.2;}
 .vocab-word-big{font-size:26px;font-weight:700;color:#14152C;margin-bottom:6px;}
@@ -536,7 +536,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
 <input id="ol-open-file" type="file" accept=".orcalearn,.orcalearn-result,.json,application/json" style="display:none" onchange="onTeacherFile(this)">
 
 <script>
-window.OL_BUILD='20261214f';
+window.OL_BUILD='20261214g';
 window._olFullHref=location.href;
 window._olShareHash=location.hash||'';
 window.OL_TERMS_KEY='orcalearn_terms_ok';
@@ -2291,7 +2291,7 @@ function renderHome(){
     '<div class="how-to-step"><div class="how-to-num">1</div><div class="how-to-step-text"><strong>Start by adding a student</strong> — tap Students, enter their name and grade. You can add as many students as you want.</div></div>'+
     '<div class="how-to-step"><div class="how-to-num">2</div><div class="how-to-step-text"><strong>Pick a lesson</strong> — go to Lessons, select your student, choose a subject. A starter plan is built for the grade. Premium AI plans also use your goals.</div></div>'+
     '<div class="how-to-step"><div class="how-to-num">3</div><div class="how-to-step-text"><strong>Test their knowledge</strong> — after lessons, use the Quiz tab to check comprehension. Quizzes pull from what they\'ve already studied.</div></div>'+
-    '<div class="how-to-step"><div class="how-to-num">4</div><div class="how-to-step-text"><strong>Practice vocabulary</strong> — VOGRABULARY gives grade-matched spelling and sentence exercises. Each word is tracked so they never repeat.</div></div>'+
+    '<div class="how-to-step"><div class="how-to-num">4</div><div class="how-to-step-text"><strong>Practice vocabulary</strong> — Vocabulary gives grade-matched spelling and sentence exercises. Each word is tracked so they never repeat.</div></div>'+
     '<div class="how-to-step"><div class="how-to-num">5</div><div class="how-to-step-text"><strong>Free vs. paid</strong> — 5 free starter lesson templates + unlimited math quizzes. Premium (~$4.99/mo in native LCAI) unlocks personalized AI lessons &amp; quizzes for all your students.</div></div>'+
     '<div class="how-to-tip"><strong>Tip:</strong> Use the built-in browser inside Trust Wallet for the smoothest wallet connection on mobile.</div>'+
     '</div></div></div>';
@@ -2299,7 +2299,7 @@ function renderHome(){
     '<div class="section-header"><div class="section-title">Quick Actions</div></div><div class="quick-actions">'+
     '<div class="action-card" onclick="openGenerateModal()"><div class="action-icon">&#x1F916;</div><div class="action-title">New Lesson</div><div class="action-sub">'+lessonSub+'</div></div>'+
     '<div class="action-card" onclick="showTab(\'quiz\')"><div class="action-icon">&#x1F9EE;</div><div class="action-title">Take Quiz</div><div class="action-sub">Any subject</div></div>'+
-    '<div class="action-card" onclick="showTab(\'vocab\')"><div class="action-icon">&#x1F4D6;</div><div class="action-title">VOGRABULARY</div><div class="action-sub">Spelling &amp; sentences</div></div>'+
+    '<div class="action-card" onclick="showTab(\'vocab\')"><div class="action-icon">&#x1F4D6;</div><div class="action-title">Vocabulary</div><div class="action-sub">Spelling &amp; sentences</div></div>'+
     '<div class="action-card" onclick="showTab(\'lessons\')"><div class="action-icon">&#x1F4DA;</div><div class="action-title">My Lessons</div><div class="action-sub">'+myPlans.length+' saved</div></div>'+
     '<div class="action-card" onclick="showTab(\'students\')"><div class="action-icon">&#x1F464;</div><div class="action-title">Students</div><div class="action-sub">'+S.students.length+' profile'+(S.students.length!==1?'s':'')+'</div></div>'+
     '</div>'+(isPaid()?'':'<button type="button" class="btn btn-primary home-unlock" id="btn-unlock-premium" onclick="openPaymentModal()">Unlock Premium AI</button>');
@@ -2974,7 +2974,7 @@ async function exportPortfolio(){
   }catch(e){toast('Export failed: '+e.message,true);}
 }
 
-// ── VOGRABULARY ───────────────────────────────────────────────────────────
+// ── Vocabulary ───────────────────────────────────────────────────────────
 
 const VOCAB_GRADE_BANDS=[
   {id:'K-2',  label:'K–2',  subtitle:'Kindergarten–Grade 2'},
@@ -3164,9 +3164,9 @@ function renderVocabSetup(c){
     '<span class="paid-badge">&#x2705; Premium</span>':
     ('<span style="font-size:13px;color:var(--text-muted)">'+S.freeUsesLeft+' free session'+(S.freeUsesLeft!==1?'s':'')+' left</span>');
   let html=
-    '<div class="section-header"><h2 class="section-title">&#x1F4D6; VOGRABULARY</h2>'+freeInfo+'</div>'+
+    '<div class="section-header"><h2 class="section-title">&#x1F4D6; Vocabulary</h2>'+freeInfo+'</div>'+
     '<div class="card">'+
-      '<p style="font-size:14px;color:var(--text-muted);margin-bottom:16px">The Orca grabs a word! Learn how it sounds, spell it, then use it in 3 sentences. Keep a written notebook of your VOGRABULARY words!</p>'+
+      '<p style="font-size:14px;color:var(--text-muted);margin-bottom:16px">The Orca grabs a word! Learn how it sounds, spell it, then use it in 3 sentences. Keep a written notebook of your Vocabulary words!</p>'+
       (students.length>1?'<div class="form-group" style="margin-bottom:16px"><label class="form-label">Student</label><select class="form-select" id="vocab-student-sel" onchange="vocabChangeStudent()">'+stOpts+'</select></div>':'')+
       '<div class="form-label" style="margin-bottom:10px">Grade Band</div>'+
       '<div class="vocab-band-grid">'+bandBtns+'</div>'+
@@ -3427,7 +3427,7 @@ function renderVocabWordDone(c){
       '<div style="font-size:30px;font-weight:900;color:var(--purple);margin-bottom:4px">'+esc(w.word)+'</div>'+
       '<div style="font-size:20px;color:#0369a1;margin-bottom:20px">'+esc(w.phonetic)+'</div>'+
       '<div style="background:#f0fdf4;border:1px solid #86efac;border-radius:14px;padding:16px;text-align:left;margin-bottom:20px">'+
-        '<div style="font-size:13px;font-weight:700;color:#065f46;margin-bottom:8px">&#x1F4D3; Write this in your VOGRABULARY notebook:</div>'+
+        '<div style="font-size:13px;font-weight:700;color:#065f46;margin-bottom:8px">&#x1F4D3; Write this in your Vocabulary notebook:</div>'+
         '<div style="font-size:16px;font-weight:700;color:var(--text)">'+esc(w.word)+' — '+esc(w.phonetic)+'</div>'+
         '<div style="font-size:13px;color:#374151;margin-top:4px">'+esc(w.definition)+'</div>'+
       '</div>'+
