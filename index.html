@@ -316,22 +316,34 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
 #app.app-open{display:flex;}
 .site-footer{text-align:center;padding:8px 20px 20px;display:flex;flex-direction:column;gap:8px;align-items:center;}
 .site-footer a{text-decoration:none;font-weight:700;}
+.landing-actions{display:flex;flex-wrap:wrap;gap:10px;width:100%;}
+.landing-actions .btn{width:auto;flex:1 1 220px;padding:14px 18px;font-size:16px;border-radius:14px;}
+.landing-actions .btn-wallet{background:#fff;color:#5B4BFF;border:2px solid #5B4BFF;}
+.landing-actions .btn-wallet:hover{background:#f5f3ff;}
+.landing-file-link{margin:0;}
+.landing-file-btn{background:none;border:none;padding:0;color:#5B4BFF;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;text-decoration:underline;}
+.landing-footer{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 0;padding:10px 48px 12px;text-align:center;}
+.landing-footer a{color:#5B4BFF;font-size:14px;font-weight:700;text-decoration:none;}
+.landing-dot{color:#9ca3af;margin:0 8px;}
+.preview-block+.preview-block{padding-top:12px;border-top:1px solid var(--border);}
+.preview-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.preview-step{background:#f5f3ff;border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;line-height:1.35;color:#14152C;}
+.preview-step strong{color:#5B4BFF;margin-right:4px;}
 @media(min-width:1024px){
-  #landing{height:100vh;overflow:hidden;}
-  .landing-hero{padding:12px 48px 16px;justify-content:center;}
-  .hero-inner{width:100%;max-width:1500px;margin-left:auto;margin-right:auto;display:grid;grid-template-columns:minmax(420px,560px) minmax(340px,460px);justify-content:center;align-items:center;gap:64px;text-align:left;}
-  .hero-copy{align-items:flex-start;}
-  .landing-title{font-size:40px;}
-  .landing-hero{padding:8px 40px 8px;}
-  .hero-copy{gap:8px;}
-  .landing-subtitle{font-size:15px;line-height:1.4;}
-  .pill{padding:6px 14px;font-size:13px;}
-  .landing-note{font-size:12px;line-height:1.35;}
-  .landing-pills{justify-content:flex-start;}
-  .hero-logo{width:64px;height:64px;border-radius:16px;}
-  .hero-copy .site-footer{gap:4px;padding:2px 0 0;}
+  #landing{height:100vh;height:100dvh;overflow:hidden;}
+  .landing-nav{padding:12px 48px;flex-shrink:0;}
+  .landing-hero{flex:1;min-height:0;width:100%;flex-direction:column;align-items:stretch;justify-content:stretch;text-align:left;padding:16px 48px;}
+  .hero-inner{flex:1;min-height:0;width:100%;max-width:none;height:100%;margin:0;display:grid;grid-template-columns:minmax(0,0.45fr) minmax(0,0.55fr);justify-content:stretch;align-items:stretch;gap:36px;text-align:left;}
+  .hero-copy{align-items:flex-start;justify-content:center;gap:10px;min-width:0;}
+  .landing-title{font-size:42px;line-height:1.12;}
+  .landing-subtitle{font-size:16px;line-height:1.4;}
+  .pill{padding:6px 14px;font-size:14px;}
+  .landing-note{font-size:13px;line-height:1.35;}
+  .landing-pills{justify-content:flex-start;gap:8px;}
   .btn-large{width:auto;min-width:280px;}
-  .hero-preview{max-width:460px;justify-self:start;}
+  .hero-preview{max-width:none;width:100%;min-width:0;justify-self:stretch;}
+  .preview-card{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:22px 24px;}
+  .landing-footer{flex-shrink:0;}
   #app.app-open{display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100vh;}
   .app-nav{grid-column:2;grid-row:1;}
   .tab-content{grid-column:2;grid-row:2;padding-bottom:12px;}
@@ -344,14 +356,46 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
   .quiz-layout{display:grid;grid-template-columns:minmax(280px,0.8fr) minmax(360px,1.2fr);gap:18px;align-items:start;}
   .quiz-stage{display:block;background:white;border:1px solid var(--border);border-radius:16px;padding:16px;min-height:360px;}
 }
+@media(min-width:1024px) and (max-height:820px){
+  .landing-nav{padding:8px 40px;}
+  .landing-hero{padding:8px 40px;}
+  .landing-title{font-size:32px;}
+  .landing-subtitle{font-size:14px;}
+  .pill{padding:4px 10px;font-size:12px;}
+  .landing-pills{gap:6px;}
+  .hero-copy{gap:6px;}
+  .landing-actions .btn{padding:10px 14px;font-size:15px;}
+  .preview-card{padding:14px 16px;gap:10px;}
+  .preview-step{padding:8px 10px;font-size:12px;}
+  .landing-footer{padding:6px 40px 8px;}
+}
 #pc-only{display:none;}
 #ol-guest{display:none;position:fixed;inset:0;z-index:80;background:#f5f3ff;overflow:auto;}
-#ol-guest .ol-guest-inner{max-width:800px;margin:0 auto;padding:28px 18px 48px;}
+#ol-guest .ol-guest-shell{min-height:100%;display:flex;flex-direction:column;}
+#ol-guest .ol-guest-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 28px;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:2;}
+#ol-guest .ol-guest-from{font-weight:800;color:#14152C;font-size:15px;text-align:right;}
+#ol-guest .ol-guest-body{flex:1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:22px;padding:22px 28px 12px;align-items:start;}
+#ol-guest .ol-guest-body.is-lesson{grid-template-columns:minmax(280px,0.85fr) minmax(360px,1.15fr);}
+#ol-guest .ol-guest-body.is-result{grid-template-columns:minmax(0,1fr) minmax(340px,1fr);}
+#ol-guest .ol-guest-main,#ol-guest .ol-guest-side{min-width:0;}
+#ol-guest .ol-guest-side{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px;}
+#ol-guest .ol-guest-msg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;}
+#ol-guest .ol-guest-inner{max-width:none;margin:0;padding:28px;}
+#ol-guest .quiz-question{text-align:left;}
+#ol-guest .quiz-choices{margin-top:14px;}
+#ol-guest .ol-dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+#ol-guest .ol-dot{width:10px;height:10px;border-radius:50%;background:#e5e7eb;display:inline-block;}
+#ol-guest .ol-dot.done{background:#5B4BFF;}
+#ol-guest .ol-dot.now{background:#DD00AC;box-shadow:0 0 0 3px #fde7f6;}
+#ol-guest .btn{padding:12px 18px;font-size:16px;border-radius:12px;}
+#ol-guest .ol-link-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;}
+#ol-guest .site-footer{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;padding:12px 28px 18px;}
 @media(max-width:1023px){
   html,body{overflow:hidden;height:100%;}
   #pc-only{
     display:flex;position:fixed;inset:0;z-index:200000;overflow:hidden;
-    background:linear-gradient(180deg,#CCCEEF 0%,#ffffff 72%);
+    min-height:100vh;min-height:100dvh;
+    background:linear-gradient(180deg,#CCCEEF 0%,#ffffff 100%);
     flex-direction:column;align-items:center;justify-content:center;text-align:center;
     padding:16px 18px 12px;box-sizing:border-box;
   }
@@ -394,7 +438,6 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
   <main class="landing-hero">
     <div class="hero-inner">
       <div class="hero-copy">
-      <img src="orcalearn-logo.png" class="hero-logo" alt="OrcaLearn" onerror="this.outerHTML='<div style=\'font-size:80px\'>🐋</div>'">
       <h1 class="landing-title">Homeschooling,<br><span class="title-gradient">Made Simple</span></h1>
       <p class="landing-subtitle">Lesson plans, progress tracking, and quizzes for homeschool families — free to start. Premium unlocks personalized AI on Lightchain.</p>
       <div class="landing-pills">
@@ -405,38 +448,51 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
         <span class="pill">📱 Your Data, Your Device</span>
         <span class="pill">⚡ Premium AI on AIVM</span>
       </div>
-      <button class="btn btn-primary btn-large" id="hero-connect-btn" type="button">🐋 Connect Wallet — It's Free</button>
+      <div class="landing-actions">
+        <button type="button" class="btn btn-primary" id="btn-continue-free" onclick="window.startFree&&window.startFree()">Start free — no wallet needed</button>
+        <button class="btn btn-wallet" id="hero-connect-btn" type="button">Connect wallet for Premium AI</button>
+      </div>
       <p class="landing-note">✨ Free: 5 starter lesson plans + unlimited math quizzes (templates, no wallet needed)<br>⚡ Premium (~$4.99/mo in native LCAI): personalized AI lessons &amp; quizzes via Lightchain AIVM</p>
       <p id="landing-wallet-hint" class="landing-note" style="display:none;color:#059669;font-weight:600;"></p>
-      <button type="button" class="btn btn-secondary btn-sm mt-2" id="btn-continue-free" onclick="window.startFree&&window.startFree()">📚 Continue Without Wallet</button>
-      <button type="button" class="btn btn-secondary btn-sm mt-2" id="btn-open-share-file" onclick="openTeacherFile()">Open a file from my teacher</button>
-      <div class="aivm-badge mt-2">Built on Lightchain</div>
-      <a href="#" onclick="openModal('modal-terms');return false;" style="font-size:12px;color:#9ca3af;text-decoration:none;margin-top:6px;">📋 Terms &amp; Disclaimer</a>
-      <div class="site-footer" style="align-items:flex-start;padding:8px 0 0;">
-        <a href="https://bridge.lightchain.ai/" target="_blank" rel="noopener" style="color:#5B4BFF;font-size:14px;">Get LCAI ↗</a>
-        <a href="https://keiko-dev-lcai.github.io/orcapod/" target="_blank" rel="noopener" style="color:#5B4BFF;font-size:14px;">🐬 Other Orca dApps →</a>
-        <div style="font-size:13px;opacity:0.75;">
-          <a href="https://x.com/KeikoDevLCAI" target="_blank" rel="noopener" style="color:#5B4BFF;font-weight:600;">𝕏 @KeikoDevLCAI</a>
-          <span style="color:#CCCEEF;margin:0 8px;">·</span>
-          <a href="https://orcamail.ai" target="_blank" rel="noopener" style="color:#5B4BFF;font-weight:600;">Contact via OrcaMail 🐬</a>
-        </div>
-      </div>
+      <p class="landing-file-link"><button type="button" class="landing-file-btn" id="btn-open-share-file" onclick="openTeacherFile()">Got a file from your teacher? Open it</button></p>
       </div>
       <aside class="hero-preview" aria-label="Sample lesson">
         <div class="preview-card">
-          <div class="preview-top"><span>Grade 3 · Mathematics</span><span class="aivm-badge">Built on Lightchain</span></div>
-          <h2>Day 1 — Introduction &amp; Overview</h2>
-          <ul>
-            <li>Warm-up: what is a fraction?</li>
-            <li>Show one half with paper strips</li>
-            <li>Practice: shade 1/4 of a square</li>
-          </ul>
-          <div class="preview-q">1/4 + 2/4 = ?</div>
-          <div class="preview-choices"><span class="on">3/4</span><span>3/8</span><span>2/4</span><span>1/4</span></div>
+          <div class="preview-block">
+            <div class="preview-top"><span>Grade 3 · Mathematics</span><span>Day 1</span></div>
+            <h2>Day 1 — Introduction &amp; Overview</h2>
+            <ul>
+              <li>Warm-up: what is a fraction?</li>
+              <li>Show one half with paper strips</li>
+              <li>Practice: shade 1/4 of a square</li>
+            </ul>
+          </div>
+          <div class="preview-block">
+            <div class="preview-q">1/4 + 2/4 = ?</div>
+            <div class="preview-choices"><span class="on">3/4</span><span>3/8</span><span>2/4</span><span>1/4</span></div>
+          </div>
+          <div class="preview-steps" aria-label="How sharing works">
+            <div class="preview-step"><strong>1.</strong> You share a lesson or quiz as a link</div>
+            <div class="preview-step"><strong>2.</strong> Your student does it on their computer</div>
+            <div class="preview-step"><strong>3.</strong> The score comes back to your grade book</div>
+          </div>
         </div>
       </aside>
     </div>
   </main>
+  <footer class="landing-footer">
+    <a href="#" onclick="openModal('modal-terms');return false;">Terms &amp; Disclaimer</a>
+    <span class="landing-dot">·</span>
+    <a href="https://bridge.lightchain.ai/" target="_blank" rel="noopener">Get LCAI ↗</a>
+    <span class="landing-dot">·</span>
+    <a href="https://keiko-dev-lcai.github.io/orcapod/" target="_blank" rel="noopener">🐬 Other Orca dApps →</a>
+    <span class="landing-dot">·</span>
+    <a href="https://x.com/KeikoDevLCAI" target="_blank" rel="noopener">𝕏 @KeikoDevLCAI</a>
+    <span class="landing-dot">·</span>
+    <a href="https://orcamail.ai" target="_blank" rel="noopener">Contact via OrcaMail 🐬</a>
+    <span class="landing-dot">·</span>
+    <span class="aivm-badge">Built on Lightchain</span>
+  </footer>
 </div>
 
 <div id="pc-only">
@@ -460,7 +516,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
 <input id="ol-open-file" type="file" accept=".orcalearn,.orcalearn-result,.json,application/json" style="display:none" onchange="onTeacherFile(this)">
 
 <script>
-window.OL_BUILD='20261214c';
+window.OL_BUILD='20261214d';
 window._olFullHref=location.href;
 window._olShareHash=location.hash||'';
 window.OL_TERMS_KEY='orcalearn_terms_ok';
@@ -1871,8 +1927,7 @@ function getWalletInfo(p){
 function shortAddr(addr){return addr?addr.slice(0,6)+'...'+addr.slice(-4):'';}
 function setConnectButtonsLoading(on){
   var hero=el('hero-connect-btn'),nav=el('nav-connect-btn');
-  var idle='&#x1F433; Connect Wallet &#x2014; It\'s Free';
-  if(hero)hero.innerHTML=on?'Connecting...':idle;
+  if(hero)hero.textContent=on?'Connecting...':'Connect wallet for Premium AI';
   if(nav)nav.textContent=on?'Connecting...':'Connect Wallet';
 }
 function updateWalletUI(){
@@ -3343,7 +3398,19 @@ function termsAgreeLine(){
 }
 function greetLine(obj){
   var name=obj&&obj.from?String(obj.from).trim():'';
-  return '<p class="plan-p" style="font-weight:700">'+(name?('For: '+esc(name)):'From your teacher')+'</p>';
+  return name?('For: '+esc(name)):'From your teacher';
+}
+function guestHeader(obj){
+  return '<header class="ol-guest-bar"><div class="nav-brand"><img src="orcalearn-logo.png" class="nav-logo" alt="OrcaLearn"><span class="nav-brand-name">OrcaLearn</span></div><div class="ol-guest-from">'+greetLine(obj)+'</div></header>';
+}
+function guestShell(main,side,obj,mode){
+  var cls='ol-guest-body'+(mode?' is-'+mode:'');
+  return '<div class="ol-guest-shell">'+guestHeader(obj)+'<div class="'+cls+'"><div class="ol-guest-main">'+main+'</div><aside class="ol-guest-side">'+side+'</aside></div>'+kitFooter()+'</div>';
+}
+function guestDots(cur,total){
+  var dots='';
+  for(var i=0;i<total;i++) dots+='<span class="ol-dot'+(i<cur?' done':i===cur?' now':'')+'"></span>';
+  return '<div class="quiz-progress">Q '+(cur+1)+' of '+total+'</div><div class="ol-dots" aria-hidden="true">'+dots+'</div>';
 }
 function showGuest(html){
   var g=el('ol-guest');if(!g)return;
@@ -3369,10 +3436,10 @@ function closeGuest(){
   }
 }
 function showGuestMessage(text,withKit){
-  var html='<div class="ol-guest-inner" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">'+
-    '<p class="plan-p" style="font-size:18px;font-weight:700;color:#14152C">'+esc(text)+'</p>';
-  if(withKit) html+='<button type="button" class="btn btn-secondary btn-sm" style="margin-top:12px" onclick="closeGuest()">Close</button>'+kitFooter();
-  html+='</div>';
+  var html='<div class="ol-guest-shell">'+guestHeader(null)+
+    '<div class="ol-guest-msg"><p class="plan-p" style="font-size:18px;font-weight:700;color:#14152C">'+esc(text)+'</p>';
+  if(withKit) html+='<button type="button" class="btn btn-secondary" style="margin-top:12px" onclick="closeGuest()">Close</button>';
+  html+='</div>'+(withKit?kitFooter():'')+'</div>';
   showGuest(html);
 }
 function stripTeacherNotes(text){
@@ -3603,9 +3670,11 @@ function renderGuestLesson(obj){
     cl+='<div class="day-check" id="gday-'+d+'"><input type="checkbox" id="gcb-'+d+'" onchange="toggleGuestDay('+d+',this.checked)"><label for="gcb-'+d+'">'+esc(dayLabel(obj.content,d))+'</label></div>';
   }
   cl+='</div>';
-  showGuest('<div class="ol-guest-inner">'+greetLine(obj)+renderNoteCard('Note from your teacher', obj.note)+'<h2 class="plan-h" style="margin-top:0">'+esc(obj.title||'Lesson')+'</h2>'+cl+'<div class="divider"></div>'+renderPlanHtml(String(obj.content||''))+
-    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button type="button" class="btn btn-primary btn-sm" onclick="saveSharedLesson()">Save to my OrcaLearn</button><button type="button" class="btn btn-secondary btn-sm" onclick="closeGuest()">Close</button></div>'+
-    termsAgreeLine()+kitFooter()+'</div>');
+  var main='<h2 class="plan-h" style="margin-top:0">'+esc(obj.title||'Lesson')+'</h2>'+cl+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button type="button" class="btn btn-primary" onclick="saveSharedLesson()">Save to my OrcaLearn</button><button type="button" class="btn btn-secondary" onclick="closeGuest()">Close</button></div>'+
+    termsAgreeLine();
+  var side=renderNoteCard('Note from your teacher', obj.note)+renderPlanHtml(String(obj.content||''));
+  showGuest(guestShell(main,side,obj,'lesson'));
 }
 function toggleGuestDay(d,on){
   if(!GUEST) return;
@@ -3622,16 +3691,17 @@ function saveSharedLesson(){
 function renderGuestQuestion(){
   var obj=GUEST.payload;
   var q=obj.questions[GUEST.cur];
-  var head=greetLine(obj)+(GUEST.cur===0?renderNoteCard('Note from your teacher', obj.note):'')+'<div class="quiz-meta"><div class="quiz-progress">Q '+(GUEST.cur+1)+' of '+obj.questions.length+'</div></div><div class="quiz-question">'+esc(q.q)+'</div>';
   var choices='';
   if(q.input){
-    choices='<div style="display:flex;gap:10px;margin-top:8px"><input id="guest-typed" class="form-input" style="font-size:18px;text-align:center" placeholder="Your answer..."><button type="button" class="btn btn-primary btn-sm" onclick="guestAnswerText()">Next</button></div>';
+    choices='<div style="display:flex;gap:10px;margin-top:8px"><input id="guest-typed" class="form-input" style="font-size:18px;text-align:center" placeholder="Your answer..."><button type="button" class="btn btn-primary" onclick="guestAnswerText()">Next</button></div>';
   }else{
     choices='<div class="quiz-choices">'+q.choices.map(function(c,i){
       return '<button type="button" class="choice-btn" onclick="guestAnswerIndex('+i+')">'+esc(c)+'</button>';
     }).join('')+'</div>';
   }
-  showGuest('<div class="ol-guest-inner">'+head+choices+'<div id="guest-fb"></div>'+termsAgreeLine()+kitFooter()+'</div>');
+  var main='<div class="quiz-question">'+esc(q.q)+'</div>'+choices+'<div id="guest-fb"></div>';
+  var side=renderNoteCard('Note from your teacher', obj.note)+guestDots(GUEST.cur, obj.questions.length)+termsAgreeLine();
+  showGuest(guestShell(main,side,obj,'quiz'));
 }
 function guestAnswerIndex(i){
   if(!GUEST||GUEST.locked) return;
@@ -3676,19 +3746,20 @@ function guestAdvance(){
 }
 function renderGuestDone(){
   GUEST.finishedAt=Date.now();
-  var html='<div class="ol-guest-inner">'+greetLine(GUEST.payload);
+  var main='<h2 class="plan-h">Done!</h2>';
   if(GUEST.showKey){
     var ok=countGuestCorrect();
-    html+='<div class="quiz-score-card"><div class="score-big">'+ok+'/'+GUEST.payload.questions.length+'</div><div class="score-label">correct</div></div>';
-  }else html+='<h2 class="plan-h">Done! Send your answers back to your teacher.</h2>';
-  html+='<div class="card" style="margin-top:16px"><h3 class="plan-h" style="margin-top:0">Send your answers to your teacher</h3>'+
+    main+='<div class="quiz-score-card"><div class="score-big">'+ok+'/'+GUEST.payload.questions.length+'</div><div class="score-label">correct</div></div>';
+  }else main+='<p class="plan-p">Send your answers back to your teacher.</p>';
+  main+='<div class="card" style="margin-top:16px">'+
     '<div class="form-group"><label class="form-label">Your name (optional)</label><input id="guest-name" class="form-input" maxlength="40" oninput="fillGuestResult()"></div>'+
-    '<div class="form-group"><label class="form-label">Note to your teacher</label><textarea id="guest-note" class="form-textarea" maxlength="500" style="min-height:72px" oninput="countShareNote(\'guest-note\');fillGuestResult()"></textarea><p class="text-muted"><span id="guest-note-count">0</span> / 500</p>'+notePrivacyLine()+'</div>'+
-    '<p id="guest-link-size" class="text-muted"></p><textarea id="guest-link-box" class="form-textarea" readonly style="min-height:80px"></textarea>'+
-    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn btn-primary btn-sm" id="guest-copy-btn" onclick="copyGuestResult()">Copy link</button><button type="button" class="btn btn-secondary btn-sm" onclick="downloadGuestResult()">Download result file</button></div>'+
-    '<p id="guest-copy-note" class="text-muted"></p>'+sharePrivacyNote()+'</div>'+
-    '<button type="button" class="btn btn-secondary btn-sm" style="margin-top:12px" onclick="closeGuest()">Close</button>'+termsAgreeLine()+kitFooter()+'</div>';
-  showGuest(html);
+    '<div class="form-group" style="margin-top:12px"><label class="form-label">Note to your teacher</label><textarea id="guest-note" class="form-textarea" maxlength="500" style="min-height:72px" oninput="countShareNote(\'guest-note\');fillGuestResult()"></textarea><p class="text-muted"><span id="guest-note-count">0</span> / 500</p>'+notePrivacyLine()+'</div>'+
+    '<button type="button" class="btn btn-secondary" style="margin-top:12px" onclick="closeGuest()">Close</button>'+termsAgreeLine()+'</div>';
+  var side='<textarea id="guest-link-box" class="form-textarea" readonly style="min-height:120px"></textarea>'+
+    '<p id="guest-link-size" class="text-muted" style="margin-top:8px"></p>'+
+    '<div class="ol-link-actions"><button type="button" class="btn btn-primary" id="guest-copy-btn" onclick="copyGuestResult()">Copy link</button><button type="button" class="btn btn-secondary" onclick="downloadGuestResult()">Download result file</button></div>'+
+    '<p id="guest-copy-note" class="text-muted"></p>'+sharePrivacyNote();
+  showGuest(guestShell(main,side,GUEST.payload,'result'));
   fillGuestResult();
 }
 function countGuestCorrect(){
@@ -3779,7 +3850,7 @@ function acceptResult(obj){
   }
   var row=(S.assignments||[]).find(function(a){return a&&a.aid===obj.aid;});
   if(!row||String(row.nonce)!==String(obj.n)||row.type!=='quiz'||!Array.isArray(row.questions)||!Array.isArray(row.key)){
-    renderWhenWide(function(){showGuestMessage("This result belongs to an assignment that isn't on this computer.",true);});
+    renderWhenWide(function(){showGuestMessage("This result doesn't match any assignment on this computer.",true);});
     return;
   }
   if(row.status==='returned'){
@@ -3819,7 +3890,8 @@ function acceptResult(obj){
     return '<p class="plan-p"><strong>'+esc(m.q)+'</strong><br>Chosen: '+esc(m.chosen)+'<br>Correct: '+esc(m.correct)+'</p>';
   }).join('')+'</div>':'<p class="plan-p">No misses.</p>';
   renderWhenWide(function(){
-    showGuest('<div class="ol-guest-inner"><h2 class="plan-h">'+esc(row.title||'Quiz')+'</h2><div class="quiz-score-card"><div class="score-big">'+pct+'%</div><div class="score-grade">'+letterFor(pct)+'</div><div class="score-label">'+ok+' of '+total+' correct</div></div>'+renderNoteCard('Note from your student', childNote)+missHtml+'<button type="button" class="btn btn-secondary btn-sm" style="margin-top:12px" onclick="closeGuest()">Close</button>'+kitFooter()+'</div>');
+    var main='<h2 class="plan-h">'+esc(row.title||'Quiz')+'</h2><div class="quiz-score-card"><div class="score-big">'+pct+'%</div><div class="score-grade">'+letterFor(pct)+'</div><div class="score-label">'+ok+' of '+total+' correct</div></div>'+renderNoteCard('Note from your student', childNote)+'<button type="button" class="btn btn-secondary" style="margin-top:12px" onclick="closeGuest()">Close</button>';
+    showGuest(guestShell(main,missHtml,null,'result'));
   });
 }
 async function decodeFragment(hash){
