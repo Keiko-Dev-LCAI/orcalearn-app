@@ -319,7 +319,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
 @media(min-width:1024px){
   #landing{height:100vh;overflow:hidden;}
   .landing-hero{padding:12px 48px 16px;justify-content:center;}
-  .hero-inner{max-width:none;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,0.85fr);align-items:center;gap:40px;text-align:left;}
+  .hero-inner{width:100%;max-width:1500px;margin-left:auto;margin-right:auto;display:grid;grid-template-columns:minmax(420px,560px) minmax(340px,460px);justify-content:center;align-items:center;gap:64px;text-align:left;}
   .hero-copy{align-items:flex-start;}
   .landing-title{font-size:40px;}
   .landing-hero{padding:8px 40px 8px;}
@@ -331,7 +331,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
   .hero-logo{width:64px;height:64px;border-radius:16px;}
   .hero-copy .site-footer{gap:4px;padding:2px 0 0;}
   .btn-large{width:auto;min-width:280px;}
-  .hero-preview{max-width:none;}
+  .hero-preview{max-width:460px;justify-self:start;}
   #app.app-open{display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100vh;}
   .app-nav{grid-column:2;grid-row:1;}
   .tab-content{grid-column:2;grid-row:2;padding-bottom:12px;}
@@ -378,7 +378,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
         <span class="pill">👨‍👩‍👧 Multiple Students</span>
         <span class="pill">🎯 Any Subject</span>
         <span class="pill">📱 Your Data, Your Device</span>
-        <span class="pill">⚡ Premium AIVM AI</span>
+        <span class="pill">⚡ Premium AI on AIVM</span>
       </div>
       <button class="btn btn-primary btn-large" id="hero-connect-btn" type="button">🐋 Connect Wallet — It's Free</button>
       <p class="landing-note">✨ Free: 5 starter lesson plans + unlimited math quizzes (templates, no wallet needed)<br>⚡ Premium (~$4.99/mo in native LCAI): personalized AI lessons &amp; quizzes via Lightchain AIVM</p>
@@ -405,8 +405,8 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
             <li>Show one half with paper strips</li>
             <li>Practice: shade 1/4 of a square</li>
           </ul>
-          <div class="preview-q">1/2 + 1/4 = ?</div>
-          <div class="preview-choices"><span>1/4</span><span class="on">3/4</span><span>2/4</span><span>1/8</span></div>
+          <div class="preview-q">1/4 + 2/4 = ?</div>
+          <div class="preview-choices"><span class="on">3/4</span><span>3/8</span><span>2/4</span><span>1/4</span></div>
         </div>
       </aside>
     </div>
@@ -414,7 +414,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
 </div>
 
 <script>
-window.OL_BUILD='20261214a';
+window.OL_BUILD='20261214b';
 window.OL_TERMS_KEY='orcalearn_terms_ok';
 window.olTermsOk=function(){try{return localStorage.getItem(window.OL_TERMS_KEY)==='1';}catch(e){return false;}};
 window._olAfterTerms=null;
@@ -485,8 +485,8 @@ document.addEventListener('DOMContentLoaded',function(){
       <span>I agree to the Terms &amp; Disclaimer</span>
     </label>
     <div style="display:flex;gap:10px;justify-content:flex-end;">
-      <button type="button" class="btn btn-outline" onclick="openModal('modal-terms')">Read</button>
-      <button type="button" class="btn btn-primary" id="terms-gate-continue" disabled onclick="acceptTermsGate()">Continue</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="openModal('modal-terms')">Read</button>
+      <button type="button" class="btn btn-primary btn-sm" id="terms-gate-continue" disabled onclick="acceptTermsGate()">Continue</button>
     </div>
   </div>
 </div>
@@ -1485,7 +1485,7 @@ function makePlan(subject,grade,numDays,objectives,materials,vocab,topics,goalsL
   }
   const dayTitles=['Introduction & Overview','Exploration & Discovery','Practice & Application','Deep Dive & Examples','Review & Assessment',
     'Extension Activities','Real-World Connections','Creative Projects','Peer Discussion','Final Review & Quiz Prep'];
-  const pieces=(topics||'').split(',').map(function(s){return s.trim();}).filter(Boolean);
+  const pieces=(topics||'').split(',').map(function(s){return s.trim().replace(/^and\s+/i,'');}).filter(Boolean);
   let days='';
   for(let i=0;i<numDays;i++){
     const title=dayTitles[i%dayTitles.length];
@@ -1984,7 +1984,7 @@ function toggleHowTo(){
 function renderHome(){
   const c=el('home-content');if(!c)return;
   if(S.students.length===0){
-    c.innerHTML='<div class="card text-center" style="padding:24px"><div style="font-size:40px;margin-bottom:10px">&#x1F44B;</div><div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px">Add your first student</div><div class="text-muted" style="margin-bottom:16px">Create a student profile to get started.</div><button class="btn btn-primary" onclick="showTab(\'students\');openStudentModal()">+ Add Student</button></div><div style="text-align:center;margin-top:18px"><div class="aivm-badge" style="display:inline-flex">Built on Lightchain</div></div>';
+    c.innerHTML='<div class="card text-center" style="padding:24px"><div style="font-size:40px;margin-bottom:10px">&#x1F44B;</div><div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px">Add your first student</div><div class="text-muted" style="margin-bottom:16px">Create a student profile to get started.</div><button class="btn btn-primary btn-sm" onclick="showTab(\'students\');openStudentModal()">+ Add Student</button></div>';
     return;
   }
   const st=S.students.find(s=>s.id===S.activeStudentId)||S.students[0];
@@ -2036,7 +2036,7 @@ function renderLessons(){
   const c=el('lessons-list');if(!c)return;
   if(S.plans.length===0){
     const lead=isPaid()?'Generate your first AI lesson plan.':'Generate your first starter lesson plan'+(S.freeUsesLeft>0?' &#x2014; free to start.':'.');
-    c.innerHTML='<div class="empty-state"><div class="empty-state-icon">&#x1F4DA;</div><h3>No lessons yet</h3><p>'+lead+'</p><button class="btn btn-primary" onclick="openGenerateModal()">&#x1F916; Generate First Lesson</button></div>';
+    c.innerHTML='<div class="empty-state"><div class="empty-state-icon">&#x1F4DA;</div><h3>No lessons yet</h3><p>'+lead+'</p><button class="btn btn-primary btn-sm" onclick="openGenerateModal()">&#x1F916; Generate First Lesson</button></div>';
     const pane=el('plan-pane');
     if(pane)pane.innerHTML='<div class="empty-state"><h3>Open a lesson</h3><p>The plan shows here.</p></div>';
     return;
@@ -2239,7 +2239,7 @@ function confirmDeletePlan(){
 function renderStudents(){
   const c=el('students-list');if(!c)return;
   if(S.students.length===0){
-    c.innerHTML='<div class="empty-state"><div class="empty-state-icon">&#x1F46A;</div><h3>No students yet</h3><p>Add your first student to get started.</p><button class="btn btn-primary" onclick="openStudentModal()">+ Add Student</button></div>';
+    c.innerHTML='<div class="empty-state"><div class="empty-state-icon">&#x1F46A;</div><h3>No students yet</h3><p>Add your first student to get started.</p><button class="btn btn-primary btn-sm" onclick="openStudentModal()">+ Add Student</button></div>';
     return;
   }
   c.innerHTML=S.students.map(s=>'<div class="student-card"><div class="student-card-avatar">'+s.avatar+'</div><div class="student-card-info"><div class="student-card-name">'+esc(s.name)+'</div><div class="student-card-grade">Grade '+s.grade+'</div></div><div class="student-card-actions"><button class="btn btn-secondary btn-sm" onclick="openStudentModal(\''+s.id+'\')">Edit</button></div></div>').join('');
