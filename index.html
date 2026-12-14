@@ -352,7 +352,12 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
   .bottom-nav{grid-column:1;grid-row:1 / span 2;position:relative;top:auto;bottom:auto;left:auto;right:auto;flex-direction:column;height:100vh;border-top:none;border-right:1px solid var(--border);box-shadow:none;justify-content:flex-start;padding-top:16px;}
   .bottom-nav-btn{flex:0 0 auto;flex-direction:row;justify-content:flex-start;gap:12px;padding:14px 18px;}
   .tab-section{padding:18px 28px 24px;}
-  .home-desk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,0.85fr);gap:24px;align-items:start;}
+  .home-desk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,0.85fr);gap:24px;align-items:stretch;}
+  .home-col{display:flex;flex-direction:column;min-width:0;min-height:100%;}
+  .home-col .how-to-card{flex:1 1 auto;margin-bottom:0;display:flex;flex-direction:column;min-height:0;}
+  .home-col .how-to-body.open{max-height:none;}
+  .home-unlock{width:100%;margin-top:12px;padding:12px 16px;font-size:15px;}
+  #plan-choice.open{grid-column:2;grid-row:1 / span 2;min-height:0;z-index:30;}
   .lessons-layout{display:grid;grid-template-columns:minmax(280px,0.85fr) minmax(360px,1.15fr);gap:18px;align-items:start;}
   .plan-pane{display:block;background:white;border:1px solid var(--border);border-radius:16px;padding:16px;min-height:360px;}
   .quiz-layout{display:grid;grid-template-columns:minmax(280px,0.8fr) minmax(360px,1.2fr);gap:18px;align-items:start;}
@@ -371,6 +376,19 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
   .preview-step{padding:8px 10px;font-size:12px;}
   .landing-footer{padding:6px 40px 8px;}
 }
+#plan-choice{display:none;min-height:0;background:linear-gradient(180deg,#CCCEEF 0%,#ffffff 38%);overflow:auto;}
+#plan-choice.open{display:flex;flex-direction:column;}
+.plan-choice-hold{flex:1;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#14152C;padding:28px;}
+.plan-choice-inner{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:28px 40px;min-height:0;width:100%;box-sizing:border-box;}
+.plan-choice-title{font-size:32px;font-weight:800;color:#14152C;margin:0;}
+.plan-choice-lead{font-size:16px;color:#374151;margin:0;max-width:720px;line-height:1.45;}
+.plan-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;width:100%;}
+.plan-option{background:#fff;border:1px solid #CCCEEF;border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;min-width:0;}
+.plan-option.premium{border:2px solid #5B4BFF;background:#f5f3ff;}
+.plan-option h3{margin:0;font-size:22px;color:#14152C;}
+.plan-option p,.plan-option li{font-size:15px;line-height:1.45;color:#374151;}
+.plan-option ul{margin:0;padding-left:18px;}
+.plan-option .btn{margin-top:8px;padding:12px 16px;font-size:16px;}
 #pc-only{display:none;}
 #ol-guest{display:none;position:fixed;inset:0;z-index:80;background:#f5f3ff;overflow:auto;}
 #ol-guest .ol-guest-shell{min-height:100%;display:flex;flex-direction:column;}
@@ -518,7 +536,7 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
 <input id="ol-open-file" type="file" accept=".orcalearn,.orcalearn-result,.json,application/json" style="display:none" onchange="onTeacherFile(this)">
 
 <script>
-window.OL_BUILD='20261214e';
+window.OL_BUILD='20261214f';
 window._olFullHref=location.href;
 window._olShareHash=location.hash||'';
 window.OL_TERMS_KEY='orcalearn_terms_ok';
@@ -689,6 +707,31 @@ document.addEventListener('DOMContentLoaded',function(){
     <button class="bottom-nav-btn" onclick="showTab('students')" data-tab="students"><span class="nav-icon">&#x1F464;</span><span class="nav-label">Students</span></button>
     <button class="bottom-nav-btn" onclick="showTab('vocab')" data-tab="vocab"><span class="nav-icon">&#x1F4D6;</span><span class="nav-label">Vocab</span></button>
   </nav>
+  <div id="plan-choice" aria-hidden="true">
+    <div id="plan-choice-hold" class="plan-choice-hold">Checking this wallet…</div>
+    <div id="plan-choice-cards" class="plan-choice-inner" style="display:none">
+      <h2 class="plan-choice-title">Choose a plan</h2>
+      <p class="plan-choice-lead">This wallet is not Premium. Pick Free or Premium. You can upgrade later from Home.</p>
+      <div class="plan-grid">
+        <section class="plan-option">
+          <h3>Free</h3>
+          <ul>
+            <li>5 starter lesson templates</li>
+            <li>Unlimited math quizzes</li>
+            <li>Vocab practice</li>
+            <li>Share links</li>
+          </ul>
+          <button type="button" class="btn btn-primary" id="btn-plan-free" onclick="continueFreePlan()">Continue free</button>
+        </section>
+        <section class="plan-option premium">
+          <h3>Premium</h3>
+          <p>$4.99 in LCAI for 31 days.</p>
+          <p>AI lessons and quizzes made by Lightchain AIVM.</p>
+          <button type="button" class="btn btn-primary" id="btn-plan-premium" onclick="getPremiumPlan()">Get Premium</button>
+        </section>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- MODAL: STUDENT -->
@@ -823,7 +866,7 @@ document.addEventListener('DOMContentLoaded',function(){
     <div class="modal-body" id="payment-modal-body">
       <div class="info-box">&#x26A1; Personalized AI lessons &amp; quizzes via Lightchain AIVM. One tap in your wallet. Connecting the same wallet brings Premium back on a new device.</div>
       <div class="card" style="text-align:center;padding:20px">
-        <div style="font-size:32px;font-weight:900;color:var(--purple)">$4.99<span style="font-size:16px;font-weight:700;color:var(--text-muted)"> / month</span></div>
+        <div style="font-size:32px;font-weight:900;color:var(--purple)">$4.99<span style="font-size:16px;font-weight:700;color:var(--text-muted)"> / 31 days</span></div>
         <div style="font-size:15px;color:var(--text-muted);margin-top:8px" id="lcai-price-display">≈ … LCAI</div>
         <div style="font-size:12px;color:var(--text-muted);margin-top:6px" id="lcai-rate-display"></div>
       </div>
@@ -976,6 +1019,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:16px 18px">
         <div style="font-size:15px;font-weight:800;color:#065f46;margin-bottom:6px">🔒 Your Privacy</div>
         <div style="font-size:14px;color:#374151;line-height:1.7">Student names, lesson plans, quiz scores, and progress stay <strong>in this browser</strong>. A Premium lesson sends the subject, the grade, and anything typed in Goals to the AI. It does not add the student name. Clearing this browser erases the saved plans, so use <strong>Download</strong> to keep the ones you want.</div>
+        <button type="button" class="btn btn-danger" id="btn-erase-all" onclick="eraseAllData()" style="margin-top:12px;padding:10px 14px;font-size:14px;align-self:flex-start">Erase all OrcaLearn data on this computer</button>
       </div>
 
     </div>
@@ -1032,6 +1076,7 @@ const SUB_USD = 4.99;
 const OL_LESSON_WAIT_MS = 270000;
 const FREE_USES = 5;
 const LS_KEY = 'orcalearn_v2_data';
+const OL_PLAN_KEY = 'ol_plan_choice';
 
 const SUBJECTS = {
   math:     {name:'Mathematics',        icon:'🔢'},
@@ -1208,7 +1253,9 @@ function applyPremium(txHash, paidUntilSec){
   S.serverPaid=!!_premiumAddr;
   saveData();
   closeModal('modal-payment');
+  hidePlanChoice();
   updateNavBadge();
+  if(typeof renderHome==='function') renderHome();
 }
 async function serverAcceptsPayment(txHash){
   if(!S.addr) throw new Error('Connect your wallet first.');
@@ -2088,6 +2135,8 @@ function disconnectWallet(){
   var disc=el('btn-disconnect');if(disc)disc.style.display='none';
   // Remember the user explicitly disconnected so init() won't auto-reconnect on refresh
   try{const d=JSON.parse(localStorage.getItem(LS_KEY)||'{}');d.manualDisconnect=true;localStorage.setItem(LS_KEY,JSON.stringify(d));}catch{}
+  try{sessionStorage.removeItem(OL_PLAN_KEY);}catch(e){}
+  hidePlanChoice();
   el('app').classList.remove('app-open');
   el('app').style.display='none';el('landing').style.display='';
 }
@@ -2098,10 +2147,6 @@ function afterConnect(){
     enterApp();
     updateWalletUI();
     saveData();
-    kickRestore().then(function(ok){
-      if(ok) toast('Premium restored on this device.');
-      updateNavBadge();
-    });
   }catch(e){
     console.error('afterConnect',e);
     if(window.openAppShell)window.openAppShell();
@@ -2117,6 +2162,82 @@ function enterApp(){
   // Use showTab to ensure tab visibility is set correctly
   showTab('home');
   renderLessons();renderQuiz();renderStudents();
+  window._olPlanPromise=offerPlanChoice();
+}
+function planAddr(){return String(S.addr||'').toLowerCase();}
+function planChoiceSeen(addr){
+  try{return sessionStorage.getItem(OL_PLAN_KEY)===String(addr||'').toLowerCase();}catch(e){return false;}
+}
+function markPlanChoice(addr){
+  try{sessionStorage.setItem(OL_PLAN_KEY,String(addr||'').toLowerCase());}catch(e){}
+}
+function hidePlanChoice(){
+  var box=el('plan-choice');
+  if(!box)return;
+  box.classList.remove('open');
+  box.setAttribute('aria-hidden','true');
+}
+function showPlanHold(){
+  var box=el('plan-choice');
+  if(!box)return;
+  box.classList.add('open');
+  box.setAttribute('aria-hidden','false');
+  var hold=el('plan-choice-hold');
+  var cards=el('plan-choice-cards');
+  if(hold)hold.style.display='flex';
+  if(cards)cards.style.display='none';
+}
+function showPlanChoice(){
+  var box=el('plan-choice');
+  if(!box)return;
+  box.classList.add('open');
+  box.setAttribute('aria-hidden','false');
+  var hold=el('plan-choice-hold');
+  var cards=el('plan-choice-cards');
+  if(hold)hold.style.display='none';
+  if(cards)cards.style.display='flex';
+}
+function continueFreePlan(){
+  hidePlanChoice();
+  showTab('home');
+}
+function getPremiumPlan(){
+  openPaymentModal();
+}
+function offerPlanChoice(){
+  var addr=planAddr();
+  if(!addr){hidePlanChoice();return Promise.resolve(false);}
+  if(planChoiceSeen(addr)){
+    hidePlanChoice();
+    return kickRestore().then(function(ok){
+      if(String(S.addr||'').toLowerCase()!==addr)return false;
+      if(ok)toast('Premium restored on this device.');
+      updateNavBadge();
+      renderHome();
+      return !!ok;
+    });
+  }
+  showPlanHold();
+  return kickRestore().then(function(ok){
+    if(String(S.addr||'').toLowerCase()!==addr)return false;
+    markPlanChoice(addr);
+    if(ok){
+      hidePlanChoice();
+      toast('Premium restored on this device.');
+      updateNavBadge();
+      renderHome();
+      return true;
+    }
+    showPlanChoice();
+    updateNavBadge();
+    return false;
+  }).catch(function(){
+    if(String(S.addr||'').toLowerCase()!==addr)return false;
+    markPlanChoice(addr);
+    showPlanChoice();
+    updateNavBadge();
+    return false;
+  });
 }
 function updateNavBadge(){
   const b=el('nav-payment-badge');if(!b)return;
@@ -2124,11 +2245,8 @@ function updateNavBadge(){
     const days=Math.ceil((S.paidUntil-Date.now())/(86400000));
     b.innerHTML='<span class="paid-badge">&#x2B50; Premium ('+days+'d)</span>';
   }else if(S.addr){
-    if(S.freeUsesLeft>0){
-      b.innerHTML='<span class="paid-badge" style="background:#ecfdf5;color:#065f46">&#x2713; '+shortAddr(S.addr)+' &middot; '+S.freeUsesLeft+' free</span>';
-    }else{
-      b.innerHTML='<span class="free-badge" style="cursor:pointer" onclick="openPaymentModal()">&#x2713; '+shortAddr(S.addr)+' &middot; Upgrade</span>';
-    }
+    var freeBit=S.freeUsesLeft>0?(' &middot; '+S.freeUsesLeft+' free'):'';
+    b.innerHTML='<span class="paid-badge" style="background:#ecfdf5;color:#065f46;cursor:pointer" onclick="openPaymentModal()">&#x2713; '+shortAddr(S.addr)+freeBit+' &middot; Upgrade</span>';
   }else if(S.freeUsesLeft>0){
     b.innerHTML='<span class="free-badge">'+S.freeUsesLeft+' free left</span>';
   }else if(S.freeUsesLeft<=0){
@@ -2163,12 +2281,13 @@ function renderHome(){
     students+='<span class="student-avatar">'+s.avatar+'</span><span class="student-chip-name">'+esc(s.name)+'</span><span class="student-chip-grade">Grade '+s.grade+'</span></div>';
   }
   students+='</div>';
+  const howOpen=S.plans.length===0;
   const howto=
     '<div class="how-to-card mt-4">'+
     '<div class="how-to-header" onclick="toggleHowTo()">'+
     '<span class="how-to-title">&#x2753; How to Use OrcaLearn</span>'+
-    '<span class="how-to-arrow" id="how-to-arrow">&#x25BC;</span></div>'+
-    '<div class="how-to-body" id="how-to-body"><div class="how-to-inner">'+
+    '<span class="how-to-arrow'+(howOpen?' open':'')+'" id="how-to-arrow">&#x25BC;</span></div>'+
+    '<div class="how-to-body'+(howOpen?' open':'')+'" id="how-to-body"><div class="how-to-inner">'+
     '<div class="how-to-step"><div class="how-to-num">1</div><div class="how-to-step-text"><strong>Start by adding a student</strong> — tap Students, enter their name and grade. You can add as many students as you want.</div></div>'+
     '<div class="how-to-step"><div class="how-to-num">2</div><div class="how-to-step-text"><strong>Pick a lesson</strong> — go to Lessons, select your student, choose a subject. A starter plan is built for the grade. Premium AI plans also use your goals.</div></div>'+
     '<div class="how-to-step"><div class="how-to-num">3</div><div class="how-to-step-text"><strong>Test their knowledge</strong> — after lessons, use the Quiz tab to check comprehension. Quizzes pull from what they\'ve already studied.</div></div>'+
@@ -2183,7 +2302,7 @@ function renderHome(){
     '<div class="action-card" onclick="showTab(\'vocab\')"><div class="action-icon">&#x1F4D6;</div><div class="action-title">VOGRABULARY</div><div class="action-sub">Spelling &amp; sentences</div></div>'+
     '<div class="action-card" onclick="showTab(\'lessons\')"><div class="action-icon">&#x1F4DA;</div><div class="action-title">My Lessons</div><div class="action-sub">'+myPlans.length+' saved</div></div>'+
     '<div class="action-card" onclick="showTab(\'students\')"><div class="action-icon">&#x1F464;</div><div class="action-title">Students</div><div class="action-sub">'+S.students.length+' profile'+(S.students.length!==1?'s':'')+'</div></div>'+
-    '</div>';
+    '</div>'+(isPaid()?'':'<button type="button" class="btn btn-primary home-unlock" id="btn-unlock-premium" onclick="openPaymentModal()">Unlock Premium AI</button>');
   const stats=
     '<div class="stats-grid mt-4">'+
     '<div class="stat-card"><div class="stat-card-num">'+myPlans.length+'</div><div class="stat-card-label">Lesson Plans</div></div>'+
@@ -2192,7 +2311,7 @@ function renderHome(){
     '<div class="stat-card"><div class="stat-card-num">'+(lastQ?lastQ.pct+'%':'&#x2014;')+'</div><div class="stat-card-label">Last Score</div></div>'+
     '</div>'+
     '<div class="report-btns"><button class="btn btn-green" onclick="printProgressReport()">&#x1F4CA; Progress Report</button><button class="btn btn-purple-solid" onclick="openTranscriptModal()">&#x1F393; Progress Record</button><button class="btn btn-blue" onclick="exportPortfolio()">&#x1F4E6; Portfolio</button></div>';
-  c.innerHTML='<div class="home-welcome">'+st.avatar+' Hi, '+esc(st.name)+'!</div><div class="home-desk"><div>'+students+howto+'</div><div>'+actions+stats+'</div></div><div style="text-align:center;margin-top:18px"><div class="aivm-badge" style="display:inline-flex">Built on Lightchain</div></div>';
+  c.innerHTML='<div class="home-welcome">'+st.avatar+' Hi, '+esc(st.name)+'!</div><div class="home-desk"><div class="home-col">'+students+howto+'</div><div class="home-col">'+actions+stats+'</div></div>';
 }
 
 // ── LESSONS ───────────────────────────────────────────────────────────────
@@ -2407,7 +2526,8 @@ function renderStudents(){
     return;
   }
   c.innerHTML=S.students.map(function(s){
-    var cards='<div class="student-card"><div class="student-card-avatar">'+s.avatar+'</div><div class="student-card-info"><div class="student-card-name">'+esc(s.name)+'</div><div class="student-card-grade">Grade '+s.grade+'</div></div><div class="student-card-actions"><button class="btn btn-secondary btn-sm" onclick="openStudentModal(\''+s.id+'\')">Edit</button></div></div>';
+    var sid=/^[A-Za-z0-9_-]+$/.test(String(s.id||''))?String(s.id):'';
+    var cards='<div class="student-card"><div class="student-card-avatar">'+s.avatar+'</div><div class="student-card-info"><div class="student-card-name">'+esc(s.name)+'</div><div class="student-card-grade">Grade '+s.grade+'</div></div><div class="student-card-actions"><button class="btn btn-secondary btn-sm" onclick="openStudentModal(\''+sid+'\')">Edit</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteStudent(\''+sid+'\')">Delete student</button></div></div>';
     var sent=(S.assignments||[]).filter(function(a){return a.studentId===s.id;});
     if(!sent.length) return cards;
     cards+='<div class="card" style="margin:-6px 0 14px;padding:12px 14px">';
@@ -2422,6 +2542,36 @@ function renderStudents(){
   }).join('');
 }
 function selectStudent(id){S.activeStudentId=id;saveData();renderHome();renderLessons();renderQuiz();}
+function deleteStudent(id){
+  id=String(id||'');
+  if(!/^[A-Za-z0-9_-]+$/.test(id))return;
+  var s=S.students.find(function(x){return x.id===id;});
+  if(!s)return;
+  var name=String(s.name||'this student');
+  if(!confirm('Delete '+name+'? This removes their lessons, quizzes, assignments, progress, and vocab from this computer. This cannot be undone.'))return;
+  S.students=S.students.filter(function(x){return x.id!==id;});
+  S.plans=S.plans.filter(function(p){return p.studentId!==id;});
+  S.quizHistory=S.quizHistory.filter(function(q){return q.studentId!==id;});
+  S.assignments=(S.assignments||[]).filter(function(a){return a.studentId!==id;});
+  if(S.progress&&Object.prototype.hasOwnProperty.call(S.progress,id)) delete S.progress[id];
+  if(S.vocabHistory&&Object.prototype.hasOwnProperty.call(S.vocabHistory,id)) delete S.vocabHistory[id];
+  if(S.activeStudentId===id) S.activeStudentId=S.students.length?S.students[0].id:null;
+  if(_viewPlanId&&!S.plans.some(function(p){return p.id===_viewPlanId;})){
+    _viewPlanId=null;
+    var pane=el('plan-pane');
+    if(pane) pane.innerHTML='<div class="empty-state"><h3>Open a lesson</h3><p>The plan shows here.</p></div>';
+  }
+  saveData();
+  renderStudents();renderHome();renderLessons();renderQuiz();
+  toast('Student removed.');
+}
+function eraseAllData(){
+  if(!confirm('Erase all OrcaLearn data on this computer? This removes students, lessons, quizzes, and progress stored on this computer. This does not touch Premium on the server. Premium comes back when the same wallet reconnects.'))return;
+  try{localStorage.removeItem(LS_KEY);}catch(e){}
+  try{localStorage.removeItem(window.OL_TERMS_KEY);}catch(e){}
+  try{sessionStorage.removeItem(OL_PLAN_KEY);}catch(e){}
+  location.reload();
+}
 function openStudentModal(id){
   el('modal-student-title').textContent=id?'Edit Student':'Add Student';
   el('student-edit-id').value=id||'';
@@ -3320,11 +3470,8 @@ function bindWalletEvents(rawProvider){
     invalidatePremium();
     updateWalletUI();
     renderHome();renderLessons();renderQuiz();renderStudents();
-    kickRestore().then(function(ok){
-      if(ok)toast('Premium restored on this device.');
-      updateNavBadge();
-      renderHome();
-    });
+    saveData();
+    window._olPlanPromise=offerPlanChoice();
   });
 }
 function showLandingWalletHint(){
